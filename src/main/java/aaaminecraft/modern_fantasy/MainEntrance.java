@@ -5,6 +5,8 @@ import aaaminecraft.modern_fantasy.block.blockentity.ModBlockEntities;
 import aaaminecraft.modern_fantasy.entity.ModEntities;
 import aaaminecraft.modern_fantasy.item.ModCreativeTabs;
 import aaaminecraft.modern_fantasy.item.ModItems;
+import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleInitializer;
+import aaaminecraft.modern_fantasy.menu.ModMenuTypes;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -36,7 +38,10 @@ public class MainEntrance {
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModMenuTypes.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
+
+        MachineModuleInitializer.initialize();
 
         modEventBus.addListener(this::commonSetup);
         MinecraftForge.EVENT_BUS.register(this);
@@ -52,6 +57,7 @@ public class MainEntrance {
             event.accept(ModItems.CARBON_FIBER_BUNDLES);
             event.accept(ModItems.DRAGON_BLOOD_ORE);
             event.accept(ModItems.ELECTRONIC_CONTROL_BOARD);
+            event.accept(ModItems.EXCAVATION_MODULE);
             event.accept(ModItems.FAIRY_FEATHERS);
             event.accept(ModItems.FORGED_ALLOY_PLATE);
             event.accept(ModItems.GENERAL_PURPOSE_ELECTRIC_MOTORS);
@@ -59,6 +65,7 @@ public class MainEntrance {
             event.accept(ModItems.INDUSTRIAL_SENSOR);
             event.accept(ModItems.MAGIC_CORE);
             event.accept(ModItems.MAGICANIUM);
+            event.accept(ModItems.METALWORKING_MODULE);
             event.accept(ModItems.MOONLIGHT_GRASS);
             event.accept(ModItems.OBSIDIAN_MAGIC_STONE);
             event.accept(ModItems.PHILOSOPHER_STONE_FRAGMENT);
@@ -66,7 +73,9 @@ public class MainEntrance {
             event.accept(ModItems.QUANTUM_COMPUTATION_CORE);
             event.accept(ModItems.REFINED_ALLOY_PLATE);
             event.accept(ModItems.REINFORCED_POLYMER);
+            event.accept(ModItems.SCIENTIFIC_PROCESSING_MODULE);
             event.accept(ModItems.SMALL_POWER_CELL);
+            event.accept(ModItems.SMELTING_MODULE);
             event.accept(ModItems.SPIRIT_STONE);
             event.accept(ModItems.STAR_SILVER_ORE);
             event.accept(ModItems.WORLD_TREE_SAP);

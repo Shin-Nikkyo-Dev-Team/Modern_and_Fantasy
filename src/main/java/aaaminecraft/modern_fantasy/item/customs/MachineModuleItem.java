@@ -1,8 +1,11 @@
 package aaaminecraft.modern_fantasy.item.customs;
 
+import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleDefinition;
+import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleRegistry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -29,6 +32,11 @@ import java.util.Set;
 public class MachineModuleItem extends Item {
 
     /**
+     * モジュール固有の識別子。
+     */
+    private final ResourceLocation moduleId;
+
+    /**
      * このモジュールを装着可能な機械のID一覧。
      *
      * <p>
@@ -45,13 +53,36 @@ public class MachineModuleItem extends Item {
      */
     public MachineModuleItem(
             Properties properties,
+            ResourceLocation moduleId,
             Set<ResourceLocation> compatibleMachines
     ) {
         super(properties);
 
+        if (moduleId == null)
+            throw new IllegalArgumentException("Module ID cannot be null");
         if (compatibleMachines == null)
             throw new IllegalArgumentException("Compatible machines cannot be null");
+
+        this.moduleId = moduleId;
         this.compatibleMachines = Set.copyOf(compatibleMachines);
+    }
+
+    /**
+     * モジュールIDを取得する。
+     *
+     * @return モジュールID
+     */
+    public ResourceLocation getModuleId() {
+        return moduleId;
+    }
+
+    /**
+     * モジュール定義を取得する。
+     *
+     * @return 登録済みの定義。未登録の場合はempty
+     */
+    public Optional<MachineModuleDefinition> getDefinition() {
+        return MachineModuleRegistry.get(moduleId.toString());
     }
 
     /**
