@@ -102,7 +102,7 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
      * @param state Blockの状態クラス(BlockState)
      */
     public MechanicalCrafterBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.MECHANICAL_CRAFTER.get(), pos, state, new ElectricalEnergyDefinition(), ENERGY_CAPACITY);
+        super(MFBlockEntities.MECHANICAL_CRAFTER.get(), pos, state, new ElectricalEnergyDefinition(), ENERGY_CAPACITY);
     }
 
     /**

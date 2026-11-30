@@ -2,7 +2,7 @@
 package aaaminecraft.modern_fantasy.block.blockentity;
 
 import aaaminecraft.modern_fantasy.MainEntrance;
-import aaaminecraft.modern_fantasy.block.ModBlocks;
+import aaaminecraft.modern_fantasy.block.MFBlocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -19,7 +19,7 @@ import net.minecraftforge.registries.RegistryObject;
  *      Minecraftのレジストリに登録する。
  * </p>
  */
-public class ModBlockEntities {
+public class MFBlockEntities {
 
     /**
      * BlockEntityTypeのDeferredRegister。
@@ -34,7 +34,7 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("solar_generator",
                     () -> BlockEntityType.Builder.of(
                             SolarGeneratorBlockEntity::new,
-                            ModBlocks.SOLAR_GENERATOR.get()
+                            MFBlocks.SOLAR_GENERATOR.get()
                     ).build(null)
             );
 
@@ -42,7 +42,7 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("mechanical_crafter",
                     () -> BlockEntityType.Builder.of(
                             MechanicalCrafterBlockEntity::new,
-                            ModBlocks.MECHANICAL_CRAFTER.get()
+                            MFBlocks.MECHANICAL_CRAFTER.get()
                     ).build(null)
             );
     /**

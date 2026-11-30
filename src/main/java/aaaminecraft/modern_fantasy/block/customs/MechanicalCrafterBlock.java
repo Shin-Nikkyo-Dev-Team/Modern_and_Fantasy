@@ -2,7 +2,7 @@ package aaaminecraft.modern_fantasy.block.customs;
 
 import aaaminecraft.modern_fantasy.block.blockentity.MechanicalCrafterBlockEntity;
 import aaaminecraft.modern_fantasy.menu.MechanicalCrafterMenu;
-import aaaminecraft.modern_fantasy.menu.ModMenuTypes;
+import aaaminecraft.modern_fantasy.menu.MFMenuTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,8 +14,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
@@ -94,7 +92,7 @@ public class MechanicalCrafterBlock extends BaseEntityBlock {
                     serverPlayer, new SimpleMenuProvider(
                             (containerId, inventory, menuPlayer) ->
                                     new MechanicalCrafterMenu(
-                                            ModMenuTypes.MECHANICAL_CRAFTER.get(),
+                                            MFMenuTypes.MECHANICAL_CRAFTER.get(),
                                             containerId, inventory, crafter
                                     ),
                             Component.translatable("container.modern_fantasy.mechanical_crafter")

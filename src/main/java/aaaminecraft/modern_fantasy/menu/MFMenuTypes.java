@@ -16,7 +16,7 @@ import net.minecraftforge.registries.RegistryObject;
  *
  * <p>MODで使用するMenuTypeを登録・管理する。</p>
  */
-public final class ModMenuTypes {
+public final class MFMenuTypes {
 
     /** MenuTypeのDeferredRegister */
     public static final DeferredRegister<MenuType<?>> MENUS =
@@ -56,7 +56,7 @@ public final class ModMenuTypes {
     /**
      * 外部からのインスタンス化を禁止する
      */
-    private ModMenuTypes() {}
+    private MFMenuTypes() {}
 
     public static void register(IEventBus bus) {
         MENUS.register(bus);

@@ -1,5 +1,6 @@
 package aaaminecraft.modern_fantasy.menu;
 
+import aaaminecraft.modern_fantasy.block.MFBlocks;
 import aaaminecraft.modern_fantasy.block.blockentity.MechanicalCrafterBlockEntity;
 import aaaminecraft.modern_fantasy.logics.machine.core.MachineModuleInventory;
 import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleDefinition;
@@ -171,7 +172,7 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
     public boolean stillValid(Player player) {
         return crafterEntity.getLevel() != null
                 && crafterEntity.getLevel().getBlockState(crafterEntity.getBlockPos())
-                .is(aaaminecraft.modern_fantasy.block.ModBlocks.MECHANICAL_CRAFTER.get())
+                .is(MFBlocks.MECHANICAL_CRAFTER.get())
                 && player.distanceToSqr(
                 crafterEntity.getBlockPos().getX() + 0.5,
                 crafterEntity.getBlockPos().getY() + 0.5,

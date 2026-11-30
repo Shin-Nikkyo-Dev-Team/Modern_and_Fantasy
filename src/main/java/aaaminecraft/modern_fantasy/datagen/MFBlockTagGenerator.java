@@ -1,4 +1,4 @@
 package aaaminecraft.modern_fantasy.datagen;
 
-public class ModBlockTagGenerator {
+public class MFBlockTagGenerator {
 }

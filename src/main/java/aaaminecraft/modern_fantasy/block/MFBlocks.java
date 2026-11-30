@@ -2,7 +2,7 @@ package aaaminecraft.modern_fantasy.block;
 
 import aaaminecraft.modern_fantasy.MainEntrance;
 import aaaminecraft.modern_fantasy.block.customs.*;
-import aaaminecraft.modern_fantasy.item.ModItems;
+import aaaminecraft.modern_fantasy.item.MFItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -15,7 +15,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.function.Supplier;
 
-public class ModBlocks {
+public class MFBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, MainEntrance.MODID);
 
@@ -64,7 +64,7 @@ public class ModBlocks {
     }
 
     private static <T extends Block> RegistryObject<Item> registerBlockItem(String name, RegistryObject<T> block) {
-        return ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        return MFItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
 
     public static void register(IEventBus bus) {

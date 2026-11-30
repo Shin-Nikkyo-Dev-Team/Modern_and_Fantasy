@@ -1,6 +1,5 @@
 package aaaminecraft.modern_fantasy.block.customs;
 
-import aaaminecraft.modern_fantasy.block.blockentity.ModBlockEntities;
 import aaaminecraft.modern_fantasy.block.blockentity.SolarGeneratorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;

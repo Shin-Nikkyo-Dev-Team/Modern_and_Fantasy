@@ -1,12 +1,12 @@
 package aaaminecraft.modern_fantasy;
 
-import aaaminecraft.modern_fantasy.block.ModBlocks;
-import aaaminecraft.modern_fantasy.block.blockentity.ModBlockEntities;
-import aaaminecraft.modern_fantasy.entity.ModEntities;
-import aaaminecraft.modern_fantasy.item.ModCreativeTabs;
-import aaaminecraft.modern_fantasy.item.ModItems;
+import aaaminecraft.modern_fantasy.block.MFBlocks;
+import aaaminecraft.modern_fantasy.block.blockentity.MFBlockEntities;
+import aaaminecraft.modern_fantasy.entity.MFEntities;
+import aaaminecraft.modern_fantasy.item.MFCreativeTabs;
+import aaaminecraft.modern_fantasy.item.MFItems;
 import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleInitializer;
-import aaaminecraft.modern_fantasy.menu.ModMenuTypes;
+import aaaminecraft.modern_fantasy.menu.MFMenuTypes;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -33,12 +33,12 @@ public class MainEntrance {
 
     public MainEntrance() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-        ModCreativeTabs.register(modEventBus);
-        ModItems.register(modEventBus);
-        ModBlocks.register(modEventBus);
-        ModBlockEntities.register(modEventBus);
-        ModEntities.register(modEventBus);
-        ModMenuTypes.register(modEventBus);
+        MFCreativeTabs.register(modEventBus);
+        MFItems.register(modEventBus);
+        MFBlocks.register(modEventBus);
+        MFBlockEntities.register(modEventBus);
+        MFEntities.register(modEventBus);
+        MFMenuTypes.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
 
         MachineModuleInitializer.initialize();
@@ -54,31 +54,31 @@ public class MainEntrance {
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS){
-            event.accept(ModItems.CARBON_FIBER_BUNDLES);
-            event.accept(ModItems.DRAGON_BLOOD_ORE);
-            event.accept(ModItems.ELECTRONIC_CONTROL_BOARD);
-            event.accept(ModItems.EXCAVATION_MODULE);
-            event.accept(ModItems.FAIRY_FEATHERS);
-            event.accept(ModItems.FORGED_ALLOY_PLATE);
-            event.accept(ModItems.GENERAL_PURPOSE_ELECTRIC_MOTORS);
-            event.accept(ModItems.HIGH_VOLTAGE_CAPACITOR);
-            event.accept(ModItems.INDUSTRIAL_SENSOR);
-            event.accept(ModItems.MAGIC_CORE);
-            event.accept(ModItems.MAGICANIUM);
-            event.accept(ModItems.METALWORKING_MODULE);
-            event.accept(ModItems.MOONLIGHT_GRASS);
-            event.accept(ModItems.OBSIDIAN_MAGIC_STONE);
-            event.accept(ModItems.PHILOSOPHER_STONE_FRAGMENT);
-            event.accept(ModItems.PRECISION_MACHINED_PARTS);
-            event.accept(ModItems.QUANTUM_COMPUTATION_CORE);
-            event.accept(ModItems.REFINED_ALLOY_PLATE);
-            event.accept(ModItems.REINFORCED_POLYMER);
-            event.accept(ModItems.SCIENTIFIC_PROCESSING_MODULE);
-            event.accept(ModItems.SMALL_POWER_CELL);
-            event.accept(ModItems.SMELTING_MODULE);
-            event.accept(ModItems.SPIRIT_STONE);
-            event.accept(ModItems.STAR_SILVER_ORE);
-            event.accept(ModItems.WORLD_TREE_SAP);
+            event.accept(MFItems.CARBON_FIBER_BUNDLES);
+            event.accept(MFItems.DRAGON_BLOOD_ORE);
+            event.accept(MFItems.ELECTRONIC_CONTROL_BOARD);
+            event.accept(MFItems.EXCAVATION_MODULE);
+            event.accept(MFItems.FAIRY_FEATHERS);
+            event.accept(MFItems.FORGED_ALLOY_PLATE);
+            event.accept(MFItems.GENERAL_PURPOSE_ELECTRIC_MOTORS);
+            event.accept(MFItems.HIGH_VOLTAGE_CAPACITOR);
+            event.accept(MFItems.INDUSTRIAL_SENSOR);
+            event.accept(MFItems.MAGIC_CORE);
+            event.accept(MFItems.MAGICANIUM);
+            event.accept(MFItems.METALWORKING_MODULE);
+            event.accept(MFItems.MOONLIGHT_GRASS);
+            event.accept(MFItems.OBSIDIAN_MAGIC_STONE);
+            event.accept(MFItems.PHILOSOPHER_STONE_FRAGMENT);
+            event.accept(MFItems.PRECISION_MACHINED_PARTS);
+            event.accept(MFItems.QUANTUM_COMPUTATION_CORE);
+            event.accept(MFItems.REFINED_ALLOY_PLATE);
+            event.accept(MFItems.REINFORCED_POLYMER);
+            event.accept(MFItems.SCIENTIFIC_PROCESSING_MODULE);
+            event.accept(MFItems.SMALL_POWER_CELL);
+            event.accept(MFItems.SMELTING_MODULE);
+            event.accept(MFItems.SPIRIT_STONE);
+            event.accept(MFItems.STAR_SILVER_ORE);
+            event.accept(MFItems.WORLD_TREE_SAP);
         }
     }
 

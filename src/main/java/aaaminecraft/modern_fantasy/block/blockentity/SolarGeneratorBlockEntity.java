@@ -3,7 +3,6 @@ package aaaminecraft.modern_fantasy.block.blockentity;
 import aaaminecraft.modern_fantasy.logics.energy.electronic.ElectricalEnergyDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -44,7 +43,7 @@ public class SolarGeneratorBlockEntity extends GeneratorBlockEntity {
             BlockPos pos,
             BlockState state
     ) {
-        super(ModBlockEntities.SOLAR_GENERATOR.get(), pos, state, new ElectricalEnergyDefinition(), 10000.0);
+        super(MFBlockEntities.SOLAR_GENERATOR.get(), pos, state, new ElectricalEnergyDefinition(), 10000.0);
     }
 
     /**
