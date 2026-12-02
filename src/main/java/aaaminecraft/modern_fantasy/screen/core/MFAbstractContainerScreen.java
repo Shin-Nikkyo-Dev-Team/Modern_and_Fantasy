@@ -1,5 +1,7 @@
 package aaaminecraft.modern_fantasy.screen.core;
 
+import aaaminecraft.modern_fantasy.screen.event.MFGuiEvent;
+import aaaminecraft.modern_fantasy.screen.event.MFGuiEventHandler;
 import aaaminecraft.modern_fantasy.screen.layout.MFGuiContext;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -43,6 +45,11 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
     protected final MFGuiRenderer guiRenderer;
 
     /**
+     * GUiイベント管理クラス。
+     */
+    protected final MFGuiEventHandler handler;
+
+    /**
      * GUI設定と描画管理クラスを指定して画面を生成する。
      *
      * @param menu コンテナメニュー
@@ -63,6 +70,7 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
         );
 
         this.guiRenderer = new MFGuiRenderer();
+        this.handler = new MFGuiEventHandler();
 
         // GUI定義に基づいて画面サイズを設定する。
         this.imageWidth = guiDefinition.getWidth();
@@ -89,22 +97,52 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
             int mouseX,
             int mouseY
     ) {
-        MFGuiContext context = new MFGuiContext(
-                graphics,
-                mouseX,
-                mouseY,
-                partialTick,
-                new MFGuiContext.Bounds(
-                        leftPos,
-                        topPos,
-                        imageWidth,
-                        imageHeight
+        guiRenderer.render(
+                guiDefinition,
+                createGuiContext(
+                        graphics,
+                        mouseX,
+                        mouseY,
+                        partialTick
                 )
         );
-
-        guiRenderer.render(guiDefinition, context);
     }
 
+    /**
+     * マウスクリックイベントを処理する。
+     *
+     * <p>
+     *     MOD独自のGUIコンポーネントがイベントを処理しなかった場合は、
+     *     Minecraft標準のコンテナ画面に処理を引き継ぐ。
+     * </p>
+     * @param mouseX マウスのX座標
+     * @param mouseY マウスのY座標
+     * @param button マウスボタン番号
+     * @return イベントが処理された場合true
+     */
+    @Override
+    public boolean mouseClicked(
+            double mouseX,
+            double mouseY,
+            int button
+    ) {
+        MFGuiEvent event = MFGuiEvent.mouseClicked(
+                mouseX,
+                mouseY,
+                button,
+                0
+        );
+
+        if (handler.handle(
+                guiDefinition,
+                createGuiContext(null, mouseX, mouseY, 0.0F),
+                event
+        )) {
+            return true;
+        }
+
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
     /**
      * GUI定義を取得する。
      *
@@ -121,5 +159,39 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
      */
     protected MFGuiRenderer getGuiRenderer() {
         return guiRenderer;
+    }
+
+    /**
+     * GUI描画・入力用のコンテキストを生成する。
+     *
+     * <p>
+     *     graphicsがnullの場合は入力処理用コンテキストとして扱う。
+     *     入力処理ではコンポーネント側から描画APIを呼び出さないこと。
+     * </p>
+     *
+     * @param graphics Minecraftの描画コンテキスト
+     * @param mouseX マウスのX座標
+     * @param mouseY マウスのY座標
+     * @param partialTick 部分tick値
+     * @return GUIコンテキスト
+     */
+    private MFGuiContext createGuiContext(
+            GuiGraphics graphics,
+            double mouseX,
+            double mouseY,
+            float partialTick
+    ) {
+        return new MFGuiContext(
+                graphics,
+                mouseX,
+                mouseY,
+                partialTick,
+                new MFGuiContext.Bounds(
+                        leftPos,
+                        topPos,
+                        imageWidth,
+                        imageHeight
+                )
+        );
     }
 }
