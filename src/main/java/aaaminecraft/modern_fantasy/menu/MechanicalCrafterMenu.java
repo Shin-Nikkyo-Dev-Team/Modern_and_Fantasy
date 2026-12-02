@@ -62,8 +62,12 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
         MachineModuleInventory processingInventory = mechanicalEntity.getProcessingInventory();
         MachineModuleDefinition definition = mechanicalEntity.getModuleDefinition().orElse(null);
 
-        int inputCount = definition == null ? 0 : definition.inputSlotCount();
-        int outputCount = definition == null ? 0 : definition.outputSlotCount();
+        int inputCount = 
+            definition == null ? 0 
+            : definition.inputSlotCount();
+        int outputCount =
+             definition == null ? 0 
+             : definition.outputSlotCount();
 
         // 入力・出力それぞれの必要行数
         int inputRows = (inputCount + MAX_COLUMNS - 1) / MAX_COLUMNS;
