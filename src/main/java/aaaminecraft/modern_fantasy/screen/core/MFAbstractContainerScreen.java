@@ -121,11 +121,7 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
      * @return イベントが処理された場合true
      */
     @Override
-    public boolean mouseClicked(
-            double mouseX,
-            double mouseY,
-            int button
-    ) {
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
         MFGuiEvent event = MFGuiEvent.mouseClicked(
                 mouseX,
                 mouseY,
@@ -143,6 +139,80 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
 
         return super.mouseClicked(mouseX, mouseY, button);
     }
+
+    /**
+     * マウス解放イベントを処理する。
+     *
+     * @param mouseX マウスのX座標
+     * @param mouseY マウスのY座標
+     * @param button マウスボタン番号
+     * @return イベントが処理された場合true
+     */
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        MFGuiEvent event = MFGuiEvent.mouseReleased(
+                mouseX,
+                mouseY,
+                button,
+                0
+        );
+
+        if (handler.handle(
+                guiDefinition,
+                createGuiContext(null, mouseX, mouseY, 0.0F),
+                event
+        )) return true;
+
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    /**
+     * マウス移動イベントを処理する。
+     *
+     * @param mouseX マウスのX座標
+     * @param mouseY マウスのY座標
+     */
+    @Override
+    public void mouseMoved(double mouseX, double mouseY) {
+        MFGuiEvent event = MFGuiEvent.mouseMoved(
+                mouseX,
+                mouseY
+        );
+
+        handler.handle(
+                guiDefinition,
+                createGuiContext(null, mouseX, mouseY, 0.0F),
+                event
+        );
+
+        super.mouseMoved(mouseX, mouseY);
+    }
+
+    /**
+     * キー押下イベントを処理する。
+     *
+     * @param keyCode キーコード
+     * @param scanCode スキャンコード
+     * @param modifiers 修飾キー情報
+     * @return イベントが処理された場合true
+     */
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        MFGuiEvent event = MFGuiEvent.keyPressed(
+                keyCode,
+                scanCode,
+                modifiers
+        );
+
+        if (handler.handle(
+                guiDefinition,
+                createGuiContext(null, 0.0, 0.0, 0.0F),
+                event
+        )) return true;
+
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
     /**
      * GUI定義を取得する。
      *
@@ -159,6 +229,15 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
      */
     protected MFGuiRenderer getGuiRenderer() {
         return guiRenderer;
+    }
+
+    /**
+     * GUIイベント管理クラスを取得する。
+     *
+     * @return GUiイベント管理クラス
+     */
+    protected MFGuiEventHandler getGui8EventHandler() {
+        return handler;
     }
 
     /**
