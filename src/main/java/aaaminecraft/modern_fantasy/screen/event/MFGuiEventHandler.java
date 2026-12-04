@@ -4,6 +4,7 @@ import aaaminecraft.modern_fantasy.screen.component.MFGuiComponent;
 import aaaminecraft.modern_fantasy.screen.core.MFGuiDefinition;
 import aaaminecraft.modern_fantasy.screen.layout.MFGuiContext;
 import aaaminecraft.modern_fantasy.screen.layout.MFGuiLayout;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Comparator;
 import java.util.List;
@@ -69,6 +70,66 @@ public final class MFGuiEventHandler {
             MFGuiContext context,
             MFGuiEvent event
     ) {
+        MFGuiContext.Bounds componentBounds = getComponentBounds(component, context);
+
+        // マウスイベントはコンポーネントの領域内でのみ処理する。
+        if (event.isMouseEvent()
+         && !componentBounds.contains(event.mouseX(), event.mouseY())) return false;
+
+        MFGuiContext componentContext = context.withParentBounds(componentBounds);
+
+        return switch (event.type()) {
+            case MOUSE_CLICKED -> component.mouseClicked(
+                    componentContext,
+                    event.mouseX(),
+                    event.mouseY(),
+                    event.button());
+
+            case MOUSE_RELEASED -> component.mouseReleased(
+                    componentContext,
+                    event.mouseX(),
+                    event.mouseY(),
+                    event.button());
+
+            case MOUSE_MOVED -> {
+                component.mouseMoved(
+                        componentContext,
+                        event.mouseX(),
+                        event.mouseY());
+                yield false;
+            }
+
+            case MOUSE_SCROLLED -> component.mouseScrolled(
+                    componentContext,
+                    event.mouseX(),
+                    event.mouseY(),
+                    event.scrollDeltaX(),
+                    event.scrollDeltaY()
+            );
+
+            case KEY_PRESSED -> component.keyPressed(
+                    componentContext,
+                    event.keyCode(),
+                    event.scanCode(),
+                    event.modifiers()
+            );
+
+            case KEY_RELEASED -> component.keyReleased(
+                    componentContext,
+                    event.keyCode(),
+                    event.scanCode(),
+                    event.modifiers()
+            );
+
+            case CHAR_TYPED -> component.charTyped(
+                    componentContext,
+                    event.character(),
+                    event.modifiers()
+            );
+        };
+    }
+
+    private static MFGuiContext.@NotNull Bounds getComponentBounds(MFGuiComponent component, MFGuiContext context) {
         MFGuiContext.Bounds parentBounds = context.parentBounds();
         MFGuiLayout.ResolvedLayout resolved =
                 component.getLayout().resolved(
@@ -78,51 +139,11 @@ public final class MFGuiEventHandler {
                         parentBounds.height()
                 );
 
-        MFGuiContext.Bounds componentBounds =
-                new MFGuiContext.Bounds(
-                        resolved.x(),
-                        resolved.y(),
-                        resolved.width(),
-                        resolved.height()
-                );
-
-        // マウスイベントはコンポーネントの領域内でのみ処理する。
-        if (event.isMouseEvent()
-         && !componentBounds.contains(event.mouseX(), event.mouseY())) return false;
-
-        MFGuiContext componentContext =
-                context.withParentBounds(componentBounds);
-
-        return switch (event.type()) {
-            case MOUSE_CLICKED -> component.mouseClicked(
-
-                    event.mouseX(),
-                    event.mouseY(),
-                    event.button()
-            );
-
-            case MOUSE_RELEASED -> component.mouseReleased(
-                    event.mouseX(),
-                    event.mouseY(),
-                    event.button()
-            );
-
-            case MOUSE_MOVED -> {
-                component.mouseMoved(
-                        event.mouseX(),
-                        event.mouseY()
-                );
-                yield false;
-            }
-
-            case MOUSE_SCROLLED, KEY_RELEASED, CHAR_TYPED -> false;
-
-            case KEY_PRESSED -> component.keyPressed(
-                    event.keyCode(),
-                    event.scanCode(),
-                    event.modifiers()
-            );
-
-        };
+        return new MFGuiContext.Bounds(
+                resolved.x(),
+                resolved.y(),
+                resolved.width(),
+                resolved.height()
+        );
     }
 }

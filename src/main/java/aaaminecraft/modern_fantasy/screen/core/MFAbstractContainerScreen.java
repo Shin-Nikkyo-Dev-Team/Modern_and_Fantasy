@@ -109,6 +109,21 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
     }
 
     /**
+     * GUIコンポーネントの更新処理を実行する。
+     * Minecraftの画面更新処理から呼び出され、
+     * 表示中のGUIコンポーネントへ更新処理を伝える。
+     */
+    @Override
+    protected void containerTick() {
+
+        for (var component : guiDefinition.getComponents()) {
+            if (!component.isVisible()) continue;
+        }
+
+        super.containerTick();
+    }
+
+    /**
      * マウスクリックイベントを処理する。
      *
      * <p>
@@ -189,6 +204,30 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
     }
 
     /**
+     * マウスホイールのスクロールイベントを処理する。
+     *
+     * @param mouseX マウスのX座標
+     * @param mouseY マウスのY座標
+     * @param delta スクロール量
+     * @return イベントが処理された場合はtrue
+     */
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+        MFGuiEvent event = MFGuiEvent.mouseScrolled(
+                mouseX,
+                mouseY,
+                0.0,
+                delta
+        );
+
+        MFGuiContext context = createGuiContext(null, mouseX, mouseY, 0.0F);
+        if (handler.handle(guiDefinition, context, event)) return true;
+
+
+        return super.mouseScrolled(mouseX, mouseY, delta);
+    }
+
+    /**
      * キー押下イベントを処理する。
      *
      * @param keyCode キーコード
@@ -211,6 +250,48 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
         )) return true;
 
         return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    /**
+     * キー解放イベントを処理する。
+     *
+     * @param keyCode キーコード
+     * @param scanCode スキャンコード
+     * @param modifiers 修飾キー情報
+     * @return イベントが処理された場合はtrue
+     */
+    @Override
+    public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
+        MFGuiEvent event = MFGuiEvent.keyReleased(
+                keyCode,
+                scanCode,
+                modifiers
+        );
+
+        MFGuiContext context = createGuiContext(null, 0.0, 0.0, 0.0F);
+        if (handler.handle(guiDefinition, context, event)) return true;
+
+        return super.keyReleased(keyCode, scanCode, modifiers);
+    }
+
+    /**
+     * 文字入力イベントを処理する。
+     *
+     * @param codePoint 入力された文字
+     * @param modifiers 修飾キー情報
+     * @return イベントが処理された場合はtrue
+     */
+    @Override
+    public boolean charTyped(char codePoint, int modifiers) {
+        MFGuiEvent event = MFGuiEvent.charTyped(
+                codePoint,
+                modifiers
+        );
+
+        MFGuiContext context = createGuiContext(null, 0.0, 0.0, 0.0F);
+        if (handler.handle(guiDefinition, context, event)) return true;
+
+        return super.charTyped(codePoint, modifiers);
     }
 
     /**

@@ -81,12 +81,14 @@ public abstract class MFGuiComponent {
     /**
      * マウスクリックイベントを処理する。
      *
-     * @param mouseX マウスX座標
-     * @param mouseY マウスY座標
-     * @param button マウスボタン番号
+     * @param context 入力コンテキスト
+     * @param mouseX  マウスX座標
+     * @param mouseY  マウスY座標
+     * @param button  マウスボタン番号
      * @return イベントを処理した場合true
      */
     public boolean mouseClicked(
+            MFGuiContext context,
             double mouseX,
             double mouseY,
             int button
@@ -97,12 +99,14 @@ public abstract class MFGuiComponent {
     /**
      * マウスボタン解放イベントを処理する。
      *
-     * @param mouseX マウスX座標
-     * @param mouseY マウスY座標
-     * @param button マウスボタン番号
+     * @param context 入力コンテキスト
+     * @param mouseX  マウスX座標
+     * @param mouseY  マウスY座標
+     * @param button  マウスボタン番号
      * @return イベントを処理した場合true
      */
     public boolean mouseReleased(
+            MFGuiContext context,
             double mouseX,
             double mouseY,
             int button
@@ -113,10 +117,12 @@ public abstract class MFGuiComponent {
     /**
      * マウス移動イベントを処理する。
      *
-     * @param mouseX マウスX座標
-     * @param mouseY マウスY座標
+     * @param context　入力コンテキスト
+     * @param mouseX  マウスX座標
+     * @param mouseY  マウスY座標
      */
     public void mouseMoved(
+            MFGuiContext context,
             double mouseX,
             double mouseY
     ) {
@@ -124,16 +130,72 @@ public abstract class MFGuiComponent {
     }
 
     /**
-     * キー入力イベントを処理する。
+     * マウススクロールイベントを処理する。
      *
+     * @param context 入力コンテキスト
+     * @param mouseX マウスX座標
+     * @param mouseY マウスY座標
+     * @param scrollDeltaX 水平方向のスクロール量
+     * @param scrollDeltaY 垂直方向のスクロール量
+     * @return イベントを処理した場合true
+     */
+    public boolean mouseScrolled(
+            MFGuiContext context,
+            double mouseX,
+            double mouseY,
+            double scrollDeltaX,
+            double scrollDeltaY
+    ) {
+        return false;
+    }
+
+    /**
+     * キー押下イベントを処理する。
+     *
+     * @param context   入力コンテキスト
+     * @param keyCode   キーコード
+     * @param scanCode  スキャンコード
+     * @param modifiers 修飾キー情報
+     * @return イベントを処理した場合true
+     */
+    public boolean keyPressed(
+            MFGuiContext context,
+            int keyCode,
+            int scanCode,
+            int modifiers
+    ) {
+        return false;
+    }
+
+    /**
+     * キー解放イベントを処理する。
+     *
+     * @param context 入力コンテキスト
      * @param keyCode キーコード
      * @param scanCode スキャンコード
      * @param modifiers 修飾キー情報
      * @return イベントを処理した場合true
      */
-    public boolean keyPressed(
+    public boolean keyReleased(
+            MFGuiContext context,
             int keyCode,
             int scanCode,
+            int modifiers
+    ) {
+        return false;
+    }
+
+    /**
+     * 文字入力イベントを処理する。
+     *
+     * @param context 入力コンテキスト
+     * @param character 入力文字
+     * @param modifiers 修飾キー情報
+     * @return イベントを処理した場合true
+     */
+    public boolean charTyped(
+            MFGuiContext context,
+            char character,
             int modifiers
     ) {
         return false;

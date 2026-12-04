@@ -34,7 +34,6 @@ public record MFGuiContext(
      * コンテキスト生成時の値を検証する。
      */
     public MFGuiContext {
-        Objects.requireNonNull(graphics, "Graphics must not be null.");
         Objects.requireNonNull(parentBounds, "ParentBounds must not be null.");
 
         if (!Double.isFinite(mouseX) || !Double.isFinite(mouseY))
