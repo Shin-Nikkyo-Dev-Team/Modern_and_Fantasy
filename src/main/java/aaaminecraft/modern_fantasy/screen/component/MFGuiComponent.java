@@ -31,6 +31,11 @@ public abstract class MFGuiComponent {
     private MFGuiLayout layout;
 
     /**
+     * コンポーネントに設定されたツールチップ。
+     */
+    private MFGuiTooltip tooltip;
+
+    /**
      * コンポーネントの表示状態。
      */
     private boolean visible = true;
@@ -39,6 +44,21 @@ public abstract class MFGuiComponent {
      * コンポーネントの操作可能状態。
      */
     private boolean enabled = true;
+
+    /**
+     * フォーカスを受け取れるかどうか。
+     */
+    private boolean focused;
+
+    /**
+     * フォーカスを取得できるかどうか。
+     */
+    private boolean focusable;
+
+    /**
+     * マウスカーソルがコンポーネント上にあるかどうか。
+     */
+    private boolean hovered;
 
     /**
      * コンポーネントの描画レイヤー。
@@ -69,7 +89,6 @@ public abstract class MFGuiComponent {
     /**
      * コンポーネントを更新する。
      *
-     *
      * <p>
      *     アニメーションや表示状態の更新などに使用する。
      * </p>
@@ -77,6 +96,31 @@ public abstract class MFGuiComponent {
      * @param partialTick 描画フレームの部分Tick値
      */
     public void tick(float partialTick) {}
+
+    /**
+     * フォーカスを取得した時に呼び出される。
+     *
+     * <p>
+     *     コンポーネント側で必要な初期化処理を実装する。
+     * </p>
+     */
+    public void onFocusGained() {}
+
+    /**
+     * フォーカスを失った時に呼び出される。
+     *
+     * <p>
+     *     コンポーネント側で必要な終了処理を実装する。
+     * </p>
+     */
+    public void onFocusLost() {}
+
+    /**
+     * ホバー状態が変化した時に呼び出される。
+     *
+     * @param hovered 新しいホバー状態
+     */
+    public void onHoverChanged(boolean hovered) {}
 
     /**
      * マウスクリックイベントを処理する。
@@ -206,6 +250,84 @@ public abstract class MFGuiComponent {
      */
     public String getId() {
         return id;
+    }
+
+    /**
+     * 設定されているツールチップを取得する。
+     *
+     * @return ツールチップ。未設定の場合はnull
+     */
+    public MFGuiTooltip getTooltip() {
+        return tooltip;
+    }
+
+    /**
+     * ツールチップを設定する。
+     *
+     * @param tooltip ツールチップ。nullの場合は解除する
+     */
+    public void setTooltip(MFGuiTooltip tooltip) {
+        this.tooltip = tooltip;
+    }
+
+    /**
+     * フォーカスを受け取れるか取得する。
+     *
+     * @return フォーカス可能ならtrue
+     */
+    public boolean isFocused() {
+        return focused;
+    }
+
+    /**
+     * フォーカス可能かどうかを設定する。
+     *
+     * @param focused フォーカス可能にする場合はtrue
+     */
+    public void setFocused(boolean focused) {
+        this.focused = focused;
+    }
+
+    /**
+     * フォーカスを取得できるか取得する。
+     *
+     * @return フォーカス可能ならtrue
+     */
+    public boolean isFocusable() {
+        return focusable;
+    }
+
+    /**
+     * フォーカス可能かどうかを設定する。
+     *
+     * @param focusable フォーカス可能にする場合はtrue
+     */
+    public void setFocusable(boolean focusable) {
+        this.focusable = focusable;
+    }
+
+    /**
+     * マウスカーソルがコンポーネント上にあるか取得する。
+     *
+     * @return ホバー上ならtrue
+     */
+    public boolean isHovered() {
+        return hovered;
+    }
+
+    /**
+     * ホバーの状態を更新する。
+     * <p>
+     *     状態が変化した場合のみ通知を実行する。
+     * </p>
+     *
+     * @param hovered 新しいホバー状態
+     */
+    public void setHovered(boolean hovered) {
+        if (this.hovered == hovered) return;
+
+        this.hovered = hovered;
+        onHoverChanged(hovered);
     }
 
     /**

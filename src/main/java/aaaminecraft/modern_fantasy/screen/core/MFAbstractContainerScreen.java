@@ -3,6 +3,7 @@ package aaaminecraft.modern_fantasy.screen.core;
 import aaaminecraft.modern_fantasy.screen.event.MFGuiEvent;
 import aaaminecraft.modern_fantasy.screen.event.MFGuiEventHandler;
 import aaaminecraft.modern_fantasy.screen.layout.MFGuiContext;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -109,18 +110,53 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
     }
 
     /**
+     * GUI全体を描画する。
+     *
+     * <p>
+     *     基底クラスによる通常の画面描画を実行した後、
+     *     GUIコンポーネントのツールチップを描画する。
+     * </p>
+     *
+     * @param guiGraphics 描画コンテキスト
+     * @param mouseX マウスのX座標
+     * @param mouseY マウスのY座標
+     * @param partialTick Tick間の補間値
+     */
+    @Override
+    public void render(
+            GuiGraphics guiGraphics,
+            int mouseX,
+            int mouseY,
+            float partialTick
+    ) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
+
+        handler.getTooltipManager().getVisibleTooltip()
+                .ifPresent(tooltip -> guiGraphics
+                        .renderComponentTooltip(
+                                Minecraft.getInstance().font,
+                                tooltip.lines(),
+                                mouseX,
+                                mouseY
+                        )
+                );
+    }
+
+    /**
      * GUIコンポーネントの更新処理を実行する。
      * Minecraftの画面更新処理から呼び出され、
      * 表示中のGUIコンポーネントへ更新処理を伝える。
      */
     @Override
     protected void containerTick() {
+        super.containerTick();
 
         for (var component : guiDefinition.getComponents()) {
             if (!component.isVisible()) continue;
+            component.tick(1.0F);
         }
 
-        super.containerTick();
+        handler.getTooltipManager().tick();
     }
 
     /**
@@ -317,7 +353,7 @@ public abstract class MFAbstractContainerScreen<T extends AbstractContainerMenu>
      *
      * @return GUiイベント管理クラス
      */
-    protected MFGuiEventHandler getGui8EventHandler() {
+    protected MFGuiEventHandler getGuiEventHandler() {
         return handler;
     }
 
