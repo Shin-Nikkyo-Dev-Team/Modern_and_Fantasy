@@ -1,1 +1,0 @@
-package aaaminecraft.modern_fantasy.logics.energy.core;

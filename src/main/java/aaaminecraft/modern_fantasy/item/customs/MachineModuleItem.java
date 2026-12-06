@@ -1,7 +1,7 @@
 package aaaminecraft.modern_fantasy.item.customs;
 
-import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleDefinition;
-import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleRegistry;
+import aaaminecraft.modern_fantasy.logics.mechanical_crafter.module.MachineModuleDefinition;
+import aaaminecraft.modern_fantasy.logics.mechanical_crafter.module.MachineModuleRegistry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 

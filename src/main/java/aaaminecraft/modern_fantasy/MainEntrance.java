@@ -5,7 +5,7 @@ import aaaminecraft.modern_fantasy.block.blockentity.MFBlockEntities;
 import aaaminecraft.modern_fantasy.entity.MFEntities;
 import aaaminecraft.modern_fantasy.item.MFCreativeTabs;
 import aaaminecraft.modern_fantasy.item.MFItems;
-import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleInitializer;
+import aaaminecraft.modern_fantasy.logics.mechanical_crafter.module.MachineModuleInitializer;
 import aaaminecraft.modern_fantasy.menu.MFMenuTypes;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;

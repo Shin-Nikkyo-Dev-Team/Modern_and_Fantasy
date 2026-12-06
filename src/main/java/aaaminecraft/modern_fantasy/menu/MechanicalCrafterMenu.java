@@ -2,8 +2,8 @@ package aaaminecraft.modern_fantasy.menu;
 
 import aaaminecraft.modern_fantasy.block.MFBlocks;
 import aaaminecraft.modern_fantasy.block.blockentity.MechanicalCrafterBlockEntity;
-import aaaminecraft.modern_fantasy.logics.machine.core.MachineModuleInventory;
-import aaaminecraft.modern_fantasy.logics.machine.module.MachineModuleDefinition;
+import aaaminecraft.modern_fantasy.logics.mechanical_crafter.core.MachineModuleInventory;
+import aaaminecraft.modern_fantasy.logics.mechanical_crafter.module.MachineModuleDefinition;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -62,12 +62,13 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
         MachineModuleInventory processingInventory = mechanicalEntity.getProcessingInventory();
         MachineModuleDefinition definition = mechanicalEntity.getModuleDefinition().orElse(null);
 
-        int inputCount = 
-            definition == null ? 0 
-            : definition.inputSlotCount();
-        int outputCount =
-             definition == null ? 0 
-             : definition.outputSlotCount();
+        int inputCount;
+        if (definition == null) inputCount = 0;
+        else inputCount = definition.inputSlotCount();
+
+        int outputCount;
+        if (definition == null) outputCount = 0;
+        else outputCount = definition.outputSlotCount();
 
         // 入力・出力それぞれの必要行数
         int inputRows = (inputCount + MAX_COLUMNS - 1) / MAX_COLUMNS;
