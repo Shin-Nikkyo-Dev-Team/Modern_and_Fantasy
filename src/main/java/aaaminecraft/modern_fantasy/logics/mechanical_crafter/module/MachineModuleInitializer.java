@@ -23,7 +23,7 @@ public final class MachineModuleInitializer {
     private MachineModuleInitializer() {}
 
     public static void initialize() {
-        if (!initialized) return;
+        if (initialized) return;
 
         registerMechanicalCrafterModules();
         initialized = true;
