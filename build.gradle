@@ -18,6 +18,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
     id 'checkstyle'
     id 'com.github.jk1.dependency-license-report' version '2.9'
+    id 'org.jetbrains.kotlin.jvm' version '1.9.22'
 }
 
 apply plugin: 'org.spongepowered.mixin'
@@ -31,6 +32,10 @@ base {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+kotlin {
+    jvmToolchain(17)
 }
 
 jar {
@@ -152,6 +157,10 @@ repositories {
     // flatDir {
     //     dir 'libs'
     // }
+    maven {
+        name = 'Kotlin for Forge'
+        url = 'https://thedarkcolour.github.io/KotlinForForge/'
+    }
 }
 
 dependencies {
@@ -178,6 +187,7 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    implementation 'thedarkcolour:kotlinforforge:4.10.0'
 
 }
 
@@ -217,6 +227,12 @@ tasks.named('jar', Jar).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions {
+        jvmTarget = '17'
+    }
 }
 
 
