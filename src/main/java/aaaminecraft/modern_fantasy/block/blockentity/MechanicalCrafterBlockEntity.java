@@ -4,6 +4,7 @@ import aaaminecraft.modern_fantasy.MainEntrance;
 import aaaminecraft.modern_fantasy.item.customs.MachineModuleItem;
 import aaaminecraft.modern_fantasy.logics.energy.electronic.ElectricalEnergyDefinition;
 import aaaminecraft.modern_fantasy.logics.mechanical_crafter.core.MachineModuleInventory;
+import aaaminecraft.modern_fantasy.logics.mechanical_crafter.core.ProcessingState;
 import aaaminecraft.modern_fantasy.logics.mechanical_crafter.module.MachineModuleDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -42,8 +43,29 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
     /** モジュール専用インベントリのNBTキー */
     private static final String TAG_PROCESSING_INVENTORY = "processing_inventory";
 
+    /** 処理状態のNBTキー */
+    private static final String TAG_PROCESSING_STATE = "processing_state";
+
+    /** 現在の進行度のNBTキー */
+    private static final String TAG_PROGRESS = "progress";
+
+    /** 最大進行度のNBTキー */
+    private static final String TAG_MAX_PROGRESS = "max_progress";
+
     /** エネルギー容量 */
     private static final double ENERGY_CAPACITY = 10000.0;
+
+    /** 現在の処理状態 */
+    private ProcessingState processingState = ProcessingState.IDLE;
+
+    /** 現在の処理進行度 */
+    private int progress;
+
+    /** 最大処理進行度 */
+    private int maxProgress;
+
+    /** 現在装着されているモジュールの専用インベントリ */
+    private MachineModuleInventory processingInventory;
 
     /**
      * モジュール専用インベントリ。
@@ -57,7 +79,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
         /**
          * スロットにアイテムを挿入できるか判定する。
-         *
          * @param slot  スロット番号
          * @param stack 挿入するアイテム
          * @return 装着可能ならtrue
@@ -72,7 +93,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
         /**
          * スロットの最大スタック数を取得する。
-         *
          * @param slot スロット番号
          * @return 最大スタック数(1)
          */
@@ -83,7 +103,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
         /**
          * インベントリの内容が変更された際に呼び出される。
-         *
          * @param slot 変更されたスロット番号
          */
         @Override
@@ -92,12 +111,8 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
         }
     };
 
-    /** 現在装着されているモジュールの専用インベントリ */
-    private MachineModuleInventory processingInventory;
-
     /**
      * メカニカルクラフターを生成する。
-     *
      * @param pos Blockの座標クラス(BlockPos)
      * @param state Blockの状態クラス(BlockState)
      */
@@ -107,7 +122,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * モジュールインベントリを取得する。
-     *
      * @return モジュール専用ItemStackHandler
      */
     public ItemStackHandler getModuleInventory() {
@@ -116,7 +130,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * 現在装着されているモジュールを取得する。
-     *
      * @return 装備されているモジュール。未装着なら空のItemStack
      */
     public ItemStack getInstalledModule() {
@@ -125,7 +138,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * モジュールが装着されているか判定する。
-     *
      * @return 装着されている場合はtrue
      */
     public boolean hasModule() {
@@ -133,8 +145,15 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
     }
 
     /**
+     * Processing StateのGetter
+     * @return 処理状態
+     */
+    public ProcessingState getProcessingState(){
+        return processingState;
+    }
+
+    /**
      * 現在装着されているモジュールが有効か判定する。
-     *
      * @return 有効なモジュールが装着されている場合はtrue
      */
     public boolean hasValidModule() {
@@ -147,8 +166,60 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
     }
 
     /**
-     * 現在のモジュール定義を取得する。
-     *
+     * 処理状態を更新する。
+     * @param state 新しい処理状態
+     */
+    public void setProcessingState(ProcessingState state) {
+        if (state == null)
+            throw new IllegalArgumentException("Processing state must not be null.");
+        if (this.processingState == state) return;
+
+        this.processingState = state;
+        setChanged();
+    }
+
+    /**
+     * 処理進行度のGetter
+     * @return 処理進行度
+     */
+    public int getProgress() {
+        return progress;
+    }
+
+    /**
+     * 処理進行度のSetter。
+     * <p>最大処理進行度と処理進行度の2つをセットする。</p>
+     * @param progress 現在の進行度
+     * @param maxProgress 最大進行度
+     */
+    public void setProgress(int progress, int maxProgress){
+        if (progress < 0 || maxProgress < 0)
+            throw new IllegalArgumentException("Progress values cannot be negative.");
+
+        this.maxProgress = maxProgress;
+
+        if (maxProgress == 0){
+            this.progress = 0;
+        } else {
+            this.progress = Math.min(progress, maxProgress);
+        }
+    }
+
+    /// 処理進行度
+    public void resetProgress(){
+        setProgress(0, 0);
+    }
+
+    /**
+     * 最大処理進行度のGetter
+     * @return 最大進行度
+     */
+    public int getMaxProgress(){
+        return maxProgress;
+    }
+
+    /**
+     * メカニカルクラフターのdefinitionのGetter
      * @return モジュール定義。未装着・未登録の場合はempty
      */
     public Optional<MachineModuleDefinition> getModuleDefinition() {
@@ -160,8 +231,7 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
     }
 
     /**
-     * モジュール専用インベントリを取得する。
-     *
+     * モジュール専用インベントリのGetter。
      * @return 専用インベントリ。未装着の場合はnull
      */
     public MachineModuleInventory getProcessingInventory() {
@@ -170,7 +240,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * 新しいモジュール専用インベントリを生成する。
-     *
      * @param definition モジュール定義
      * @return 生成されたインベントリ
      */
@@ -186,22 +255,18 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * モジュールを交換する。
-     *
      * <P>
      *     旧モジュールの専用インベントリとモジュール本体を
      *     プレイヤーへ返却した後、新しいモジュールを装着する。
      * </P>
-     *
      * <p>
      *     プレイヤーのインベントリに収容できないアイテムは、
      *     プレイヤーの位置にドロップする。
      * </p>
-     *
      * <p>
      *     この処理はサーバー側でのみ実行する。
      *     成功した場合、新しいモジュールを1個消費する。
      * </p>
-     *
      * @param player 交換を行うプレイヤー
      * @param newModuleStack 装着するモジュール
      * @return 交換に成功した場合true
@@ -250,7 +315,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * 現在のモジュール専用インベントリからアイテムを回収する。
-     *
      * @param player 返却先プレイヤー
      */
     private void returnProcessingItem(ServerPlayer player) {
@@ -269,9 +333,7 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * アイテムをプレイヤーへ返却する、
-     *
      * <p>インベントリに収容できない場合はドロップする。</p>
-     *
      * @param player 返却先プレイヤー
      * @param stack 返却するアイテム
      */
@@ -284,7 +346,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * 機械固有のデータをNBTに保存する。
-     *
      * @param tag 保存先NBT
      */
     @Override
@@ -300,7 +361,6 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
     /**
      * NBTから機械固有のデータを復元する。
-     *
      * <p>
      *     保存データが現在のエネルギー容量を超えている場合は、
      *     現在の最大容量まで補正する。
