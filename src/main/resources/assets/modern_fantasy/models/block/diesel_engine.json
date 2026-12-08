@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "modern_fantasy:block/mechanical_crafter_front",
+    "side": "modern_fantasy:block/machine_side",
+    "top": "modern_fantasy:block/machine_top",
+    "bottom": "modern_fantasy:block/machine_side",
+    "particle": "modern_fantasy:block/machine_side"
+  }
+}
