@@ -87,7 +87,7 @@ public final class MFGuiEventHandler {
                     .getFocusedComponent()
                     .orElse(null);
 
-            if (focused != null) return false;
+            if (focused == null) return false;
             if (!definition.getComponents().contains(focused)) {
                 focusManager.clearFocus();
                 return false;
