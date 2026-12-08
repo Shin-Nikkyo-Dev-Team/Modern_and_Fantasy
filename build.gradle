@@ -19,6 +19,7 @@ plugins {
     id 'checkstyle'
     id 'com.github.jk1.dependency-license-report' version '2.9'
     id 'org.jetbrains.kotlin.jvm' version '1.9.22'
+    id 'org.jetbrains.kotlin.kapt' version '1.9.22'
 }
 
 apply plugin: 'org.spongepowered.mixin'
@@ -161,6 +162,7 @@ repositories {
         name = 'Kotlin for Forge'
         url = 'https://thedarkcolour.github.io/KotlinForForge/'
     }
+    mavenCentral()
 }
 
 dependencies {
@@ -186,8 +188,10 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    kapt 'org.spongepowered:mixin:0.8.5:processor'
+
     implementation 'thedarkcolour:kotlinforforge:4.10.0'
+    testImplementation "org.jetbrains.kotlin:kotlin-test:1.9.22"
 
 }
 

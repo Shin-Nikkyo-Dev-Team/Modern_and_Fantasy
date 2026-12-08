@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *     発電処理はサーバー側で毎tick実行する。
  * </p>
  */
-public abstract class GeneratorBlockEntity extends MachineBlockEntity{
+public abstract class AbstractGeneratorBlockEntity extends MachineBlockEntity{
 
     /**
      * GeneratorBlockEntityを生成する。
@@ -36,7 +36,7 @@ public abstract class GeneratorBlockEntity extends MachineBlockEntity{
      * @param definition     使用するエネルギーの定義
      * @param energyCapacity エネルギー保持容量
      */
-    protected GeneratorBlockEntity(
+    protected AbstractGeneratorBlockEntity(
             BlockEntityType<?> type,
             BlockPos pos,
             BlockState state,
@@ -79,7 +79,7 @@ public abstract class GeneratorBlockEntity extends MachineBlockEntity{
             Level level,
             BlockPos pos,
             BlockState state,
-            GeneratorBlockEntity generator
+            AbstractGeneratorBlockEntity generator
     ) {
         // クライアント側では発電処理を行わない。
         if (level.isClientSide) return;

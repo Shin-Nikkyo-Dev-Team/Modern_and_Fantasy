@@ -45,6 +45,14 @@ public class MFBlockEntities {
                             MFBlocks.MECHANICAL_CRAFTER.get()
                     ).build(null)
             );
+
+    public static final RegistryObject<BlockEntityType<SolarGeneratorBlockEntity>> MOTOR =
+            BLOCK_ENTITIES.register("motor",
+                    () -> BlockEntityType.Builder.of(
+                            MotorBlockEntity::new,
+                            MFBlocks.MOTOR.get()
+                    ).build(null)
+            );
     /**
      * BlockEntityTypeをイベントバスに登録する。
      *

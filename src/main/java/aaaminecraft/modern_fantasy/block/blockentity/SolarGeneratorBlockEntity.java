@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>この発電機は設置した場所による発電制限を持たない。</p>
  */
-public class SolarGeneratorBlockEntity extends GeneratorBlockEntity {
+public class SolarGeneratorBlockEntity extends AbstractGeneratorBlockEntity {
 
     /**
      * 基本発電量(1Tickあたり)
