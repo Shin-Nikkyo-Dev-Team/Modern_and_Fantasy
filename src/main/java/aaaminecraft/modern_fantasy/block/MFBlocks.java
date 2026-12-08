@@ -41,7 +41,7 @@ public class MFBlocks {
     public static final RegistryObject<Block> MAGIC_CONDUIT = registerBlock("magic_conduit",
             () -> new MagicConduitBlock(BlockBehaviour.Properties.copy(Blocks.STONE))); // マジカニウム魔力導管
     public static final RegistryObject<Block> MAGICAL_POWER_CRYSTAL = registerBlock("magical_power_crystal",
-            () -> new MagiccrystalBlock(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK))); // 魔力の結晶
+            () -> new MagicCrystalBlock(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK))); // 魔力の結晶
     public static final RegistryObject<Block> MAGIC_CIRCLE_STAND = registerBlock("magic_circle_stand",
             () -> new MagicCircleStandBlock(BlockBehaviour.Properties.copy(Blocks.STONE)));
     public static final RegistryObject<Block> ALCHEMY_CAULDRON = registerBlock("alchemy_cauldron",

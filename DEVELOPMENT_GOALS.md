@@ -677,4 +677,632 @@ Modern and Fantasy aims to connect the following experiences into a unified game
 2. Discover rare resources, ancient technologies, and unknown blueprints.
 3. Research and analyze discovered technologies.
 4. Develop facilities and weapons using industrial technology and magic engineering.
-5. Build military
+5. Build military capabilities by combining personal abilities with constructed machinery and facilities.
+6. Engage overwhelming threats through total warfare.
+7. Use the results of exploration and combat to advance technological development further.
+
+Exploration, technological development, construction, and combat should each provide meaningful gameplay while contributing to one another.
+
+### 1.3 Gameplay Direction
+
+The project emphasizes four major experiences:
+
+- **Exploration and Discovery:** Discover unknown regions, resources, ancient technologies, and unusual phenomena.
+- **Technological Development:** Research discovered technologies and develop new manufacturing methods and capabilities.
+- **Construction and Manufacturing:** Build machinery, facilities, weapons, and energy infrastructure.
+- **Combat and Total Warfare:** Combine personal combat abilities with constructed technologies, facilities, and weapons to confront powerful threats.
+
+The ultimate goal is to deliver a grand adventure integrated with large-scale warfare.
+
+### 1.4 Development Areas
+
+The main development areas are:
+
+1. Magic Engineering
+2. Industry and Manufacturing
+3. Energy Systems
+4. Machinery and Weapon Development
+5. Combat and Animation
+6. Exploration and Gameplay
+7. Core Foundation and Shared Libraries
+8. Rendering, Presentation, and Gameplay Experience
+
+These systems should be designed to interact with one another rather than remain isolated features.
+
+---
+
+## 2. Development Principles
+
+### 2.1 System Integration
+
+Each feature should have its own implementation and responsibilities while remaining capable of communicating through shared APIs and interfaces.
+
+### 2.2 Reusability
+
+Core implementations should be reusable across multiple machines, weapons, facilities, and gameplay systems.
+
+### 2.3 Extensibility
+
+New energy types, machines, modules, magical systems, and weapons should be addable without requiring large-scale changes to existing systems.
+
+### 2.4 Separation of Responsibilities
+
+Responsibilities among Core, APIs, integrations, internal logic, data management, GUI, rendering, and gameplay systems should be clearly separated.
+
+### 2.5 Compatibility
+
+Existing save data, machine data, and network information should not be broken unnecessarily.
+
+When data formats or identifiers change, migration procedures should be provided when required.
+
+### 2.6 Quality
+
+Build verification, testing, code review, and CI should be integrated into the development process.
+
+### 2.7 Gameplay Consistency
+
+The project should prioritize the gameplay experience provided by each feature, not merely its technical complexity or performance.
+
+New systems should contribute meaningfully to exploration, technological development, construction, combat, or the interaction between them.
+
+---
+
+## 3. Core Foundation
+
+### 3.1 Core Concept
+
+Core Foundation is the central infrastructure shared by the systems that make up Modern and Fantasy.
+
+It manages the design contracts and common functionality intended to remain stable across future Minecraft and Forge version changes.
+
+In this context, invariability does not mean that internal implementations or source code must never change.
+
+It means preserving system responsibilities, data semantics, and fundamental integration contracts while allowing internal implementations and technical foundations to evolve.
+
+### 3.2 Core Areas
+
+Core Foundation consists of the following areas.
+
+#### 3.2.1 Common Data and Identification
+
+- Identification rules for items, blocks, machines, and weapons
+- Common data definitions
+- Management of attributes, materials, and energy types
+- Configuration management
+- Shared registration and loading rules
+
+#### 3.2.2 Energy Infrastructure
+
+- Energy type definitions
+- Shared generation, transportation, and consumption contracts
+- Energy networks
+- Connection points and supply/consumption interfaces
+- Energy loss and conversion management
+
+#### 3.2.3 Machinery Infrastructure
+
+- Common machine interfaces
+- Machine operating states
+- Input and output processing
+- Connection ports
+- Module and extension mechanisms
+- Integration with multiblock structures
+
+#### 3.2.4 Combat Infrastructure
+
+- Damage calculation
+- Attributes and resistances
+- Status effects
+- Common weapon specifications
+- Attack and skill processing
+- Combat state management
+
+#### 3.2.5 Persistence and Synchronization
+
+- World data persistence
+- Machine and network state persistence
+- Player data persistence
+- Multiplayer synchronization
+- Data version management
+- Data migration
+
+#### 3.2.6 API and Event Infrastructure
+
+- Communication contracts between systems
+- APIs for content extensions
+- Event notifications
+- Integration interfaces for external mods
+- Extension registration rules
+
+### 3.3 System Architecture
+
+Modern and Fantasy follows the following architectural layers.
+
+| Layer | Responsibility |
+|---|---|
+| Core Foundation | Shared contracts and fundamental systems |
+| Integration | Integration with external systems such as Epic Fight and rendering technologies |
+| Gameplay Systems | Magic engineering, machinery, weapons, and combat |
+| Content | Individual weapons, machines, spells, enemies, and dungeons |
+
+Core Foundation should not directly depend on specific external mods.
+
+Changes in external mod specifications should generally be isolated within the Integration layer.
+
+### 3.4 Core Foundation Completion Criteria
+
+The initial Core Foundation is considered ready for release when:
+
+- Responsibilities and interfaces for all core areas are defined.
+- Energy generation, transportation, and consumption operate correctly.
+- New machines can be implemented using the shared machinery infrastructure.
+- Weapons can use the combat infrastructure from attack execution through damage processing.
+- World, machine, and network data can be saved and restored correctly.
+- New content can be added without large-scale Core modifications.
+- No critical crashes or data corruption remain.
+
+Completion of Core Foundation does not mean that all gameplay content is complete.
+
+---
+
+## 4. Languages and Development Environment
+
+### 4.1 Supported Languages
+
+This project officially supports both Java and Kotlin.
+
+| Language | Status |
+|---|---|
+| Java | Officially supported |
+| Kotlin | Officially supported |
+
+Neither language is mandatory. Developers may choose the language they are most comfortable with.
+
+### 4.2 Package Structure
+
+The shared root package is:
+
+`aaaminecraft.modern_fantasy`
+
+Java and Kotlin must not have separate package hierarchies.
+
+Source files are placed in their conventional Gradle source directories, but classes belonging to the same feature may share the same logical package.
+
+### 4.3 API Policy
+
+The project provides APIs that are accessible and convenient from both Java and Kotlin.
+
+Core principles:
+
+- Define shared functionality and contracts once.
+- Maintain Java-friendly public interfaces.
+- Provide Kotlin extensions and properties where appropriate.
+- Keep API behavior and contracts consistent across languages.
+- Avoid duplicating the implementation of the same functionality.
+
+### 4.4 Technology Stack
+
+| Item | Technology |
+|---|---|
+| Minecraft | 1.20.1 |
+| Mod Loader | Forge |
+| JVM | Java 17 |
+| Build System | Gradle |
+| Kotlin Runtime Support | KotlinForForge |
+| Main Package | `aaaminecraft.modern_fantasy` |
+
+---
+
+## 5. Magic Engineering System
+
+### 5.1 Core Concept
+
+Magic Engineering is one of the central systems of this project.
+
+Magic is not treated merely as a collection of special effects. It is part of a technological framework connected to energy, matter, machinery, and control systems.
+
+Industrial technology serves as its foundation, upon which a distinct technological framework based on Magicanium and magical structures is developed.
+
+Magic Engineering does not completely replace conventional industry. Instead, it provides capabilities that conventional industrial technology cannot achieve alone or offers significant advantages in specific situations.
+
+### 5.2 Magicanium (Ma)
+
+Magicanium is a fictional element at the center of the project's magical system.
+
+| Property | Definition |
+|---|---|
+| Name | Magicanium |
+| Symbol | Ma |
+| Atomic Number | 123 |
+| Classification | Universal Metallic Substance |
+| Characteristic | An element with inherent energy |
+
+Magicanium acts as a catalyst that enables magic to operate beyond ordinary physical laws.
+
+#### Magic Nucleus
+
+Magicanium possesses a unique magic nucleus.
+
+Its position is defined as outside the K shell and inside the L shell.
+
+Magicanium is the only element that possesses a magic nucleus.
+
+#### Magical Energy
+
+Magical energy is generated through work performed when magical particles move the magic nucleus of Magicanium.
+
+Magical energy is produced when magical particles gather within Magicanium and exceed its capacity.
+
+#### Magical Attributes
+
+The currently defined attributes are:
+
+- Fire
+- Wind
+- Earth
+- Water
+- Ice
+- Soil
+- Light
+- Darkness
+- Plant
+- Sound
+
+The magical system is intended to use an ancient language and Magicanium as a catalyst.
+
+Magic itself exists as a natural phenomenon in the world, with certain phenomena occurring only in specific locations or under particular conditions.
+
+In addition to magical applications through Magic Engineering, players should be able to discover, learn, and personally use magic.
+
+Detailed laws, attribute interactions, and individual spell implementations will be specified separately.
+
+### 5.3 Applications of Magic Engineering
+
+Magic Engineering primarily supports the following applications:
+
+- Magical ammunition, weapons, and armor
+- Specialized combat facilities
+- Machinery powered by magical energy
+- Advanced defensive installations
+- Limited high-consumption life and environmental systems, such as lighting, heating, and food support
+
+Conventional industrial production remains primarily based on industrial technology, while Magic Engineering supplements and extends its capabilities.
+
+---
+
+## 6. Energy Systems
+
+### 6.1 Core Concept
+
+Energy is treated as a physical quantity representing the capacity to perform work.
+
+The project handles electronic energy and magical energy.
+
+### 6.2 Energy Types
+
+- Electronic Energy
+- Magical Energy
+
+Each energy type has its own properties and definitions while remaining accessible through a shared machinery interface.
+
+### 6.3 Energy Networks
+
+Energy generation, transportation, and consumption are managed through networks.
+
+Basic flow:
+
+1. Energy Generation
+2. Energy Transportation
+3. Energy Consumption
+
+Design principles:
+
+- Shared network architecture
+- Transmission losses based on cables and connection paths
+- Configurable supply amounts
+- Multiple voltage tiers
+- Conversion when changing voltage tiers
+- Machine connections through connection points
+- Graph-based connectivity and BFS traversal
+- UUID-based network identification
+- Support for network merging and splitting
+
+Independent energy storage blocks are excluded from the initial implementation priority. The first priority is the generation, transportation, and consumption infrastructure.
+
+---
+
+## 7. Machinery and Manufacturing
+
+### 7.1 Core Concept
+
+Machines are designed as systems that consume energy and materials to perform operations.
+
+Machine-specific behavior should be separated from the shared machinery infrastructure.
+
+### 7.2 Mechanical Crafter
+
+Mechanical Crafter is a modular machine system whose functionality can be changed by replacing its installed module.
+
+Modules define properties such as input slots, output slots, and processing behavior.
+
+Current module definitions:
+
+| Module ID | Input Slots | Output Slots |
+|---|---:|---:|
+| `modern_fantasy:excavation` | 1 | 9 |
+| `modern_fantasy:smelting` | 3 | 1 |
+| `modern_fantasy:procession` | 4 | 2 |
+| `modern_fantasy:metalworking` | 2 | 1 |
+
+Module definitions should remain separate from the machine's core implementation to simplify future extensions.
+
+### 7.3 GUI
+
+The GUI system uses a shared framework with machine-specific presentation and interaction components.
+
+Current design areas:
+
+- Common Screen
+- GUI Definitions
+- GUI Components
+- Layout
+- Rendering
+- Event Handling
+- Animation
+- Texture Management
+
+Machine-specific interfaces should remain separate from the shared GUI infrastructure.
+
+---
+
+## 8. Weapon and Research Development Systems
+
+### 8.1 Core Concept
+
+Weapons are one of the major technological development and combat elements of Modern and Fantasy.
+
+They are not treated merely as offensive items. Instead, they are part of a technological framework developed through research, design, manufacturing, operation, and improvement.
+
+The value of a weapon comes not only from its attack performance, but also from its development process, mechanical structure, operational presentation, and influence on the battlefield.
+
+### 8.2 Weapon Scale
+
+Weapon development is not limited to a particular scale.
+
+The project aims to support:
+
+- Portable personal weapons
+- Heavy firearms
+- Fixed artillery
+- Automated defensive installations
+- Vehicles and large mobile weapons
+- Large-scale magical weapons
+- Super-heavy weapons integrated into fortresses
+
+Personal weapons and enormous facility-scale weapons should belong to a consistent weapon system.
+
+### 8.3 Research and Development Process
+
+Weapon development follows these stages:
+
+1. **Technology Discovery:** Obtain blueprints, technical documents, and unknown materials through exploration and combat.
+2. **Analysis and Research:** Investigate the structure, required materials, and operating principles of discovered technologies.
+3. **Design:** Determine the weapon's configuration, required facilities, and functionality.
+4. **Prototyping:** Manufacture a prototype and establish its basic functionality.
+5. **Testing and Verification:** Evaluate performance and operational stability.
+6. **Deployment:** Make the weapon available for regular production and operation.
+7. **Improvement:** Use research results and knowledge gained through actual combat to improve performance.
+
+Research should not rely solely on spending points to unlock weapons. It should emphasize the process of understanding and realizing technologies through design, manufacturing, and experimentation.
+
+### 8.4 Weapon Design Philosophy
+
+Weapons should have distinct design philosophies rather than existing only as simple upgrades.
+
+Examples include:
+
+- High-output weapons
+- Rapid-fire weapons
+- Magic-integrated weapons
+- Defensive weapons
+- Area-control weapons
+- Special-effect weapons
+
+Specific performance, manufacturing requirements, and operating conditions will be defined individually for each weapon.
+
+### 8.5 Integration with Magic Engineering
+
+Industrial technology serves as the foundation for weapons that combine conventional machinery with Magic Engineering.
+
+Examples include:
+
+- Weapons using Magicanium alloys
+- Ammunition with elemental or special effects
+- Heavy artillery powered by magical energy
+- Defensive installations incorporating magical circuits
+- Large weapons combining industrial and magical mechanisms
+
+Industrial weapons that do not use Magic Engineering must also remain viable as an independent technological approach.
+
+### 8.6 Operation Methods
+
+Weapons should primarily support automated operation.
+
+Players should also be able to directly operate weapons when appropriate.
+
+Future extensibility for NPC-operated weapons should be considered.
+
+Automated control, direct operation, and NPC operation should be selected according to the characteristics of each weapon.
+
+### 8.7 Mechanical Operation and Presentation
+
+Weapons should emphasize not only performance, but also their presence and credibility as functioning machines.
+
+Presentation elements include:
+
+- Deployment and retraction of large mechanisms
+- Movement of barrels and mechanical components
+- Energy charging
+- Cooling and heat dissipation
+- Firing and attack animations
+- Impact and attack results
+- Operation of large machinery
+
+The larger the weapon, the more its animations, audio, and visual effects should reflect its scale and mechanical structure.
+
+### 8.8 Battlefield Impact
+
+Weapons and facilities should not merely support the player. They should directly participate in combat and influence the battlefield.
+
+Players should combine personal combat abilities with constructed facilities, weapons, and defensive networks to confront powerful threats.
+
+---
+
+## 9. Combat and Animation Systems
+
+### 9.1 Core Concept
+
+The combat system aims to provide custom damage calculation, weapon specifications, attributes, status effects, and skill systems.
+
+Epic Fight is adopted as a required dependency and used as a foundation for animation and combat presentation.
+
+However, Modern and Fantasy retains ownership of its gameplay rules and combat design.
+
+Integration with Epic Fight should be handled through a dedicated Integration Layer. Core Foundation should not directly depend on Epic Fight's internal implementation.
+
+### 9.2 Responsibility Separation
+
+| System | Main Responsibilities |
+|---|---|
+| Modern and Fantasy Core | Damage, attributes, weapon performance, skills, and combat rules |
+| Combat Integration | Data and process integration with Epic Fight |
+| Epic Fight | Animation playback, combat presentation, and supported character control |
+| MF Custom Animation | Custom weapon and action animations |
+
+Epic Fight updates must be managed through explicit compatibility verification rather than automatic adoption of every new version.
+
+### 9.3 Animation Production
+
+- Animation production using Blender
+- Epic Fight BlenderBone Kit as the standard skeleton
+- Standard skeleton used without modification
+- Animation production target: 60 FPS
+
+### 9.4 Production Goals
+
+The long-term target for melee combat animations is:
+
+| Category | Target |
+|---|---:|
+| Sword | 15 |
+| Spear | 15 |
+| Axe | 15 |
+| Katana | 15 |
+| Dagger | 15 |
+| Total | 75 |
+
+The initial production phase focuses on 15 sword animations, followed by collaborative development.
+
+---
+
+## 10. GUI and Shared Libraries
+
+Infrastructure used by multiple systems should be maintained as shared libraries.
+
+Current GUI framework areas:
+
+- Core
+- Component
+- Layout
+- Event
+- Animation
+- Texture
+
+These components should remain loosely coupled so that individual machines and screens can reuse the shared infrastructure.
+
+---
+
+## 11. Rendering and Presentation Systems
+
+### 11.1 Core Concept
+
+Modern and Fantasy aims to retain Minecraft's block-based world structure while bringing controls, camera behavior, rendering, and presentation closer to high-quality action games.
+
+The goal is not simply to add visual effects, but to design presentation as an integral part of the gameplay experience.
+
+### 11.2 Development Areas
+
+- Character, weapon, and machinery animations
+- High-quality visual effects
+- Camera control
+- Large weapon operation sequences
+- Boss and important event presentation
+- Audio and environmental sound
+- Lighting and shader integration
+
+### 11.3 External Technology Integration
+
+External rendering and shader technologies should be managed through independent Integration layers whenever possible.
+
+Features provided by external mods must be distinguished from features implemented directly by Modern and Fantasy to simplify compatibility management.
+
+---
+
+## 12. Development and Quality Management
+
+### 12.1 General Policy
+
+- Version control using Git
+- Build management using Gradle
+- Automated builds using GitHub Actions
+- Code quality verification
+- Security-related verification
+- Preservation of build artifacts and reports
+- Unit and integration testing
+- Verification in an actual game environment
+
+### 12.2 Compatibility
+
+Maintain compatibility across Minecraft, Forge, Java, Kotlin, KotlinForForge, and Epic Fight versions.
+
+Dependency updates must be tested not only in the development environment but also with the packaged modification.
+
+Required dependencies such as Epic Fight must have explicitly managed supported versions.
+
+### 12.3 Data Management
+
+Persistent data for machines and networks should prioritize stable identifiers and data formats.
+
+When internal implementations change, migration procedures should be considered to prevent existing data from becoming unusable.
+
+### 12.4 Release Criteria
+
+The initial release does not require every planned content feature to be completed.
+
+The following conditions define the basic release requirements:
+
+- Core Foundation's essential functionality operates correctly.
+- The basic gameplay loop of exploration, technology discovery, manufacturing, and combat is established.
+- Representative machines, weapons, magical systems, and enemies are usable.
+- Epic Fight integration operates correctly.
+- World data can be saved and restored correctly.
+- No critical crashes or data corruption remain.
+- Required dependencies and supported versions are clearly documented.
+
+After the initial release, weapons, machinery, magic, exploration regions, enemies, and presentation features will continue to be developed and added.
+
+---
+
+## 13. Development Status
+
+To distinguish implemented functionality from future objectives, development status is managed using the following categories.
+
+| Status | Meaning |
+|---|---|
+| Implemented | Implemented |
+| In Progress | Currently being developed |
+| Planned | Planned |
+| Research | Under investigation or testing |
+| Undecided | Not yet decided |
+
+The status of each feature must be updated based on actual source code and test results.
