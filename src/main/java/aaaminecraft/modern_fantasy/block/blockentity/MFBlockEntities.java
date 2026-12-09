@@ -33,9 +33,9 @@ public class MFBlockEntities {
             );
 
     public static final RegistryObject<BlockEntityType<MotorBlockEntity>> MOTOR =
-            BLOCK_ENTITIES.register("motor",
-                    () -> BlockEntityType.Builder.of(
-                            (pos, state) -> new MotorBlockEntity(MFBlockEntities.MOTOR.get(), pos, state),
+            BLOCK_ENTITIES.register("motor", () ->
+                    BlockEntityType.Builder.of(
+                            MotorBlockEntity::new,
                             MFBlocks.MOTOR.get()
                     ).build(null)
             );
