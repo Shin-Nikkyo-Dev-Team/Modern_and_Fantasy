@@ -1,88 +1,90 @@
-package aaaminecraft.modern_fantasy.item;
+package aaaminecraft.modern_fantasy.item
 
-import aaaminecraft.modern_fantasy.MainEntrance;
-import aaaminecraft.modern_fantasy.item.customs.MachineModuleItem;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import aaaminecraft.modern_fantasy.MainEntrance
+import aaaminecraft.modern_fantasy.item.customs.MachineModuleItem
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.item.Item
+import net.minecraftforge.eventbus.api.IEventBus
+import net.minecraftforge.registries.DeferredRegister
+import net.minecraftforge.registries.ForgeRegistries
+import net.minecraftforge.registries.RegistryObject
 
-import java.util.Set;
-
-public class MFItems {
-    public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, MainEntrance.MODID);
+object MFItems {
+    @JvmField
+    val ITEMS: DeferredRegister<Item> = DeferredRegister.create(ForgeRegistries.ITEMS, MainEntrance.MODID)
 
     // 現代アイテム系
-    public static final RegistryObject<Item> REFINED_ALLOY_PLATE = ITEMS.register("refined_alloy_plate", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> FORGED_ALLOY_PLATE = ITEMS.register("forged_alloy_plate", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> ELECTRONIC_CONTROL_BOARD = ITEMS.register("electronic_control_board", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> SMALL_POWER_CELL = ITEMS.register("small_power_cell", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> INDUSTRIAL_SENSOR = ITEMS.register("industrial_sensor", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> HIGH_VOLTAGE_CAPACITOR = ITEMS.register("high_voltage_capacitor", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> CARBON_FIBER_BUNDLES = ITEMS.register("carbon_fiber_bundles", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> PRECISION_MACHINED_PARTS = ITEMS.register("precision_machined_parts", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> REINFORCED_POLYMER = ITEMS.register("reinforced_polymer", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> GENERAL_PURPOSE_ELECTRIC_MOTORS = ITEMS.register("general_motors", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> QUANTUM_COMPUTATION_CORE = ITEMS.register("quantum_core", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> EXCAVATION_MODULE = ITEMS.register("excavation_module",
-            () -> new MachineModuleItem(
-                    new Item.Properties(),
-                    new ResourceLocation(MainEntrance.MODID, "excavation"),
-                    Set.of(new ResourceLocation(MainEntrance.MODID, "mechanical_crafter"))));
-    public static final RegistryObject<Item> SMELTING_MODULE = ITEMS.register("smelting_module",
-            () -> new MachineModuleItem(
-                    new Item.Properties(),
-                    new ResourceLocation(MainEntrance.MODID, "smelting"),
-                    Set.of(new ResourceLocation(MainEntrance.MODID, "mechanical_crafter"))));
-    public static final RegistryObject<Item> SCIENTIFIC_PROCESSING_MODULE = ITEMS.register("scientific_processing_module",
-            () -> new MachineModuleItem(
-                    new Item.Properties(),
-                    new ResourceLocation(MainEntrance.MODID, "scientific"),
-                    Set.of(new ResourceLocation(MainEntrance.MODID, "mechanical_crafter"))));
-    public static final RegistryObject<Item> METALWORKING_MODULE = ITEMS.register("metalworking_module",
-            () ->  new MachineModuleItem(
-                    new Item.Properties(),
-                    new ResourceLocation(MainEntrance.MODID, "metalworking"),
-                    Set.of(new ResourceLocation(MainEntrance.MODID, "mechanical_crafter"))));
+    @JvmField
+    val REFINED_ALLOY_PLATE = registerItem("refined_alloy_plate")
+    @JvmField
+    val FORGED_ALLOY_PLATE = registerItem("forged_alloy_plate")
+    @JvmField
+    val ELECTRONIC_CONTROL_BOARD = registerItem("electronic_control_board")
+    @JvmField
+    val SMALL_POWER_CELL = registerItem("small_power_cell")
+    @JvmField
+    val INDUSTRIAL_SENSOR = registerItem("industrial_sensor")
+    @JvmField
+    val HIGH_VOLTAGE_CAPACITOR = registerItem("high_voltage_capacitor")
+    @JvmField
+    val CARBON_FIBER_BUNDLES = registerItem("carbon_fiber_bundles")
+    @JvmField
+    val PRECISION_MACHINED_PARTS = registerItem("precision_machined_parts")
+    @JvmField
+    val REINFORCED_POLYMER = registerItem("reinforced_polymer")
+    @JvmField
+    val GENERAL_PURPOSE_ELECTRIC_MOTORS = registerItem("general_motors")
+    @JvmField
+    val QUANTUM_COMPUTATION_CORE = registerItem("quantum_core")
+
+    @JvmField
+    val EXCAVATION_MODULE = registerModuleItem("excavation_module", "excavation")
+    @JvmField
+    val SMELTING_MODULE = registerModuleItem("smelting_module", "smelting")
+    @JvmField
+    val SCIENTIFIC_PROCESSING_MODULE = registerModuleItem("scientific_processing_module", "scientific")
+    @JvmField
+    val METALWORKING_MODULE = registerModuleItem("metalworking_module", "metalworking")
 
     // 魔術アイテム系
-    public static final RegistryObject<Item> MAGICANIUM =  ITEMS.register("magicanium", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> SPIRIT_STONE = ITEMS.register("spirit_stone", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> DRAGON_BLOOD_ORE = ITEMS.register("dragon_blood_ore", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> MOONLIGHT_GRASS = ITEMS.register("moonlight_grass", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> STAR_SILVER_ORE = ITEMS.register("star_silver_ore", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> MAGIC_CORE = ITEMS.register("magic_core", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> FAIRY_FEATHERS = ITEMS.register("fairy_feathers", //done
-            ()  -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> OBSIDIAN_MAGIC_STONE = ITEMS.register("obsidian_magic_stone", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> WORLD_TREE_SAP = ITEMS.register("world_tree_sap", //done
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> PHILOSOPHER_STONE_FRAGMENT = ITEMS.register("philosopher_stone_fragment", //done
-            () -> new Item(new Item.Properties()));
-    // 特殊素材
+    @JvmField
+    val MAGICANIUM = registerItem("magicanium")
+    @JvmField
+    val SPIRIT_STONE = registerItem("spirit_stone")
+    @JvmField
+    val DRAGON_BLOOD_ORE = registerItem("dragon_blood_ore")
+    @JvmField
+    val MOONLIGHT_GRASS = registerItem("moonlight_grass")
+    @JvmField
+    val STAR_SILVER_ORE = registerItem("star_silver_ore")
+    @JvmField
+    val MAGIC_CORE = registerItem("magic_core")
+    @JvmField
+    val FAIRY_FEATHERS = registerItem("fairy_feathers")
+    @JvmField
+    val OBSIDIAN_MAGIC_STONE = registerItem("obsidian_magic_stone")
+    @JvmField
+    val WORLD_TREE_SAP = registerItem("world_tree_sap")
+    @JvmField
+    val PHILOSOPHER_STONE_FRAGMENT = registerItem("philosopher_stone_fragment")
 
-    public static void register(IEventBus bus) {
-        ITEMS.register(bus);
+    private fun registerItem(name: String): RegistryObject<Item> =
+        ITEMS.register(name) { Item(Item.Properties()) }
+
+    private fun registerModuleItem(name: String, moduleId: String): RegistryObject<Item> =
+        ITEMS.register(name) {
+            MachineModuleItem(
+                Item.Properties(),
+                resourceLocation(moduleId),
+                setOf(resourceLocation("mechanical_crafter"))
+            )
+        }
+
+    private fun resourceLocation(path: String): ResourceLocation =
+        ResourceLocation.fromNamespaceAndPath(MainEntrance.MODID, path)
+
+    @JvmStatic
+    fun register(bus: IEventBus) {
+        ITEMS.register(bus)
     }
 }
