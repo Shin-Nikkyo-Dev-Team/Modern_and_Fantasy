@@ -1,9 +1,5 @@
-package aaaminecraft.modern_fantasy.block.customs;
+package aaaminecraft.modern_fantasy.block.customs
 
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Block
 
-public class ModernSmallGeneratorBlock extends Block {
-    public ModernSmallGeneratorBlock(Properties properties) {
-        super(properties);
-    }
-}
+class ModernSmallGeneratorBlock(properties: Properties) : Block(properties)

@@ -225,7 +225,7 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
     public Optional<MachineModuleDefinition> getModuleDefinition() {
         ItemStack stack = getInstalledModule();
         if (stack.isEmpty() || !(stack.getItem() instanceof MachineModuleItem module) )
-            return Optional.empty();
+            return Optional.<MachineModuleDefinition>empty();
 
         return module.getDefinition();
     }

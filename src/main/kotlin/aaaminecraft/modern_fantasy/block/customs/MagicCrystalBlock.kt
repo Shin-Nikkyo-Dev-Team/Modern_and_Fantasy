@@ -1,9 +1,5 @@
-package aaaminecraft.modern_fantasy.block.customs;
+package aaaminecraft.modern_fantasy.block.customs
 
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Block
 
-public class MagicCrystalBlock extends Block {
-    public MagicCrystalBlock(Properties properties) {
-        super(properties);
-    }
-}
+class MagicCrystalBlock(properties: Properties) : Block(properties)

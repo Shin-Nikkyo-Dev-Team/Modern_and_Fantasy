@@ -1,9 +1,5 @@
-package aaaminecraft.modern_fantasy.block.customs;
+package aaaminecraft.modern_fantasy.block.customs
 
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Block
 
-public class MagicCircleStandBlock extends Block {
-    public MagicCircleStandBlock(Properties properties) {
-        super(properties);
-    }
-}
+class MagicCircleStandBlock(properties: Properties) : Block(properties)

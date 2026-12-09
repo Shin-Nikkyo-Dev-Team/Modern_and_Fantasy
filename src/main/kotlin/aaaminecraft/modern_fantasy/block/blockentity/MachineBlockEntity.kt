@@ -1,190 +1,184 @@
-package aaaminecraft.modern_fantasy.block.blockentity;
+package aaaminecraft.modern_fantasy.block.blockentity
 
-import aaaminecraft.modern_fantasy.logics.energy.core.EnergyContainer;
-import aaaminecraft.modern_fantasy.logics.energy.core.EnergyDefinition;
-import aaaminecraft.modern_fantasy.logics.energy.core.EnergyPortAccess;
-import aaaminecraft.modern_fantasy.logics.energy.core.EnergyPortManager;
-import aaaminecraft.modern_fantasy.logics.mechanical_crafter.core.MachineState;
-import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
+import aaaminecraft.modern_fantasy.logics.energy.core.EnergyContainer
+import aaaminecraft.modern_fantasy.logics.energy.core.EnergyDefinition
+import aaaminecraft.modern_fantasy.logics.energy.core.EnergyPortAccess
+import aaaminecraft.modern_fantasy.logics.energy.core.EnergyPortManager
+import aaaminecraft.modern_fantasy.logics.mechanical_crafter.core.MachineState
+import net.minecraft.core.BlockPos
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.Tag
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.block.state.BlockState
+import kotlin.math.min
 
 /**
  * <h1>MachineBlockEntityクラス</h1>
- *
+ * 
  * すべての機械BlockEntityの共通基盤となる抽象クラス。
- *
- * <p>
- *     機械の稼働状況、エネルギー保持、エネルギーポート管理、
- *     及び機械データの保存・復元を担当する。
- * </p>
- *
- * <p>
- *     発電処理やエネルギー消費処理など、機械固有の動作は
- *     継承先のクラスで実装する。
- * </p>
- *
- * <p>
- *     このクラスはEnergyPortAccessを実装し、
- *     エネルギーネットワークとの接続を可能にする。
- * </p>
+ * 
+ * 
+ * 
+ * 機械の稼働状況、エネルギー保持、エネルギーポート管理、
+ * 及び機械データの保存・復元を担当する。
+ * 
+ * 
+ * 
+ * 
+ * 発電処理やエネルギー消費処理など、機械固有の動作は
+ * 継承先のクラスで実装する。
+ * 
+ * 
+ * 
+ * 
+ * このクラスはEnergyPortAccessを実装し、
+ * エネルギーネットワークとの接続を可能にする。
+ * 
  */
-public abstract class MachineBlockEntity extends BlockEntity implements EnergyPortAccess {
-
+abstract class MachineBlockEntity protected constructor(
+    type: BlockEntityType<*>,
+    pos: BlockPos,
+    state: BlockState,
+    definition: EnergyDefinition,
+    energyCapacity: Double
+) : BlockEntity(type, pos, state), EnergyPortAccess {
     /**
-     * NBT保存キー:機械の稼働状態。
+     * 機械の稼働状態を取得する。
+     * 
+     * @return MachineState
      */
-    private static final String TAG_MACHINE_ENABLED = "machine_enabled";
-
-    /**
-     * NBT保存キー:エネルギー保有量。
-     */
-    private static final String TAG_ENERGY_AMOUNT = "energy_amount";
-
     /**
      * 機械の稼働状態。
      */
-    private final MachineState machineState;
+    val machineState: MachineState
 
     /**
      * 機械が保持するエネルギー。
      */
-    private final EnergyContainer energyContainer;
+    private val energyContainer: EnergyContainer
 
     /**
      * 機械が持つエネルギーポートを管理する。
      */
-    private final EnergyPortManager energyPortManager;
+    private val energyPortManager: EnergyPortManager
 
     /**
      * 機械BlockEntityを生成する。
-     *
+     * 
      * @param type BlockEntityType
      * @param pos Blockの座標クラス(BlockPos)
      * @param state Blockの状態クラス(BlockState)
      * @param definition 使用するエネルギーの定義
      * @param energyCapacity エネルギー保持容量
      */
-    protected MachineBlockEntity(
-            BlockEntityType<?> type,
-            BlockPos pos,
-            BlockState state,
-            EnergyDefinition definition,
-            double energyCapacity
-    ) {
-        super(type, pos, state);
-
-        this.machineState = new MachineState(false);
-        this.energyContainer = new EnergyContainer(definition,  energyCapacity);
-        this.energyPortManager = new EnergyPortManager();
+    init {
+        this.machineState = MachineState(false)
+        this.energyContainer = EnergyContainer(definition, energyCapacity)
+        this.energyPortManager = EnergyPortManager()
     }
 
-    /**
-     * 機械の稼働状態を取得する。
-     *
-     * @return MachineState
-     */
-    public MachineState getMachineState() {
-        return machineState;
-    }
+    var isMachineActive: Boolean
+        /**
+         * 機械が有効化されているかを取得する。
+         * 
+         * @return 有効化されている場合はtrue
+         */
+        get() = machineState.isEnabled()
+        set(enabled) {
+            if (machineState.isEnabled() == enabled) return
 
-    /**
-     * 機械が有効化されているかを取得する。
-     *
-     * @return 有効化されている場合はtrue
-     */
-    public boolean isMachineActive() {
-        return machineState.isEnabled();
-    }
-
-    public void setMachineActive(boolean enabled) {
-        if (machineState.isEnabled() == enabled) return;
-
-        machineState.setEnabled(enabled);
-        setChanged();
-    }
+            machineState.setEnabled(enabled)
+            setChanged()
+        }
 
     /**
      * 機械を有効化する。
      */
-    public void enableMachine() {
-        setMachineActive(true);
+    fun enableMachine() {
+        this.isMachineActive = true
     }
 
     /**
      * 機械を無効化する。
      */
-    public void disableMachine() {
-        setMachineActive(false);
+    fun disableMachine() {
+        this.isMachineActive = false
     }
 
     /**
      * 機械の稼働状態を反転する。
      */
-    public void toggleMachine() {
-        setMachineActive(!machineState.isEnabled());
+    fun toggleMachine() {
+        this.isMachineActive = !machineState.isEnabled()
     }
 
     /**
      * 機械が保持するエネルギーコンテナを取得する。
-     *
+     * 
      * @return EnergyContainer
      */
-    @Override
-    public EnergyContainer getEnergyContainer() {
-        return energyContainer;
+    override fun getEnergyContainer(): EnergyContainer {
+        return energyContainer
     }
 
     /**
      * 機械のエネルギーポート管理オブジェクトを取得する。
-     *
+     * 
      * @return EnergyPortManager
      */
-    @Override
-    public EnergyPortManager getEnergyPortManager() {
-        return energyPortManager;
+    override fun getEnergyPortManager(): EnergyPortManager {
+        return energyPortManager
     }
 
     /**
      * 機械固有のデータをNBTに保存する。
-     *
+     * 
      * @param tag 保存先NBT
      */
-    @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    override fun saveAdditional(tag: CompoundTag) {
+        super.saveAdditional(tag)
 
-        tag.putBoolean(TAG_MACHINE_ENABLED, machineState.isEnabled());
-        tag.putDouble(TAG_ENERGY_AMOUNT, energyContainer.getAmount());
+        tag.putBoolean(TAG_MACHINE_ENABLED, machineState.isEnabled())
+        tag.putDouble(TAG_ENERGY_AMOUNT, energyContainer.getAmount())
     }
 
     /**
      * NBTから機械固有のデータを復元する。
-     *
-     * <p>
-     *     保存データが現在のエネルギー容量を超えている場合は、
-     *     現在の最大容量まで補正する。
-     * </p>
-     *
+     * 
+     * 
+     * 
+     * 保存データが現在のエネルギー容量を超えている場合は、
+     * 現在の最大容量まで補正する。
+     * 
+     * 
      * @param tag 読み込み元NBT
      */
-    @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    override fun load(tag: CompoundTag) {
+        super.load(tag)
 
-        machineState.setEnabled(tag.getBoolean(TAG_MACHINE_ENABLED));
-        double savedAmount = 0.0;
+        machineState.setEnabled(tag.getBoolean(TAG_MACHINE_ENABLED))
+        var savedAmount = 0.0
 
-        if (tag.contains(TAG_ENERGY_AMOUNT, Tag.TAG_DOUBLE)) savedAmount = tag.getDouble(TAG_ENERGY_AMOUNT);
+        if (tag.contains(TAG_ENERGY_AMOUNT, Tag.TAG_DOUBLE.toInt())) savedAmount = tag.getDouble(TAG_ENERGY_AMOUNT)
 
         // 不正な値を排除する
-        if (!Double.isFinite(savedAmount) || savedAmount < 0.0) savedAmount = 0.0;
+        if (!savedAmount.isFinite() || savedAmount < 0.0) savedAmount = 0.0
 
         // 現在の容量を超えないように補正する
-        savedAmount = Math.min(savedAmount, energyContainer.getCapacity());
-        energyContainer.setAmount(savedAmount);
+        savedAmount = min(savedAmount, energyContainer.getCapacity())
+        energyContainer.setAmount(savedAmount)
+    }
+
+    companion object {
+        /**
+         * NBT保存キー:機械の稼働状態。
+         */
+        private const val TAG_MACHINE_ENABLED = "machine_enabled"
+
+        /**
+         * NBT保存キー:エネルギー保有量。
+         */
+        private const val TAG_ENERGY_AMOUNT = "energy_amount"
     }
 }

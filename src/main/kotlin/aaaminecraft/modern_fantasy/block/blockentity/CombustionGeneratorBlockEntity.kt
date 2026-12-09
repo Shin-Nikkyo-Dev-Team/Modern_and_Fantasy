@@ -143,7 +143,7 @@ class CombustionGeneratorBlockEntity(
 
         @JvmStatic
         fun serverTick(level: Level, pos: BlockPos, state: BlockState, generator: CombustionGeneratorBlockEntity) {
-            if (level.isClientSide || !generator.isMachineActive()) return
+            if (level.isClientSide || !generator.isMachineActive) return
             if (generator.getEnergyContainer().isFull) return
 
             generator.startBurningFuel()
