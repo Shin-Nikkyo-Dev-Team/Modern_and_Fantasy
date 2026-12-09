@@ -24,6 +24,14 @@ public class MFBlockEntities {
                     ).build(null)
             );
 
+    public static final RegistryObject<BlockEntityType<CombustionGeneratorBlockEntity>> COMBUSTION_GENERATOR =
+            BLOCK_ENTITIES.register("combustion_generator",
+                    () -> BlockEntityType.Builder.of(
+                            CombustionGeneratorBlockEntity::new,
+                            MFBlocks.COMBUSTION_GENERATOR.get()
+                    ).build(null)
+            );
+
     public static final RegistryObject<BlockEntityType<MechanicalCrafterBlockEntity>> MECHANICAL_CRAFTER =
             BLOCK_ENTITIES.register("mechanical_crafter",
                     () -> BlockEntityType.Builder.of(

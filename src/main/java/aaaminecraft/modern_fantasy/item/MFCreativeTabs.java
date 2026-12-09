@@ -35,6 +35,7 @@ public class MFCreativeTabs {
                         output.accept(MFBlocks.DIESEL_ENGINE.get());
                         output.accept(MFBlocks.ELECTRICAL_CONTROL_PANEL.get());
                         output.accept(MFBlocks.MODERN_SMALL_GENERATOR.get());
+                        output.accept(MFBlocks.COMBUSTION_GENERATOR.get());
                         output.accept(MFBlocks.MECHANICAL_CRAFTER.get());
                         output.accept(MFBlocks.ITEM_CONVEYOR.get());
                         output.accept(MFBlocks.UNIVERSAL_DIGITAL_STORAGE.get());
