@@ -1,4 +1,3 @@
-
 package aaaminecraft.modern_fantasy.block.blockentity;
 
 import aaaminecraft.modern_fantasy.MainEntrance;
@@ -9,21 +8,8 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/**
- * <h1>ModBlockEntities</h1>
- *
- * MODで使用するBlockEntityTypeの登録管理クラス。
- *
- * <p>
- *      各BlockEntityと対応するBlockを紐付け、
- *      Minecraftのレジストリに登録する。
- * </p>
- */
 public class MFBlockEntities {
 
-    /**
-     * BlockEntityTypeのDeferredRegister。
-     */
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(
                     ForgeRegistries.BLOCK_ENTITY_TYPES,
@@ -46,18 +32,14 @@ public class MFBlockEntities {
                     ).build(null)
             );
 
-    public static final RegistryObject<BlockEntityType<SolarGeneratorBlockEntity>> MOTOR =
+    public static final RegistryObject<BlockEntityType<MotorBlockEntity>> MOTOR =
             BLOCK_ENTITIES.register("motor",
                     () -> BlockEntityType.Builder.of(
-                            MotorBlockEntity::new,
+                            (pos, state) -> new MotorBlockEntity(MFBlockEntities.MOTOR.get(), pos, state),
                             MFBlocks.MOTOR.get()
                     ).build(null)
             );
-    /**
-     * BlockEntityTypeをイベントバスに登録する。
-     *
-     * @param bus MODイベントバス
-     */
+
     public static void register(IEventBus bus) {
         BLOCK_ENTITIES.register(bus);
     }

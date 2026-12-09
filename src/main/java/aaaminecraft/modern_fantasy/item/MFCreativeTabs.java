@@ -32,6 +32,7 @@ public class MFCreativeTabs {
                         output.accept(MFItems.GENERAL_PURPOSE_ELECTRIC_MOTORS.get());
                         output.accept(MFItems.QUANTUM_COMPUTATION_CORE.get());
                         // Blocks
+                        output.accept(MFBlocks.DIESEL_ENGINE.get());
                         output.accept(MFBlocks.ELECTRICAL_CONTROL_PANEL.get());
                         output.accept(MFBlocks.MODERN_SMALL_GENERATOR.get());
                         output.accept(MFBlocks.MECHANICAL_CRAFTER.get());

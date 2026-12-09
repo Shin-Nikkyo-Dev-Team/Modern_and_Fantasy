@@ -56,7 +56,6 @@ public class MainEntrance {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS){
             event.accept(MFItems.CARBON_FIBER_BUNDLES);
             event.accept(MFItems.DRAGON_BLOOD_ORE);
-            event.accept(MFItems.DIESEL_ENGINE);
             event.accept(MFItems.ELECTRONIC_CONTROL_BOARD);
             event.accept(MFItems.EXCAVATION_MODULE);
             event.accept(MFItems.FAIRY_FEATHERS);

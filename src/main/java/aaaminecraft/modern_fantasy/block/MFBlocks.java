@@ -20,6 +20,8 @@ public class MFBlocks {
             DeferredRegister.create(ForgeRegistries.BLOCKS, MainEntrance.MODID);
 
     // 機械系
+    public static final RegistryObject<Block> DIESEL_ENGINE = registerBlock("diesel_engine",
+            () -> new DieselEngineBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
     public static final RegistryObject<Block> ELECTRICAL_CONTROL_PANEL = registerBlock("electric_control_panel",
             () -> new ElectricControlPanelBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
     public static final RegistryObject<Block> MODERN_SMALL_GENERATOR = registerBlock("modern_small_generator",

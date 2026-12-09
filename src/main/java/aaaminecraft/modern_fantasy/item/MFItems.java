@@ -66,11 +66,6 @@ public class MFItems {
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DRAGON_BLOOD_ORE = ITEMS.register("dragon_blood_ore", //done
             () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> DIESEL_ENGINE = ITEMS.register("diesel_engine",
-            () ->  new MachineModuleItem(
-                    new Item.Properties(),
-                    new ResourceLocation(MainEntrance.MODID, "metalworking"),
-                    Set.of(new ResourceLocation(MainEntrance.MODID, "diesel_engine"))));
     public static final RegistryObject<Item> MOONLIGHT_GRASS = ITEMS.register("moonlight_grass", //done
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> STAR_SILVER_ORE = ITEMS.register("star_silver_ore", //done
