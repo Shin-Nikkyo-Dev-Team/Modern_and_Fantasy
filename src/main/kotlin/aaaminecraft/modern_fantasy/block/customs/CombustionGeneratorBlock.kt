@@ -29,7 +29,7 @@ class CombustionGeneratorBlock(properties: Properties) : BaseEntityBlock(propert
      * @param state Blockの状態
      * @return CombustionGeneratorBlockEntity
      */
-    override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity? {
+    override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity {
         return CombustionGeneratorBlockEntity(pos, state)
     }
 

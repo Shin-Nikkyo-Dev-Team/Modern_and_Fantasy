@@ -32,12 +32,12 @@ class EnergyCableBlock(properties: Properties) : Block(properties) {
     }
 
     private fun canConnect(world: LevelAccessor, pos: BlockPos): Boolean {
-        return world.getBlockState(pos).getBlock() === this
+        return world.getBlockState(pos).block === this
     }
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState? {
-        val world = context.getLevel()
-        val pos = context.getClickedPos()
+        val world = context.level
+        val pos = context.clickedPos
 
         return defaultBlockState()
             .setValue(NORTH, canConnect(world, pos))
@@ -48,6 +48,7 @@ class EnergyCableBlock(properties: Properties) : Block(properties) {
             .setValue(DOWN, canConnect(world, pos))
     }
 
+    @Deprecated("Deprecated in Java")
     override fun updateShape(
         state: BlockState,
         direction: Direction,

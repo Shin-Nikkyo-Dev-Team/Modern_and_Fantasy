@@ -12,7 +12,6 @@ import net.minecraftforge.eventbus.api.IEventBus
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries
 import net.minecraftforge.registries.RegistryObject
-import java.util.function.Supplier
 
 object MFBlocks {
     @JvmField
@@ -20,118 +19,74 @@ object MFBlocks {
 
     // 機械系
     @JvmField
-    val DIESEL_ENGINE: RegistryObject<Block> = registerBlock<Block>(
-        "diesel_engine",
-        Supplier { DieselEngineBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val DIESEL_ENGINE =
+        registerBlock("diesel_engine") { DieselEngineBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val ELECTRICAL_CONTROL_PANEL: RegistryObject<Block> = registerBlock<Block>(
-        "electric_control_panel",
-        Supplier { ElectricControlPanelBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val ELECTRICAL_CONTROL_PANEL =
+        registerBlock("electric_control_panel") { ElectricControlPanelBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val MODERN_SMALL_GENERATOR: RegistryObject<Block> = registerBlock<Block>(
-        "modern_small_generator",
-        Supplier { ModernSmallGeneratorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val MODERN_SMALL_GENERATOR =
+        registerBlock("modern_small_generator") { ModernSmallGeneratorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val MECHANICAL_CRAFTER: RegistryObject<Block> = registerBlock<Block>(
-        "mechanical_crafter",
-        Supplier { MechanicalCrafterBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val MECHANICAL_CRAFTER =
+        registerBlock("mechanical_crafter") { MechanicalCrafterBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val ITEM_CONVEYOR: RegistryObject<Block> = registerBlock<Block>(
-        "item_conveyor",
-        Supplier { ItemConveyorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val ITEM_CONVEYOR =
+        registerBlock("item_conveyor") { ItemConveyorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val UNIVERSAL_DIGITAL_STORAGE: RegistryObject<Block> = registerBlock<Block>(
-        "universal_digital_storage",
-        Supplier { UniversalDigitalStorageBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val UNIVERSAL_DIGITAL_STORAGE =
+        registerBlock("universal_digital_storage") { UniversalDigitalStorageBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val ENERGY_CABLE: RegistryObject<Block> = registerBlock<Block>(
-        "energy_cable",
-        Supplier { EnergyCableBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) })
-
+    val ENERGY_CABLE = registerBlock("energy_cable") { EnergyCableBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) }
     @JvmField
-    val SOLAR_GENERATOR: RegistryObject<SolarGeneratorBlock> = registerBlock<SolarGeneratorBlock>(
-        "solar_generator",
-        Supplier { SolarGeneratorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val SOLAR_GENERATOR =
+        registerBlock("solar_generator") { SolarGeneratorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val COMBUSTION_GENERATOR: RegistryObject<CombustionGeneratorBlock> = registerBlock<CombustionGeneratorBlock>(
-        "combustion_generator",
-        Supplier { CombustionGeneratorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val COMBUSTION_GENERATOR =
+        registerBlock("combustion_generator") { CombustionGeneratorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val MOTOR: RegistryObject<Block> = registerBlock<Block>(
-        "motor",
-        Supplier { MotorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
+    val MOTOR = registerBlock("motor") { MotorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
 
     // 魔術・ファンタジー系
     @JvmField
-    val MAGIC_REACTOR: RegistryObject<Block> = registerBlock<Block>(
-        "magic_reactor",
-        Supplier { MagicReactorBlock(BlockBehaviour.Properties.copy(Blocks.FURNACE)) }) // マジカニウム魔力炉
-
+    val MAGIC_REACTOR =
+        registerBlock("magic_reactor") { MagicReactorBlock(BlockBehaviour.Properties.copy(Blocks.FURNACE)) }
     @JvmField
-    val MAGIC_CONDUIT: RegistryObject<Block> = registerBlock<Block>(
-        "magic_conduit",
-        Supplier { MagicConduitBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) }) // マジカニウム魔力導管
-
+    val MAGIC_CONDUIT =
+        registerBlock("magic_conduit") { MagicConduitBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) }
     @JvmField
-    val MAGICAL_POWER_CRYSTAL: RegistryObject<Block> = registerBlock<Block>(
-        "magical_power_crystal",
-        Supplier { MagicCrystalBlock(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK)) }) // 魔力の結晶
-
+    val MAGICAL_POWER_CRYSTAL =
+        registerBlock("magical_power_crystal") { MagicCrystalBlock(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK)) }
     @JvmField
-    val MAGIC_CIRCLE_STAND: RegistryObject<Block> = registerBlock<Block>(
-        "magic_circle_stand",
-        Supplier { MagicCircleStandBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) })
-
+    val MAGIC_CIRCLE_STAND =
+        registerBlock("magic_circle_stand") { MagicCircleStandBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) }
     @JvmField
-    val ALCHEMY_CAULDRON: RegistryObject<Block> = registerBlock<Block>(
-        "alchemy_cauldron",
-        Supplier { AlchemyCauldronBlock(BlockBehaviour.Properties.copy(Blocks.CAULDRON)) })
-
+    val ALCHEMY_CAULDRON =
+        registerBlock("alchemy_cauldron") { AlchemyCauldronBlock(BlockBehaviour.Properties.copy(Blocks.CAULDRON)) }
     @JvmField
-    val MAGIC_BOOK_SHELF: RegistryObject<Block> = registerBlock<Block>(
-        "magic_book_shelf",
-        Supplier { MagicBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)) })
-
+    val MAGIC_BOOK_SHELF =
+        registerBlock("magic_book_shelf") { MagicBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)) }
     @JvmField
-    val SUMMONING_ALTAR: RegistryObject<Block> = registerBlock<Block>(
-        "summoning_altar",
-        Supplier { SummoningAltarBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) })
-
+    val SUMMONING_ALTAR =
+        registerBlock("summoning_altar") { SummoningAltarBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) }
     @JvmField
-    val SPIRIT_LANTERN: RegistryObject<Block> = registerBlock<Block>(
-        "spirit_lantern",
-        Supplier { SpiritLanternBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN)) })
-
+    val SPIRIT_LANTERN =
+        registerBlock("spirit_lantern") { SpiritLanternBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN)) }
     @JvmField
-    val ANCIENT_MAGIC_DEVICE: RegistryObject<Block> = registerBlock<Block>(
-        "ancient_magic_device",
-        Supplier { AncientMagicDeviceBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) })
-
+    val ANCIENT_MAGIC_DEVICE =
+        registerBlock("ancient_magic_device") { AncientMagicDeviceBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val ALTAR_WORLD_TREE: RegistryObject<Block> = registerBlock<Block>(
-        "altar_world_tree",
-        Supplier { AlterWorldTreeBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)) })
+    val ALTAR_WORLD_TREE =
+        registerBlock("altar_world_tree") { AlterWorldTreeBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)) }
 
-    private fun <T : Block> registerBlock(name: String, block: Supplier<T>): RegistryObject<T> {
-        val toReturn = BLOCKS.register(name, block)
-        registerBlockItem(name, toReturn)
-        return toReturn
-    }
-
-    private fun <T : Block> registerBlockItem(name: String, block: RegistryObject<T>): RegistryObject<Item> {
-        return MFItems.ITEMS.register(name, Supplier { BlockItem(block.get(), Item.Properties()) })
+    private fun <T : Block> registerBlock(name: String, createBlock: () -> T): RegistryObject<T> {
+        val block = BLOCKS.register(name) { createBlock() }
+        MFItems.ITEMS.register(name) { BlockItem(block.get(), Item.Properties()) }
+        return block
     }
 
     @JvmStatic
-    fun register(bus: IEventBus?) {
+    fun register(bus: IEventBus) {
         BLOCKS.register(bus)
-    } // ここに書いちゃうけれど、Legend of FusionをこのMODか連携ストーリーMODに追加したい
+    }
 }

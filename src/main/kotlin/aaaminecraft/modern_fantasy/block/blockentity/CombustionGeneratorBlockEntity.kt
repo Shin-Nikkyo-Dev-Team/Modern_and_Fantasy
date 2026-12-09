@@ -6,13 +6,13 @@ import net.minecraft.core.Direction
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.tags.ItemTags
 import net.minecraft.world.Container
-import net.minecraft.world.level.Level
+import net.minecraft.world.WorldlyContainer
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.RecipeType
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
-import net.minecraft.world.WorldlyContainer
 import net.minecraftforge.common.ForgeHooks
 
 /**
@@ -144,7 +144,7 @@ class CombustionGeneratorBlockEntity(
         @JvmStatic
         fun serverTick(level: Level, pos: BlockPos, state: BlockState, generator: CombustionGeneratorBlockEntity) {
             if (level.isClientSide || !generator.isMachineActive) return
-            if (generator.getEnergyContainer().isFull) return
+            if (generator.energyContainer.isFull) return
 
             generator.startBurningFuel()
             AbstractGeneratorBlockEntity.serverTick(level, pos, state, generator)

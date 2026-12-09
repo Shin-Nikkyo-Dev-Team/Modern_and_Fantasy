@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState
 class MotorBlock(
     properties: Properties
 ) : BaseEntityBlock(properties) {
-    override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity? {
+    override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity {
         val dummy = MotorBlockEntity(pos, state)
         return dummy
     }

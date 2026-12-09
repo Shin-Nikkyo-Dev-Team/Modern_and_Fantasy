@@ -6,17 +6,15 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 
 /**
- * <h1>SolarGeneratorBlockEntityクラス</h1>
- * 
- * 
- * 
+ * # SolarGeneratorBlockEntityクラス
+ *
  * 昼夜および天候に応じて発電量を変化させる。
  * 発電した電気エネルギーは、親クラスのGeneratorBlockEntityが
  * 管理するEnergyContainerへ格納される。
- * 
- * 
- * 
+ *
  * この発電機は設置した場所による発電制限を持たない。
+ *
+ * @author Yuyuto
  */
 class SolarGeneratorBlockEntity
 /**
@@ -45,13 +43,13 @@ class SolarGeneratorBlockEntity
         if (level == null) return 0.0
 
         // 夜間は発電しない。
-        if (!level.isDay()) return 0.0
+        if (!level.isDay) return 0.0
 
         // 雷雨時は発電量を大きく低下させる。
-        if (level.isThundering()) return BASE_GENERATION * THUNDER_MULTIPLIER
+        if (level.isThundering) return BASE_GENERATION * THUNDER_MULTIPLIER
 
         // 雷雨時は発電量を低下させる。
-        if (level.isRaining()) return BASE_GENERATION * RAIN_MULTIPLIER
+        if (level.isRaining) return BASE_GENERATION * RAIN_MULTIPLIER
 
         // 晴天時は最大発電量。
         return BASE_GENERATION

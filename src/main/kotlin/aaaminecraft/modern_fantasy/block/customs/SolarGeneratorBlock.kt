@@ -11,20 +11,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 
 /**
- * <h1>SolarGeneratorBlock</h1>
+ * # SolarGeneratorBlock
  * 
  * 太陽光発電機。
- * 
- * 
- * 
+ *
  * Minecraftのワールド上に設置される太陽光発電機を定義する。
  * 発電処理及びエネルギー管理はSolarGeneratorBlockEntityに委譲する。
- * 
- * 
- * 
- * 
+ *
  * サーバー側でのみ発電Tickを実行する。
- * 
  */
 class SolarGeneratorBlock
 /**
@@ -40,7 +34,7 @@ class SolarGeneratorBlock
      * @param state Blockの状態
      * @return SolarGeneratorBlockEntity
      */
-    override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity? {
+    override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity {
         return SolarGeneratorBlockEntity(pos, state)
     }
 

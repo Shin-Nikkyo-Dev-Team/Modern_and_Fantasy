@@ -14,27 +14,20 @@ import net.minecraft.world.level.block.state.BlockState
 import kotlin.math.min
 
 /**
- * <h1>MachineBlockEntityクラス</h1>
+ * # MachineBlockEntityクラス
  * 
  * すべての機械BlockEntityの共通基盤となる抽象クラス。
- * 
- * 
- * 
+ *
  * 機械の稼働状況、エネルギー保持、エネルギーポート管理、
  * 及び機械データの保存・復元を担当する。
- * 
- * 
- * 
- * 
+ *
  * 発電処理やエネルギー消費処理など、機械固有の動作は
  * 継承先のクラスで実装する。
- * 
- * 
- * 
- * 
+ *
  * このクラスはEnergyPortAccessを実装し、
  * エネルギーネットワークとの接続を可能にする。
- * 
+ *
+ * @author Yuyuto
  */
 abstract class MachineBlockEntity protected constructor(
     type: BlockEntityType<*>,
@@ -84,11 +77,11 @@ abstract class MachineBlockEntity protected constructor(
          * 
          * @return 有効化されている場合はtrue
          */
-        get() = machineState.isEnabled()
+        get() = machineState.isEnabled
         set(enabled) {
-            if (machineState.isEnabled() == enabled) return
+            if (machineState.isEnabled == enabled) return
 
-            machineState.setEnabled(enabled)
+            machineState.isEnabled = enabled
             setChanged()
         }
 
@@ -110,7 +103,7 @@ abstract class MachineBlockEntity protected constructor(
      * 機械の稼働状態を反転する。
      */
     fun toggleMachine() {
-        this.isMachineActive = !machineState.isEnabled()
+        this.isMachineActive = !machineState.isEnabled
     }
 
     /**
@@ -139,8 +132,8 @@ abstract class MachineBlockEntity protected constructor(
     override fun saveAdditional(tag: CompoundTag) {
         super.saveAdditional(tag)
 
-        tag.putBoolean(TAG_MACHINE_ENABLED, machineState.isEnabled())
-        tag.putDouble(TAG_ENERGY_AMOUNT, energyContainer.getAmount())
+        tag.putBoolean(TAG_MACHINE_ENABLED, machineState.isEnabled)
+        tag.putDouble(TAG_ENERGY_AMOUNT, energyContainer.amount)
     }
 
     /**
@@ -157,7 +150,7 @@ abstract class MachineBlockEntity protected constructor(
     override fun load(tag: CompoundTag) {
         super.load(tag)
 
-        machineState.setEnabled(tag.getBoolean(TAG_MACHINE_ENABLED))
+        machineState.isEnabled = tag.getBoolean(TAG_MACHINE_ENABLED)
         var savedAmount = 0.0
 
         if (tag.contains(TAG_ENERGY_AMOUNT, Tag.TAG_DOUBLE.toInt())) savedAmount = tag.getDouble(TAG_ENERGY_AMOUNT)
@@ -166,7 +159,7 @@ abstract class MachineBlockEntity protected constructor(
         if (!savedAmount.isFinite() || savedAmount < 0.0) savedAmount = 0.0
 
         // 現在の容量を超えないように補正する
-        savedAmount = min(savedAmount, energyContainer.getCapacity())
+        savedAmount = min(savedAmount, energyContainer.capacity)
         energyContainer.setAmount(savedAmount)
     }
 
