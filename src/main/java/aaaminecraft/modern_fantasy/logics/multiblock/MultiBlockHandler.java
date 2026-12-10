@@ -13,7 +13,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -46,10 +45,6 @@ public class MultiBlockHandler {
          * @return 正常に作られたならtrue
          */
         boolean createStructure(Level world, BlockPos startPos, Direction dir);
-
-        default Block getBlock(){
-            return Blocks.AIR;
-        }
     }
 
     /**
