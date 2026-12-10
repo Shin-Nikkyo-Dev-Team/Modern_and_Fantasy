@@ -4,7 +4,6 @@ import aaaminecraft.modern_fantasy.logics.energy.core.EnergyContainer
 import aaaminecraft.modern_fantasy.logics.energy.core.EnergyDefinition
 import aaaminecraft.modern_fantasy.logics.energy.core.EnergyPortAccess
 import aaaminecraft.modern_fantasy.logics.energy.core.EnergyPortManager
-import aaaminecraft.modern_fantasy.logics.mechanical_crafter.core.MachineState
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.Tag
@@ -41,49 +40,23 @@ abstract class MachineBlockEntity protected constructor(
      * 
      * @return MachineState
      */
-    /**
-     * 機械の稼働状態。
-     */
-    val machineState: MachineState
 
     /**
      * 機械が保持するエネルギー。
      */
-    private val energyContainer: EnergyContainer
+    private val energyContainer: EnergyContainer = EnergyContainer(definition, energyCapacity)
 
     /**
      * 機械が持つエネルギーポートを管理する。
      */
-    private val energyPortManager: EnergyPortManager
+    private val energyPortManager: EnergyPortManager = EnergyPortManager()
 
-    /**
-     * 機械BlockEntityを生成する。
-     * 
-     * @param type BlockEntityType
-     * @param pos Blockの座標クラス(BlockPos)
-     * @param state Blockの状態クラス(BlockState)
-     * @param definition 使用するエネルギーの定義
-     * @param energyCapacity エネルギー保持容量
-     */
-    init {
-        this.machineState = MachineState(false)
-        this.energyContainer = EnergyContainer(definition, energyCapacity)
-        this.energyPortManager = EnergyPortManager()
-    }
-
-    var isMachineActive: Boolean
+    var isMachineActive: Boolean = false
         /**
          * 機械が有効化されているかを取得する。
          * 
          * @return 有効化されている場合はtrue
          */
-        get() = machineState.isEnabled
-        set(enabled) {
-            if (machineState.isEnabled == enabled) return
-
-            machineState.isEnabled = enabled
-            setChanged()
-        }
 
     /**
      * 機械を有効化する。
@@ -97,13 +70,6 @@ abstract class MachineBlockEntity protected constructor(
      */
     fun disableMachine() {
         this.isMachineActive = false
-    }
-
-    /**
-     * 機械の稼働状態を反転する。
-     */
-    fun toggleMachine() {
-        this.isMachineActive = !machineState.isEnabled
     }
 
     /**
@@ -131,8 +97,6 @@ abstract class MachineBlockEntity protected constructor(
      */
     override fun saveAdditional(tag: CompoundTag) {
         super.saveAdditional(tag)
-
-        tag.putBoolean(TAG_MACHINE_ENABLED, machineState.isEnabled)
         tag.putDouble(TAG_ENERGY_AMOUNT, energyContainer.amount)
     }
 
@@ -150,7 +114,6 @@ abstract class MachineBlockEntity protected constructor(
     override fun load(tag: CompoundTag) {
         super.load(tag)
 
-        machineState.isEnabled = tag.getBoolean(TAG_MACHINE_ENABLED)
         var savedAmount = 0.0
 
         if (tag.contains(TAG_ENERGY_AMOUNT, Tag.TAG_DOUBLE.toInt())) savedAmount = tag.getDouble(TAG_ENERGY_AMOUNT)
