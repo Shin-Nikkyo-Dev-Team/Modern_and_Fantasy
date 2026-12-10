@@ -374,7 +374,15 @@ public class MechanicalCrafterBlockEntity extends MachineBlockEntity{
 
         if (tag.contains(TAG_MODULE_INVENTORY, Tag.TAG_COMPOUND))
             moduleInventory.deserializeNBT(tag.getCompound(TAG_MODULE_INVENTORY));
+        processingState = ProcessingState.fromId(tag.getInt(TAG_PROCESSING_STATE));
+        maxProgress = Math.max(0, tag.getInt(TAG_MAX_PROGRESS));
+        progress = Math.max(0, tag.getInt(TAG_PROGRESS));
 
+        if (maxProgress == 0){
+            progress = 0;
+        } else {
+            progress = Math.min(progress, maxProgress);
+        }
         processingInventory = null;
 
         // 装着中のモジュールから専用インベントリを再構築

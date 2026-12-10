@@ -5,6 +5,7 @@ import aaaminecraft.modern_fantasy.libs.gui_framework.layout.MFGuiContext;
 import aaaminecraft.modern_fantasy.libs.gui_framework.layout.MFGuiLayout;
 
 import java.util.Objects;
+import java.util.function.DoubleSupplier;
 
 /**
  * GUI上に進捗状況を表示するコンポーネント。
@@ -61,6 +62,13 @@ public class MFGuiProgressBar extends MFGuiComponent {
      * 枠線の太さ。
      */
     private int borderThickness;
+
+    /**
+     * 動的な進捗値を取得するSupplier。
+     *
+     * <p>nullの場合は従来のvalueを使用する。</p>
+     */
+    private DoubleSupplier valueSupplier;
 
     /**
      * 進捗バーを生成する。
@@ -222,7 +230,37 @@ public class MFGuiProgressBar extends MFGuiComponent {
      * @return 0.0～1.0の進捗率
      */
     public double getProgress() {
-        return (value - min) / (max - min);
+        double currentValue = valueSupplier != null
+                ? valueSupplier.getAsDouble()
+                : value;
+
+        if (!Double.isFinite(currentValue))
+            return 0.0;
+
+        double progress = (currentValue - min) / (max - min);
+
+        return Math.max(0.0, Math.min(1.0, progress));
+    }
+
+    /**
+     * 動的な進捗値を設定する。
+     *
+     * @param supplier 進捗値を取得するSupplier
+     */
+    public void setValueSupplier(
+            java.util.function.DoubleSupplier supplier
+    ) {
+        this.valueSupplier = Objects.requireNonNull(
+                supplier,
+                "Supplier must not be null."
+        );
+    }
+
+    /**
+     * 動的な進捗値の取得を解除する。
+     */
+    public void clearValueSupplier() {
+        this.valueSupplier = null;
     }
 
     /**
