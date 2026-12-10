@@ -1,9 +1,6 @@
 package aaaminecraft.modern_fantasy.client;
 
 import aaaminecraft.modern_fantasy.MainEntrance;
-import aaaminecraft.modern_fantasy.menu.MFMenuTypes;
-import aaaminecraft.modern_fantasy.gui.mechanical_crafter.MechanicalCrafterScreen;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -28,9 +25,5 @@ public final class ClientModEvents {
      */
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.register(
-                MFMenuTypes.MECHANICAL_CRAFTER.get(),
-                MechanicalCrafterScreen::new
-        ));
     }
 }

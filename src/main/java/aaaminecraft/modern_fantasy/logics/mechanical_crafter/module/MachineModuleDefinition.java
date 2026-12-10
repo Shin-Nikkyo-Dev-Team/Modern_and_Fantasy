@@ -1,9 +1,5 @@
 package aaaminecraft.modern_fantasy.logics.mechanical_crafter.module;
 
-import aaaminecraft.modern_fantasy.libs.gui_framework.component.MFGuiComponent;
-
-import java.util.List;
-
 /**
  * 機械モジュールの基本定義。
  *

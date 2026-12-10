@@ -1,11 +1,9 @@
 package aaaminecraft.modern_fantasy.gui.diesel_engine;
 
-import aaaminecraft.modern_fantasy.libs.gui_framework.core.MFAbstractContainerScreen;
 import aaaminecraft.modern_fantasy.menu.MechanicalCrafterMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public class DieselEngineScreen
