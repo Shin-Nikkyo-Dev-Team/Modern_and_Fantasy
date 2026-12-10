@@ -1,8 +1,6 @@
 package aaaminecraft.modern_fantasy.item
 
 import aaaminecraft.modern_fantasy.MainEntrance
-import aaaminecraft.modern_fantasy.item.customs.MachineModuleItem
-import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.item.Item
 import net.minecraftforge.eventbus.api.IEventBus
 import net.minecraftforge.registries.DeferredRegister
@@ -13,7 +11,7 @@ object MFItems {
     @JvmField
     val ITEMS: DeferredRegister<Item> = DeferredRegister.create(ForgeRegistries.ITEMS, MainEntrance.MODID)
 
-    // 現代アイテム系
+    // 工業系
     @JvmField
     val REFINED_ALLOY_PLATE = registerItem("refined_alloy_plate")
     @JvmField
@@ -36,17 +34,11 @@ object MFItems {
     val GENERAL_PURPOSE_ELECTRIC_MOTORS = registerItem("general_motors")
     @JvmField
     val QUANTUM_COMPUTATION_CORE = registerItem("quantum_core")
+    // うち工業鉱石系
+    @JvmField
+    val BAUXITE = registerItem("bauxite")
 
-    @JvmField
-    val EXCAVATION_MODULE = registerModuleItem("excavation_module", "excavation")
-    @JvmField
-    val SMELTING_MODULE = registerModuleItem("smelting_module", "smelting")
-    @JvmField
-    val SCIENTIFIC_PROCESSING_MODULE = registerModuleItem("scientific_processing_module", "scientific")
-    @JvmField
-    val METALWORKING_MODULE = registerModuleItem("metalworking_module", "metalworking")
-
-    // 魔術アイテム系
+    // 魔術系
     @JvmField
     val MAGICANIUM = registerItem("magicanium")
     @JvmField
@@ -70,18 +62,6 @@ object MFItems {
 
     private fun registerItem(name: String): RegistryObject<Item> =
         ITEMS.register(name) { Item(Item.Properties()) }
-
-    private fun registerModuleItem(name: String, moduleId: String): RegistryObject<Item> =
-        ITEMS.register(name) {
-            MachineModuleItem(
-                Item.Properties(),
-                resourceLocation(moduleId),
-                setOf(resourceLocation("mechanical_crafter"))
-            )
-        }
-
-    private fun resourceLocation(path: String): ResourceLocation =
-        ResourceLocation.fromNamespaceAndPath(MainEntrance.MODID, path)
 
     @JvmStatic
     fun register(bus: IEventBus) {

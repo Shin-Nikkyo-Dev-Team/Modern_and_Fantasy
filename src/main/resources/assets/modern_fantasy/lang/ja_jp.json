@@ -34,6 +34,7 @@
   "item.modern_fantasy.elemental_core": "属性核",
   "item.modern_fantasy.magical_power_scanner": "魔力スキャナー",
   "item.modern_fantasy.arcane_wrench": "魔工レンチ",
+  "item.modern_fantasy.bauxite": "ボーキサイト",
 
   "block.modern_fantasy.electric_control_panel": "電子制御板",
   "block.modern_fantasy.modern_small_generator": "小型発電機",
@@ -65,15 +66,12 @@
   "block.modern_fantasy.magical_power_barrier_generator": "魔力結界発生器",
   "block.modern_fantasy.teleportation_controller": "転移門制御器",
   "block.modern_fantasy.rune_engraving_table": "魔術式刻印台",
-
   "creativetab.modern_object_tab": "現代科学や現代家具のオブジェクト",
   "creativetab.fantasy_object_tab": "魔法やファンタジーのオブジェクト",
-
   "entity.modern_fantasy.industrial_drone": "小型作業ドローン",
   "entity.modern_fantasy.magical_power_construct": "魔力生命体",
   "entity.modern_fantasy.combat_mech_unit": "戦闘用機械ユニット",
   "entity.modern_fantasy.elemental_spirit": "精霊",
-
   "module.modern_fantasy.excavation": "採掘モジュール",
   "module.modern_fantasy.smelting": "精錬モジュール",
   "module.modern_fantasy.scientific_processing": "科学加工モジュール",
