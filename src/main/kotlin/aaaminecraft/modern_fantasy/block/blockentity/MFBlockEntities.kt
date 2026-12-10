@@ -37,15 +37,6 @@ object MFBlockEntities {
         }
 
     @JvmField
-    val MECHANICAL_CRAFTER: RegistryObject<BlockEntityType<MechanicalCrafterBlockEntity>> =
-        BLOCK_ENTITIES.register("mechanical_crafter") {
-            BlockEntityType.Builder.of(
-                { pos, state -> MechanicalCrafterBlockEntity(pos, state) },
-                MFBlocks.MECHANICAL_CRAFTER.get()
-            ).build(null)
-        }
-
-    @JvmField
     val MOTOR: RegistryObject<BlockEntityType<MotorBlockEntity>> =
         BLOCK_ENTITIES.register("motor") {
             BlockEntityType.Builder.of(
