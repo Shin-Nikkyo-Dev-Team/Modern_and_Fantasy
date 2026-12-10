@@ -8,27 +8,38 @@ public enum ProcessingState {
     /**
      * 待機中
      */
-    IDLE,
+    IDLE(0),
 
     /**
      * 稼働中
      */
-    RUNNING,
+    RUNNING(1),
 
     /**
      * 停止中
      */
-    STOPPING,
+    STOPPING(2),
 
     /**
      * エラー
      */
-    ERROR;
+    ERROR(3);
+
+    private final int id;
+
+    ProcessingState(int id){
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
 
     public static ProcessingState fromId(int id){
-        ProcessingState[] states = values();
+        for (ProcessingState state : values()) {
+            if (state.id == id) return state;
+        }
 
-        if (id < 0 || id >= states.length) return IDLE;
-        return states[id];
+        return IDLE;
     }
 }

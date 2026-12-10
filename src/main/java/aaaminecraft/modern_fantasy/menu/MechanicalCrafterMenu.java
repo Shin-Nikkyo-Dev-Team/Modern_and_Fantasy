@@ -3,6 +3,7 @@ package aaaminecraft.modern_fantasy.menu;
 import aaaminecraft.modern_fantasy.block.MFBlocks;
 import aaaminecraft.modern_fantasy.block.blockentity.MechanicalCrafterBlockEntity;
 import aaaminecraft.modern_fantasy.logics.mechanical_crafter.core.MachineModuleInventory;
+import aaaminecraft.modern_fantasy.logics.mechanical_crafter.core.ProcessingState;
 import aaaminecraft.modern_fantasy.logics.mechanical_crafter.module.MachineModuleDefinition;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -40,7 +41,7 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
     private static final int PLAYER_INVENTORY_Y_OFFSET = 14;
 
     private final MechanicalCrafterBlockEntity crafterEntity;
-
+    private final ContainerData dataAccess;
     private final int machineSlotRows;
     private final int playerInventoryY;
 
@@ -56,6 +57,7 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
         super(menuType, containerId);
 
         this.crafterEntity = mechanicalEntity;
+        this.dataAccess = createContainerData();
 
         // モジュール交換前後でメニューを作り直すため、
         // コンストラクタ時点のスロット構成を固定する。
@@ -107,6 +109,7 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
 
         // プレイヤーインベントリ
         addPlayerInventory(playerInventory);
+        addDataSlots(dataAccess);
     }
 
     /**
@@ -117,30 +120,30 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
             int inputCount,
             int outputCount
     ) {
-        // 入力スロット
-        for (int i = 0; i < inputCount; i++) {
-            int x = SLOT_START_X + (i % MAX_COLUMNS) * SLOT_SIZE;
-            int y = SLOT_START_Y + (i / MAX_COLUMNS) * SLOT_SIZE;
-
-            addSlot(new SlotItemHandler(inventory, i, x, y));
-        }
-
-        // 出力スロット
-        for (int i = 0; i < outputCount; i++) {
-            int index = inputCount + i;
-
-            int x = SLOT_START_X + (i % MAX_COLUMNS) * SLOT_SIZE;
-            int y = SLOT_START_Y
-                    + ((inputCount + MAX_COLUMNS - 1) / MAX_COLUMNS
-                    + i / MAX_COLUMNS) * SLOT_SIZE;
-
-            addSlot(new SlotItemHandler(inventory, index, x, y) {
-                @Override
-                public boolean mayPlace(ItemStack stack) {
-                    return false;
-                }
-            });
-        }
+//        // 入力スロット
+//        for (int i = 0; i < inputCount; i++) {
+//            int x = SLOT_START_X + (i % MAX_COLUMNS) * SLOT_SIZE;
+//            int y = SLOT_START_Y + (i / MAX_COLUMNS) * SLOT_SIZE;
+//
+//            addSlot(new SlotItemHandler(inventory, i, x, y));
+//        }
+//
+//        // 出力スロット
+//        for (int i = 0; i < outputCount; i++) {
+//            int index = inputCount + i;
+//
+//            int x = SLOT_START_X + (i % MAX_COLUMNS) * SLOT_SIZE;
+//            int y = SLOT_START_Y
+//                    + ((inputCount + MAX_COLUMNS - 1) / MAX_COLUMNS
+//                    + i / MAX_COLUMNS) * SLOT_SIZE;
+//
+//            addSlot(new SlotItemHandler(inventory, index, x, y) {
+//                @Override
+//                public boolean mayPlace(ItemStack stack) {
+//                    return false;
+//                }
+//            });
+//        }
     }
 
     /**
@@ -329,6 +332,57 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
     }
 
     /**
+     * 機械状態をクライアントへ同期するContainerDataを生成する。
+     *
+     * <p>
+     *     サーバー側ではBlockEntityから値を取得し、
+     *     クライアント側では同期パケットから受け取った値を保持する。
+     * </p>
+     */
+    private ContainerData createContainerData() {
+
+        // クライアント側で受信した同期値を保持する。
+        int[] clientData = new int[3];
+        return new ContainerData() {
+
+            @Override
+            public int get(int index) {
+                if (index < 0 || index >= getCount())
+                    return 0;
+
+                // クライアント側は同期済みのローカル値を返す。
+                if (crafterEntity.getLevel() != null
+                        && crafterEntity.getLevel().isClientSide) {
+                    return clientData[index];
+                }
+
+                // サーバー側はBlockEntityの最新値を返す。
+                return switch (index) {
+                    case 0 -> crafterEntity.getProcessingState().getId();
+                    case 1 -> crafterEntity.getProgress();
+                    case 2 -> crafterEntity.getMaxProgress();
+                    default -> 0;
+                };
+            }
+
+            @Override
+            public void set(int index, int value) {
+                if (index < 0 || index >= getCount())
+                    return;
+
+                // クライアント側の同期値だけを更新する。
+                // BlockEntityには書き戻さない。
+                clientData[index] = value;
+            }
+
+            @Override
+            public int getCount() {
+                return 3;
+            }
+        };
+    }
+
+    /**
      * BlockEntityを取得する。
      */
     public MechanicalCrafterBlockEntity getBlockEntity() {
@@ -347,5 +401,32 @@ public class MechanicalCrafterMenu extends AbstractContainerMenu {
      */
     public int getPlayerInventoryY() {
         return playerInventoryY;
+    }
+
+    /**
+     * 処理状態を取得する。
+     *
+     * @return 処理状態
+     */
+    public ProcessingState getProcessingState() {
+        return ProcessingState.fromId(dataAccess.get(0));
+    }
+
+    /**
+     * 現在の進行度を取得する。
+     *
+     * @return 現在の進行度
+     */
+    public int getProgress() {
+        return dataAccess.get(1);
+    }
+
+    /**
+     * 最大進行度を取得する。
+     *
+     * @return 最大進行度
+     */
+    public int getMaxProgress() {
+        return dataAccess.get(2);
     }
 }
