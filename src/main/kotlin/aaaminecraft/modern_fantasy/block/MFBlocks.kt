@@ -28,9 +28,6 @@ object MFBlocks {
     val MODERN_SMALL_GENERATOR =
         registerBlock("modern_small_generator") { ModernSmallGeneratorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
-    val MECHANICAL_CRAFTER =
-        registerBlock("mechanical_crafter") { MechanicalCrafterBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
-    @JvmField
     val ITEM_CONVEYOR =
         registerBlock("item_conveyor") { ItemConveyorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
