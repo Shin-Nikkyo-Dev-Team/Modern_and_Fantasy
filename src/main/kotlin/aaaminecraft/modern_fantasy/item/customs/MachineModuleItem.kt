@@ -12,7 +12,6 @@ import java.util.Optional
  *
  * 個別モジュールの加工処理は担当せず、モジュールIDと装着可能な機械の情報を保持する。
  *
- * @author Rei
  */
 class MachineModuleItem(
     properties: Properties,
