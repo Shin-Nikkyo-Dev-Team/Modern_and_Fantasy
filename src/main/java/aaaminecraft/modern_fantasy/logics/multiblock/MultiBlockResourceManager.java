@@ -97,7 +97,10 @@ public class MultiBlockResourceManager {
                         if (!(symbol == ' ') && !blockMap.containsKey(String.valueOf(symbol))){
                             throw new IllegalArgumentException("Unregistered multiblock symbol: " + symbol + " in " + id);
                         }
-                        if (symbol == 'M') masterPos = new BlockPos(j + x, y, n + z);
+                        if (symbol == 'M'){
+                            if (masterPos != null) throw new IllegalArgumentException("There must be only one symbol designated as “Master” in the entire JSON file. We detected two or more “Master” symbols. Please remove one of them: " + id);
+                            masterPos = new BlockPos(j + x, y, n + z);
+                        }
                     }
                     blockLayout.add(patternRow);
                 }
