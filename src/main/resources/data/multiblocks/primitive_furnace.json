@@ -1,0 +1,16 @@
+{
+  "legend": {
+    "S": "minecraft:stone",
+    "M": "modern_fantasy:primitive_furnace"
+  },
+  "layers": [
+    {
+      "y": 0,
+      "offset": [0, 0],
+      "pattern": [
+        "SSM",
+        "S S"
+      ]
+    }
+  ]
+}
