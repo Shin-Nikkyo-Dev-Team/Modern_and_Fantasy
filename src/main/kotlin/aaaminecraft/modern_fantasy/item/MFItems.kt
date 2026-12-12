@@ -14,7 +14,7 @@ object MFItems {
 
     // 工業系
     @JvmField
-    val CRUSHER_HAMMER = ITEMS.register("crusher_hammer") { CrusherHammerItem(Item.Properties()) }
+    val CRUSHER_HAMMER = ITEMS.register("crusher_hammer") { CrusherHammerItem(Item.Properties()) } // done
     @JvmField
     val CRUSHED_STONE = registerItem("crushed_stone")
     @JvmField
