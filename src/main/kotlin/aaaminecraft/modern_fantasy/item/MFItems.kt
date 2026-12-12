@@ -13,6 +13,8 @@ object MFItems {
 
     // 工業系
     @JvmField
+    val CRUSHED_STONE = registerItem("crushed_stone")
+    @JvmField
     val REFINED_ALLOY_PLATE = registerItem("refined_alloy_plate")
     @JvmField
     val FORGED_ALLOY_PLATE = registerItem("forged_alloy_plate")
@@ -49,10 +51,8 @@ object MFItems {
     val SILVER = registerItem("silver")
     @JvmField
     val PHOSPHORUS = registerItem("phosphorus")
-
     @JvmField
     val SULFUR = registerItem("sulfur")
-
     @JvmField
     val HALITE = registerItem("halite")
     @JvmField
