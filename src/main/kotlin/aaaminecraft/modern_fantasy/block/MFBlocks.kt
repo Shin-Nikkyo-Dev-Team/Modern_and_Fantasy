@@ -3,6 +3,15 @@ package aaaminecraft.modern_fantasy.block
 import aaaminecraft.modern_fantasy.MainEntrance
 import aaaminecraft.modern_fantasy.block.customs.*
 import aaaminecraft.modern_fantasy.block.customs.ore.BauxiteOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.CobaltOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.HaliteOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.LithiumOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.NickelOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.PlatinumOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.SulfurOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.TitaniumOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.TungstenOreBlock
+import aaaminecraft.modern_fantasy.block.customs.ore.UraniumOreBlock
 import aaaminecraft.modern_fantasy.item.MFItems
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
@@ -51,10 +60,52 @@ object MFBlocks {
     //鉱石
     @JvmField
     val BAUXITE_ORE = registerBlock("bauxite_ore") {
-        BauxiteOreBlock(
-            BlockBehaviour.Properties.copy(Blocks.STONE)
-                .strength(3.0f)
-        )
+        BauxiteOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(3.0f))
+    }
+
+    @JvmField
+    val NICKEL_ORE = registerBlock("nickel_ore") {
+        NickelOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(3.0f))
+    }
+
+    @JvmField
+    val SULFUR_ORE = registerBlock("sulfur_ore") {
+        SulfurOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(1.5f))
+    }
+
+    @JvmField
+    val HALITE_ORE = registerBlock("halite_ore") {
+        HaliteOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(2.0f))
+    }
+
+    @JvmField
+    val TUNGSTEN_ORE = registerBlock("tungsten_ore") {
+        TungstenOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(4.0f))
+    }
+
+    @JvmField
+    val COBALT_ORE = registerBlock("cobalt_ore") {
+        CobaltOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(3.0f))
+    }
+
+    @JvmField
+    val LITHIUM_ORE = registerBlock("lithium_ore") {
+        LithiumOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(2.5f))
+    }
+
+    @JvmField
+    val TITANIUM_ORE = registerBlock("titanium_ore") {
+        TitaniumOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(3.5f))
+    }
+
+    @JvmField
+    val PLATINUM_ORE = registerBlock("platinum_ore") {
+        PlatinumOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(4.0f))
+    }
+
+    @JvmField
+    val URANIUM_ORE = registerBlock("uranium_ore") {
+        UraniumOreBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(3.5f))
     }
 
     // 魔術・ファンタジー系

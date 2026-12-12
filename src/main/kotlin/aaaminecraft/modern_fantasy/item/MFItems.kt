@@ -49,6 +49,12 @@ object MFItems {
     val SILVER = registerItem("silver")
     @JvmField
     val PHOSPHORUS = registerItem("phosphorus")
+
+    @JvmField
+    val SULFUR = registerItem("sulfur")
+
+    @JvmField
+    val HALITE = registerItem("halite")
     @JvmField
     val MANGANESE = registerItem("manganese")
     @JvmField

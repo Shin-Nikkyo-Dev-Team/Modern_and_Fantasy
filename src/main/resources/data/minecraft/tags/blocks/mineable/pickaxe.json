@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "modern_fantasy:bauxite_ore",
+    "modern_fantasy:halite_ore",
+    "modern_fantasy:nickel_ore",
+    "modern_fantasy:sulfur_ore",
+    "modern_fantasy:tungsten_ore",
+    "modern_fantasy:cobalt_ore",
+    "modern_fantasy:lithium_ore",
+    "modern_fantasy:titanium_ore",
+    "modern_fantasy:platinum_ore",
+    "modern_fantasy:uranium_ore"
+  ]
+}
