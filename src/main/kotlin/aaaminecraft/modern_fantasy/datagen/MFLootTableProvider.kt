@@ -1,4 +1,3 @@
-package aaaminecraft.modern_fantasy.datagen;
+package aaaminecraft.modern_fantasy.datagen
 
-public class MFLootTableProvider {
-}
+class MFLootTableProvider

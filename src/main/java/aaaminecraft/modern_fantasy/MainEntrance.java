@@ -2,6 +2,11 @@ package aaaminecraft.modern_fantasy;
 
 import aaaminecraft.modern_fantasy.block.MFBlocks;
 import aaaminecraft.modern_fantasy.block.blockentity.MFBlockEntities;
+import aaaminecraft.modern_fantasy.datagen.MFBlockStateProvider;
+import aaaminecraft.modern_fantasy.datagen.MFBlockTagGenerator;
+import aaaminecraft.modern_fantasy.datagen.MFItemModelProvider;
+import aaaminecraft.modern_fantasy.datagen.MFItemTagGenerator;
+import aaaminecraft.modern_fantasy.datagen.MFRecipeProvider;
 import aaaminecraft.modern_fantasy.entity.MFEntities;
 import aaaminecraft.modern_fantasy.event.AddReloadedResourceEvent;
 import aaaminecraft.modern_fantasy.item.MFCreativeTabs;
@@ -14,6 +19,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -63,6 +69,7 @@ public class MainEntrance {
         MFEntities.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::gatherData);
         MinecraftForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);
 
@@ -70,6 +77,26 @@ public class MainEntrance {
 
     // サーバーとクライアント側の初期化処理。
     private void commonSetup(final FMLCommonSetupEvent event) {
+    }
+
+    private void gatherData(final GatherDataEvent event) {
+        var generator = event.getGenerator();
+        var packOutput = generator.getPackOutput();
+        var lookupProvider = event.getLookupProvider();
+        var existingFileHelper = event.getExistingFileHelper();
+
+        generator.addProvider(event.includeClient(), new MFBlockStateProvider(packOutput, existingFileHelper));
+        generator.addProvider(event.includeClient(), new MFItemModelProvider(packOutput, existingFileHelper));
+        generator.addProvider(event.includeServer(), new MFRecipeProvider(packOutput));
+        var blockTags = new MFBlockTagGenerator(packOutput, lookupProvider, existingFileHelper);
+        generator.addProvider(
+                event.includeServer(),
+                blockTags
+        );
+        generator.addProvider(
+                event.includeServer(),
+                new MFItemTagGenerator(packOutput, lookupProvider, blockTags, existingFileHelper)
+        );
     }
 
     /**
