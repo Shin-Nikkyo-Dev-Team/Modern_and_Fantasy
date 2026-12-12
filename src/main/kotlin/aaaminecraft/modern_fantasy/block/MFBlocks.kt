@@ -54,7 +54,6 @@ object MFBlocks {
         BauxiteOreBlock(
             BlockBehaviour.Properties.copy(Blocks.STONE)
                 .strength(3.0f)
-                .requiresCorrectToolForDrops()
         )
     }
 
