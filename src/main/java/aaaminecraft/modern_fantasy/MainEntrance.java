@@ -25,7 +25,6 @@ import org.slf4j.Logger;
 
 /**
  * <h1>Modern and Fantasy</h1>
- * @author Yuyuto - 5.11.2026
  * <br>
  * This mod is an all-out war mod that incorporates industrial, magical, combat, and exploration elements into Minecraft.
  * It features a unique modern industrial system,
@@ -42,6 +41,8 @@ import org.slf4j.Logger;
  * ・数多な敵と武器でのサバイバル戦闘
  * ・壮大な世界を舞台とした冒険仕掛け要素と探検をアシストするシステム
  * 次のMODはこのMODを中心とした多数のMODからなるRPGMOD "the Legend of Fusions"です。リリースに乞うご期待！
+ * @author Yuyuto
+ * @since 5.11.2026
  */
 @Mod(MainEntrance.MODID)
 public class MainEntrance {

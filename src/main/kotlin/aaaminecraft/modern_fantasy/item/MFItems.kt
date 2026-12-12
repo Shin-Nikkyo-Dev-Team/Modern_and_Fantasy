@@ -1,6 +1,7 @@
 package aaaminecraft.modern_fantasy.item
 
 import aaaminecraft.modern_fantasy.MainEntrance
+import aaaminecraft.modern_fantasy.item.customs.CrusherHammerItem
 import net.minecraft.world.item.Item
 import net.minecraftforge.eventbus.api.IEventBus
 import net.minecraftforge.registries.DeferredRegister
@@ -12,6 +13,8 @@ object MFItems {
     val ITEMS: DeferredRegister<Item> = DeferredRegister.create(ForgeRegistries.ITEMS, MainEntrance.MODID)
 
     // 工業系
+    @JvmField
+    val CRUSHER_HAMMER = ITEMS.register("crusher_hammer") { CrusherHammerItem(Item.Properties()) }
     @JvmField
     val CRUSHED_STONE = registerItem("crushed_stone")
     @JvmField
