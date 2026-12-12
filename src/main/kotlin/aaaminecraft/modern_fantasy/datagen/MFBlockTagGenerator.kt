@@ -9,6 +9,13 @@ import net.minecraftforge.common.data.BlockTagsProvider
 import net.minecraftforge.common.data.ExistingFileHelper
 import java.util.concurrent.CompletableFuture
 
+/**
+ * MODブロックに採掘道具と採掘レベルのタグを付ける。
+ * 鉱石ブロックは正しい道具を要求するため、ツルハシ採掘と鉄以上のツルハシ必須を指定する。
+ *
+ * @author Rei
+ * @since 26.12
+ */
 class MFBlockTagGenerator(
     output: PackOutput,
     lookupProvider: CompletableFuture<HolderLookup.Provider>,
@@ -20,6 +27,7 @@ class MFBlockTagGenerator(
     exFileHelper
 ) {
     override fun addTags(pProvider: HolderLookup.Provider) {
+        // 現在登録されている鉱石を、採掘時の道具判定に使うバニラタグへ追加する。
         val ores = listOf(
             MFBlocks.BAUXITE_ORE,
             MFBlocks.HALITE_ORE,

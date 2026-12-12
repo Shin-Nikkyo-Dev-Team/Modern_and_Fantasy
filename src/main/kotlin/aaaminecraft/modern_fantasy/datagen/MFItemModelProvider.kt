@@ -6,11 +6,19 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraftforge.client.model.generators.ItemModelProvider
 import net.minecraftforge.common.data.ExistingFileHelper
 
+/**
+ * MFItemsのアイテムモデルJSONを生成する。
+ * 同名の専用テクスチャがあるアイテムはそれを使い、鉱物アイテムには既存テクスチャを仮に割り当てる。
+ *
+ * @author Rei
+ * @since 26.12
+ */
 class MFItemModelProvider(
     output: PackOutput,
     existingFileHelper: ExistingFileHelper
 ) : ItemModelProvider(output, MainEntrance.MODID, existingFileHelper) {
     override fun registerModels() {
+        // 専用アイコンがまだない鉱物用の共通仮テクスチャ。
         val fallbackTexture = mcLoc("item/raw_iron")
 
         item("crusher_hammer")
@@ -27,6 +35,7 @@ class MFItemModelProvider(
         item("general_motors")
         item("quantum_core")
 
+        // 既存のraw_*テクスチャを流用できる鉱物はそれを指定し、ないものは共通テクスチャにする。
         item("bauxite", fallbackTexture)
         item("tin", modLoc("item/raw_tin"))
         item("lead", modLoc("item/raw_lead"))
@@ -58,6 +67,7 @@ class MFItemModelProvider(
         item("philosopher_stone_fragment")
     }
 
+    /** item/generatedを親にしたモデルを登録する。textureは実在する画像を指定する。 */
     private fun item(name: String, texture: ResourceLocation = modLoc("item/$name")) {
         getBuilder(name)
             .parent(getExistingFile(mcLoc("item/generated")))

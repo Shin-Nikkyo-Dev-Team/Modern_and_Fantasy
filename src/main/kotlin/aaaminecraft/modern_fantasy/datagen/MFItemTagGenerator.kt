@@ -9,6 +9,13 @@ import net.minecraftforge.common.Tags
 import net.minecraftforge.common.data.ExistingFileHelper
 import java.util.concurrent.CompletableFuture
 
+/**
+ * 素材アイテムをForge共通タグへ登録する。
+ * 鉱石・金属の加工前素材をraw_materialsにまとめ、他MODとのレシピ互換性に使えるようにする。
+ *
+ * @author Rei
+ * @since 26.12
+ */
 class MFItemTagGenerator(
     output: PackOutput,
     lookupProvider: CompletableFuture<HolderLookup.Provider>,
@@ -22,6 +29,7 @@ class MFItemTagGenerator(
     existingFileHelper
 ) {
     override fun addTags(provider: HolderLookup.Provider) {
+        // 鉱石ドロップと同系統の工業素材を、未加工素材の共通タグにまとめる。
         tag(Tags.Items.RAW_MATERIALS).add(
             MFItems.BAUXITE.get(),
             MFItems.TIN.get(),

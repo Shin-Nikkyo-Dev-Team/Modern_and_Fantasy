@@ -79,6 +79,9 @@ public class MainEntrance {
     private void commonSetup(final FMLCommonSetupEvent event) {
     }
 
+    /**
+     * DataGenの実行条件に応じて、クライアント用・サーバー用Providerを登録する。
+     */
     private void gatherData(final GatherDataEvent event) {
         var generator = event.getGenerator();
         var packOutput = generator.getPackOutput();
