@@ -2,6 +2,7 @@ package aaaminecraft.modern_fantasy.block
 
 import aaaminecraft.modern_fantasy.MainEntrance
 import aaaminecraft.modern_fantasy.block.customs.*
+import aaaminecraft.modern_fantasy.block.customs.ore.BauxiteOreBlock
 import aaaminecraft.modern_fantasy.item.MFItems
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
@@ -46,6 +47,16 @@ object MFBlocks {
     @JvmField
     val PRIMITIVE_FURNACE =
         registerBlock("primitive_furnace") { PrimitiveFurnaceBlock(BlockBehaviour.Properties.copy(Blocks.DECORATED_POT)) }
+
+    //鉱石
+    @JvmField
+    val BAUXITE_ORE = registerBlock("bauxite_ore") {
+        BauxiteOreBlock(
+            BlockBehaviour.Properties.copy(Blocks.STONE)
+                .strength(3.0f)
+                .requiresCorrectToolForDrops()
+        )
+    }
 
     // 魔術・ファンタジー系
     @JvmField
