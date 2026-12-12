@@ -37,6 +37,15 @@ object MFBlockEntities {
         }
 
     @JvmField
+    val PRIMITIVE_FURNACE: RegistryObject<BlockEntityType<PrimitiveFurnaceBlockEntity>> =
+        BLOCK_ENTITIES.register("primitive_furnace"){
+            BlockEntityType.Builder.of(
+                { pos, state -> PrimitiveFurnaceBlockEntity(pos, state) },
+                MFBlocks.PRIMITIVE_FURNACE.get()
+            ).build(null)
+        }
+
+    @JvmField
     val MOTOR: RegistryObject<BlockEntityType<MotorBlockEntity>> =
         BLOCK_ENTITIES.register("motor") {
             BlockEntityType.Builder.of(

@@ -43,6 +43,9 @@ object MFBlocks {
         registerBlock("combustion_generator") { CombustionGeneratorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
     @JvmField
     val MOTOR = registerBlock("motor") { MotorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)) }
+    @JvmField
+    val PRIMITIVE_FURNACE =
+        registerBlock("primitive_furnace") { PrimitiveFurnaceBlock(BlockBehaviour.Properties.copy(Blocks.DECORATED_POT)) }
 
     // 魔術・ファンタジー系
     @JvmField
