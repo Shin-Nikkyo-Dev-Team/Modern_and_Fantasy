@@ -1,4 +1,4 @@
-package aaaminecraft.modern_fantasy.block.customs
+package aaaminecraft.modern_fantasy.block.customs.industry
 
 import net.minecraft.world.level.block.Block
 

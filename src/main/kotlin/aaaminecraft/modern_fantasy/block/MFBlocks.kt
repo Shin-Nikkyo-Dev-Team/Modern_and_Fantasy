@@ -2,6 +2,19 @@ package aaaminecraft.modern_fantasy.block
 
 import aaaminecraft.modern_fantasy.MainEntrance
 import aaaminecraft.modern_fantasy.block.customs.*
+import aaaminecraft.modern_fantasy.block.customs.industry.CombustionGeneratorBlock
+import aaaminecraft.modern_fantasy.block.customs.industry.DieselEngineBlock
+import aaaminecraft.modern_fantasy.block.customs.industry.ElectricControlPanelBlock
+import aaaminecraft.modern_fantasy.block.customs.industry.EnergyCableBlock
+import aaaminecraft.modern_fantasy.block.customs.industry.ItemConveyorBlock
+import aaaminecraft.modern_fantasy.block.customs.industry.MotorBlock
+import aaaminecraft.modern_fantasy.block.customs.industry.SolarGeneratorBlock
+import aaaminecraft.modern_fantasy.block.customs.magic.AncientMagicDeviceBlock
+import aaaminecraft.modern_fantasy.block.customs.magic.MagicBookShelfBlock
+import aaaminecraft.modern_fantasy.block.customs.magic.MagicCircleStandBlock
+import aaaminecraft.modern_fantasy.block.customs.magic.MagicConduitBlock
+import aaaminecraft.modern_fantasy.block.customs.magic.MagicCrystalBlock
+import aaaminecraft.modern_fantasy.block.customs.magic.MagicReactorBlock
 import aaaminecraft.modern_fantasy.block.customs.ore.BauxiteOreBlock
 import aaaminecraft.modern_fantasy.block.customs.ore.CobaltOreBlock
 import aaaminecraft.modern_fantasy.block.customs.ore.HaliteOreBlock

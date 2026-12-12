@@ -1,4 +1,4 @@
-package aaaminecraft.modern_fantasy.block.customs
+package aaaminecraft.modern_fantasy.block.customs.industry
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -67,6 +67,7 @@ class EnergyCableBlock(properties: Properties) : Block(properties) {
         }
     }
 
+    @Deprecated("Deprecated in Java")
     override fun getShape(
         state: BlockState,
         getter: BlockGetter,

@@ -1,4 +1,4 @@
-package aaaminecraft.modern_fantasy.block.customs
+package aaaminecraft.modern_fantasy.block.customs.industry
 
 import aaaminecraft.modern_fantasy.block.blockentity.MotorBlockEntity
 import net.minecraft.core.BlockPos

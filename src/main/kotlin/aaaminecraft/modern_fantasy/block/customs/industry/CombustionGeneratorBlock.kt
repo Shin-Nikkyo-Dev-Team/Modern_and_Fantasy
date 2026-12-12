@@ -1,7 +1,7 @@
-package aaaminecraft.modern_fantasy.block.customs
+package aaaminecraft.modern_fantasy.block.customs.industry
 
+import aaaminecraft.modern_fantasy.block.blockentity.CombustionGeneratorBlockEntity
 import aaaminecraft.modern_fantasy.block.blockentity.MFBlockEntities
-import aaaminecraft.modern_fantasy.block.blockentity.SolarGeneratorBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.BaseEntityBlock
@@ -9,44 +9,39 @@ import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import org.jetbrains.annotations.Nullable
 
 /**
- * # SolarGeneratorBlock
- * 
- * 太陽光発電機。
+ * # CombustionGeneratorBlockクラス
  *
- * Minecraftのワールド上に設置される太陽光発電機を定義する。
- * 発電処理及びエネルギー管理はSolarGeneratorBlockEntityに委譲する。
+ * 燃料発電機。
  *
- * サーバー側でのみ発電Tickを実行する。
+ * 太陽光発電同様、発電処理等はCombustionGeneratorBlockEntityに委ねます。
+ *
+ * @since 26.12
+ * @author Rei
  */
-class SolarGeneratorBlock
-/**
- * 太陽光発電Blockを生成する。
- * 
- * @param properties Blockの基本プロパティ
- */
-    (properties: Properties) : BaseEntityBlock(properties) {
+class CombustionGeneratorBlock(properties: Properties) : BaseEntityBlock(properties) {
     /**
      * このBlockに対応するBlockEntityを生成する。
-     * 
+     *
      * @param pos Blockの座標
      * @param state Blockの状態
-     * @return SolarGeneratorBlockEntity
+     * @return CombustionGeneratorBlockEntity
      */
     override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity {
-        return SolarGeneratorBlockEntity(pos, state)
+        return CombustionGeneratorBlockEntity(pos, state)
     }
 
     /**
-     * 太陽光発電機のTickerを取得する。
-     * 
+     * 燃料発電機のサーバー側Tickerを取得する。
+     *
      * @param level ワールド
      * @param state Blockの状態
      * @param type BlockEntityType
-     * @param <T> BlockEntity型
      * @return サーバー側の発電Ticker
-    </T> */
+     */
+    @Nullable
     override fun <T : BlockEntity> getTicker(
         level: Level,
         state: BlockState,
@@ -55,8 +50,8 @@ class SolarGeneratorBlock
         if (level.isClientSide) return null
         return createTickerHelper(
             type,
-            MFBlockEntities.SOLAR_GENERATOR.get(),
-            SolarGeneratorBlockEntity::serverTick
+            MFBlockEntities.COMBUSTION_GENERATOR.get(),
+            CombustionGeneratorBlockEntity::serverTick
         )
     }
 }
