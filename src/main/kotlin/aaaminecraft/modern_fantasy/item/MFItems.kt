@@ -37,6 +37,36 @@ object MFItems {
     // うち工業鉱石系
     @JvmField
     val BAUXITE = registerItem("bauxite")
+    @JvmField
+    val TIN = registerItem("tin")
+    @JvmField
+    val LEAD = registerItem("lead")
+    @JvmField
+    val ZINC = registerItem("zinc")
+    @JvmField
+    val NICKEL = registerItem("nickel")
+    @JvmField
+    val SILVER = registerItem("silver")
+    @JvmField
+    val PHOSPHORUS = registerItem("phosphorus")
+    @JvmField
+    val MANGANESE = registerItem("manganese")
+    @JvmField
+    val CHROMIUM = registerItem("chromium")
+    @JvmField
+    val TUNGSTEN = registerItem("tungsten")
+    @JvmField
+    val COBALT = registerItem("cobalt")
+    @JvmField
+    val LITHIUM = registerItem("lithium")
+    @JvmField
+    val TITANIUM = registerItem("titanium")
+    @JvmField
+    val PLATINUM = registerItem("platinum")
+    @JvmField
+    val MAGNESIUM = registerItem("magnesium")
+    @JvmField
+    val URANIUM = registerItem("uranium")
 
     // 魔術系
     @JvmField
@@ -60,8 +90,8 @@ object MFItems {
     @JvmField
     val PHILOSOPHER_STONE_FRAGMENT = registerItem("philosopher_stone_fragment")
 
-    private fun registerItem(name: String): RegistryObject<Item> =
-        ITEMS.register(name) { Item(Item.Properties()) }
+    private fun registerItem(name: String, properties: Item.Properties = Item.Properties()): RegistryObject<Item> =
+        ITEMS.register(name) { Item(properties) }
 
     @JvmStatic
     fun register(bus: IEventBus) {

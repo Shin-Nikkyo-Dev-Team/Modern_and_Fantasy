@@ -26,8 +26,8 @@ import java.util.function.Predicate;
  */
 public class MultiBlockResourceManager {
 
-    private Map<ResourceLocation, MultiBlockStructure> structureMap = new HashMap<>();
-    private Predicate<ResourceLocation> predicate = resourceLocation -> resourceLocation.getPath().endsWith(".json");
+    private final Map<ResourceLocation, MultiBlockStructure> structureMap = new HashMap<>();
+    private final Predicate<ResourceLocation> predicate = resourceLocation -> resourceLocation.getPath().endsWith(".json");
 
     public void loadStructure(ResourceManager manager) {
         Map<ResourceLocation, Resource> multiBlockResources = manager.listResources("multiblocks", predicate);
@@ -115,7 +115,7 @@ public class MultiBlockResourceManager {
         }
     }
 
-    public Map<ResourceLocation, MultiBlockStructure> getStructureMap() {
-        return structureMap;
+    public MultiBlockStructure getStructureMap(ResourceLocation id) {
+        return structureMap.get(id);
     }
 }

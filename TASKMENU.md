@@ -410,4 +410,4 @@ JavaとKotlinはどちらを使用しても構いません。
 - **電力ケーブル・パイプの修正：** ネットワーク接続用の設置ブロックとしてBlockに統一する。
 - **運動エネルギー：** 生産物ではなくエネルギー形態として扱う。
 - **マルチブロック機械：** 複数ブロックで構成する大型設備を独立した実装対象として追加した。
-- **外部MOD連携：** Farmer's Delight、Aquaculture 2、Create、Applied Energistics 2の既存機能を再実装しないことを前提とする。
+- **外部MOD連携：** Farmer's Delight、Aquaculture 2、Create、Applied Energetics 2の既存機能を再実装しないことを前提とする。

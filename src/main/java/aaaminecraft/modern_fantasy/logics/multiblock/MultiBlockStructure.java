@@ -15,7 +15,7 @@ import java.util.Map;
 public record MultiBlockStructure(
         ResourceLocation id,
         String masterBlockId,
-        BlockPos masterBlockPos,
+        BlockPos masterLocalPos,
         Map<String, String> blockMap,
         List<MultiBlockLayer> layers
 ){

@@ -37,11 +37,10 @@ public class MultiBlockHandler {
          * マルチブロックを構築するときの処理。
          *
          * @param world    Minecraftのディメンション。
-         * @param masterBlockPos MasterBlockのBlockPosクラス
          * @param dir      向き
          * @return 正常に作られたならtrue
          */
-        boolean assembleMultiBlock(ServerLevel world, BlockPos masterBlockPos, Direction dir);
+        boolean assembleMultiBlock(ServerLevel world,  Direction dir);
 
         /**
          * マルチブロック構造の解体と機能の停止。
