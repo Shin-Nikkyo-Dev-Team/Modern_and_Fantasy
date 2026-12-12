@@ -3,11 +3,14 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:stone"
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "modern_fantasy:crusher_hammer"
     }
   ],
   "result": {
     "item": "modern_fantasy:crushed_stone",
-    "count": 6
+    "count": 3
   }
 }

@@ -23,6 +23,8 @@ object MFCreativeTabs {
                 .icon { ItemStack(MFItems.FORGED_ALLOY_PLATE.get()) }
                 .title(Component.translatable("creativetab.modern_object_tab"))
                 .displayItems { _, output ->
+                    output.accept(MFItems.CRUSHER_HAMMER.get())
+                    output.accept(MFItems.CRUSHED_STONE.get())
                     output.accept(MFItems.CARBON_FIBER_BUNDLES.get())
                     output.accept(MFItems.REFINED_ALLOY_PLATE.get())
                     output.accept(MFItems.FORGED_ALLOY_PLATE.get())
