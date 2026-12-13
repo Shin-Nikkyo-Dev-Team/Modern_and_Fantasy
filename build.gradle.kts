@@ -18,6 +18,7 @@ plugins {
     id("org.jetbrains.kotlin.jvm") version "1.9.22"
     id("org.jetbrains.kotlin.kapt") version "1.9.22"
     id("org.spongepowered.mixin") version "0.7.38"
+    id("org.jetbrains.dokka") version "2.3.0"
 }
 
 val modId = providers.gradleProperty("mod_id").get()
@@ -163,4 +164,16 @@ tasks.withType<KotlinCompile>().configureEach {
 extensions.configure<LicenseReportExtension>("licenseReport") {
     outputDir = layout.buildDirectory.dir("reports/dependency-license").get().asFile.absolutePath
     renderers = arrayOf(JsonReportRenderer(), CsvReportRenderer())
+}
+
+dokka {
+    dokkaPublications.html {
+        moduleName.set("Modern and Fantasy")
+    }
+    dokkaSourceSets.main {
+        includes.from("dokka/module.md")
+    }
+    pluginsConfiguration.html {
+        footerMessage.set("© 2026 神日京国")
+    }
 }
