@@ -41,9 +41,9 @@ object MFItems {
     val QUANTUM_COMPUTATION_CORE = registerItem("quantum_core")
     // うち工業鉱石系
     @JvmField
-    val BAUXITE = registerItem("bauxite")
+    val BAUXITE = registerItem("bauxite") // done
     @JvmField
-    val TIN = registerItem("tin")
+    val TIN = registerItem("tin") // done
     @JvmField
     val LEAD = registerItem("lead")
     @JvmField
@@ -75,7 +75,7 @@ object MFItems {
     @JvmField
     val MAGNESIUM = registerItem("magnesium")
     @JvmField
-    val URANIUM = registerItem("uranium")
+    val URANIUM = registerItem("uranium") // done
 
     // 魔術系
     @JvmField
