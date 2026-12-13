@@ -101,6 +101,29 @@ repositories {
         name = "Kotlin for Forge"
         url = uri("https://thedarkcolour.github.io/KotlinForForge/")
     }
+
+    maven {
+        name = "GeckoLib"
+        url = uri("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
+        content {
+            includeGroupByRegex("software\\.bernie.*")
+            includeGroup("com.eliotlash.mclib")
+        }
+    }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = uri("https://api.modrinth.com/maven")
+            }
+        }
+        forRepositories(fg.repository)
+        filter {
+            includeGroup("maven.modrinth")
+        }
+    }
+
     mavenCentral()
 }
 
@@ -109,6 +132,9 @@ dependencies {
 
     add("kapt", "org.spongepowered:mixin:0.8.5:processor")
     add("implementation", "thedarkcolour:kotlinforforge:4.10.0")
+    add("implementation", "software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6")
+    add("implementation", "com.eliotlash.mclib:mclib:20")
+    add("implementation", fg.deobf("maven.modrinth:vu3NZ5Ma:${providers.gradleProperty("epicfight_version").get()}"))
     add("testImplementation", "org.jetbrains.kotlin:kotlin-test:1.9.22")
 }
 
