@@ -40,7 +40,8 @@ class MFBlockStateProvider(
         simpleMachine(MFBlocks.SOLAR_GENERATOR.get(), "solar_generator", "solar_panel_side", "solar_panel_top")
         simpleMachine(MFBlocks.COMBUSTION_GENERATOR.get(), "combustion_generator")
         simpleMachine(MFBlocks.MOTOR.get(), "motor")
-        simpleMachine(MFBlocks.PRIMITIVE_FURNACE.get(), "primitive_furnace")
+        // 専用形状のモデルは手作業のリソースをblockstateとブロックアイテムから参照する。
+        useExistingModel(MFBlocks.PRIMITIVE_FURNACE.get(), "primitive_furnace")
 
         // 鉱石の専用テクスチャが用意されるまでは、バニラの石を仮テクスチャとして割り当てる。
         simpleCube(MFBlocks.BAUXITE_ORE.get(), "bauxite_ore", mcLoc("block/stone"))
