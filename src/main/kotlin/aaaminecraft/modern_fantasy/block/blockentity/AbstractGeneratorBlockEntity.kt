@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState
 
 /**
  * # AbstractGeneratorBlockEntityクラス
- * 
+ *
  * すべての発電機BlockEntityの共通基盤となる抽象クラス。
  *
  * MachineBlockEntityを継承し、発電処理の共通関連を担当する。
@@ -18,17 +18,14 @@ import net.minecraft.world.level.block.state.BlockState
  * 発電処理はサーバー側で毎tick実行する。
  *
  * @author Yuyuto
- */
-abstract class AbstractGeneratorBlockEntity
-/**
- * GeneratorBlockEntityを生成する。
- * 
+ *
  * @param type           BlockEntityType
  * @param pos            Blockの座標クラス(BlockPos)
  * @param state          Blockの状態クラス(BlockState)
  * @param definition     使用するエネルギーの定義
  * @param energyCapacity エネルギー保持容量
  */
+abstract class AbstractGeneratorBlockEntity
 protected constructor(
     type: BlockEntityType<*>,
     pos: BlockPos,
