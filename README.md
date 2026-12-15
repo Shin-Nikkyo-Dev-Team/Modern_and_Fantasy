@@ -56,8 +56,6 @@ JavaとKotlinは同一のJVM上で動作し、相互に連携できます。
 - アニメーションシステム
 - 探索・各種ゲームプレイ機能
 
-詳細は [`docs/DEVELOPMENT_GOALS.md`](docs/DEVELOPMENT_GOALS.md) を参照してください。
-
 ## 開発環境
 
 ### 必要環境
