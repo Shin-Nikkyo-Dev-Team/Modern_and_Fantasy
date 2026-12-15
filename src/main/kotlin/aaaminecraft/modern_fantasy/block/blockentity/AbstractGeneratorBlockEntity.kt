@@ -32,7 +32,7 @@ protected constructor(
     state: BlockState,
     definition: EnergyDefinition,
     energyCapacity: Double
-) : MachineBlockEntity(type, pos, state, definition, energyCapacity) {
+) : AbstractEnergyBlockEntity(type, pos, state, definition, energyCapacity) {
     /**
      * 発電量を計算する。
      *

@@ -1,6 +1,6 @@
 {
   "legend": {
-    "S": "minecraft:stone",
+    "S": "minecraft:dirt",
     "M": "modern_fantasy:primitive_furnace"
   },
   "layers": [
@@ -8,8 +8,36 @@
       "y": 0,
       "offset": [0, 0],
       "pattern": [
-        "SSM",
+        "SSS",
+        "SMS",
         "S S"
+      ]
+    },
+    {
+      "y": 1,
+      "offset": [0, 0],
+      "pattern": [
+        " S ",
+        "S S",
+        " S "
+      ]
+    },
+    {
+      "y": 2,
+      "offset": [0, 0],
+      "pattern": [
+        " S ",
+        "S S",
+        " S "
+      ]
+    },
+    {
+      "y": 3,
+      "offset": [0, 0],
+      "pattern": [
+        " S ",
+        "S S",
+        " S "
       ]
     }
   ]

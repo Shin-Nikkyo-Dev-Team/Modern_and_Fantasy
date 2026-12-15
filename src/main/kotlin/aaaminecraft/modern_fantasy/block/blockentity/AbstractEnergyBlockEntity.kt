@@ -28,7 +28,7 @@ import kotlin.math.min
  *
  * @author Yuyuto
  */
-abstract class MachineBlockEntity protected constructor(
+abstract class AbstractEnergyBlockEntity protected constructor(
     type: BlockEntityType<*>,
     pos: BlockPos,
     state: BlockState,

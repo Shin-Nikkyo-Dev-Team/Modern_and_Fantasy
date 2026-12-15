@@ -5,14 +5,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * @author Yuyuto - 10.12.2026
@@ -42,6 +40,9 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
      */
     @Override
     public boolean assembleMultiBlock(ServerLevel world, Direction dir) {
+        assembled = false;
+        blockMember.clear();
+
         ResourceLocation structureID = getMultiBlockId();
         MultiBlockStructure structure = manager.getStructureMap(structureID);
 
@@ -66,12 +67,6 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
      */
     @Override
     public boolean disassemble() {
-        for (BlockPos pos : blockMember){
-
-            BlockState state = Objects.requireNonNull(level).getBlockState(pos);
-            Block block = state.getBlock();
-            block.destroy(level, pos, state);
-        }
         assembled = false;
         return true;
     }

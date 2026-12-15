@@ -122,6 +122,7 @@ dependencies {
     add("implementation", fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.3"))
     add("implementation", "com.eliotlash.mclib:mclib:20")
     add("testImplementation", "org.jetbrains.kotlin:kotlin-test:1.9.22")
+    testImplementation(kotlin("test"))
 }
 
 val replaceProperties = mapOf(

@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState
 class MotorBlockEntity(
     pos: BlockPos,
     state: BlockState
-) : MachineBlockEntity(
+) : AbstractEnergyBlockEntity(
     MFBlockEntities.MOTOR.get(),
     pos,
     state,
