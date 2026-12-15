@@ -64,6 +64,7 @@ object MFCreativeTabs {
                     output.accept(MFBlocks.ITEM_CONVEYOR.get())
                     output.accept(MFBlocks.UNIVERSAL_DIGITAL_STORAGE.get())
                     output.accept(MFBlocks.ENERGY_CABLE.get())
+                    output.accept(MFBlocks.PRIMITIVE_FURNACE.get())
                 }
                 .build()
         }
