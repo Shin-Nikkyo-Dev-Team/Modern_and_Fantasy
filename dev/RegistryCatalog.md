@@ -58,23 +58,23 @@
 | 工業|graphite|黒鉛|炭素としての材料・電池材料 |TODO|-|TODO|
 | 工業|natural_fiber|天然繊維|-|TODO|-|TODO|
 | 工業|scrap_metal|金属スクラップ|-|TODO|-|TODO|
-| 工業|crushed_stone|砕いた岩石|砕いた岩石からの溶鉱処理で取得する鉱石の元、石をハンマーで砕くと採取|COMPLETED|-|COMPLETED|
+| 工業|crushed_stone|砕いた岩石|「砕いた岩石からの溶鉱処理」で取得する鉱石の材料元、石をハンマーで砕くと採取|COMPLETED|-|COMPLETED|
 | 工業|silica_sand|珪砂|砂・砂岩からの溶鉱処理で採取|TODO|-|TODO|
-| 工業|rock_solt|岩塩|-|TODO|-|TODO|
-| 工業|phosphorus|リン|砕いた岩石からの溶鉱処理で採取|TODO|-|TODO|
-| 工業|manganese|マンガン|鋼材・合金材料、砕いた岩石からの溶鉱処理で採取|TODO|-|TODO|
-| 工業|chromium|クロム|ステンレス鋼の材料、||||
-| 工業|||||||
-| 工業|||||||
-| 工業|||||||
-| 工業|||||||
-| 工業|||||||
-| 工業|||||||
+| 工業|halite|岩塩|-|COMPLETED|-|TODO|
+| 工業|phosphorus|リン|砕いた岩石からの溶鉱処理で採取|COMPLETED|-|TODO|
+| 工業|manganese|マンガン|鋼材・合金材料、砕いた岩石からの溶鉱処理で採取|COMPLETED|-|TODO|
+| 工業|chromium|クロム|ステンレス鋼の材料、砕いた岩石からの溶鉱処理で採取|COMPLETED|-|TODO|
+| 工業|tungsten|タングステン|砕いた岩石からの溶鉱処理・鉱床で採取|COMPLETED|-|TODO|
+| 工業|cobalt|コバルト|砕いた岩石からの溶鉱処理で採取|COMPLETED|-|TODO|
+| 工業|lithium|リチウム|砕いた岩石からの溶鉱処理で採取|COMPLETED|-|TODO|
+| 工業|titanium|チタン|砕いた岩石からの溶鉱処理で採取|COMPLETED|-|TODO|
+| 工業|platinum|プラチナ|砕いた岩石からの溶鉱処理または希少鉱床から採取|COMPLETED|-|TODO|
+| 工業|magnesium|マグネシウム|砕いた岩石からの溶鉱処理で採取|COMPLETED|-|TODO|
 | 工業|ulanium|ウラン|このアイテムを保有時放射能ダメージ(防護服一式着用又は放射線ダメージ一時無効魔術でダメージ回避)|COMPLETED|TODO|COMPLETED|
 | 工業|biomass_chips|バイオマスチップ|-|TODO|-|TODO|
 | 工業|uranium_nuclear_fuel_rods|ウラン核燃料棒|このアイテムを保有時放射能ダメージ(防護服一式着用又は放射線ダメージ一時無効魔術でダメージ回避)|TODO|TODO|TODO|
 | 工業|biomass_fuel|バイオマス燃料|-|TODO|-|TODO|
-| 工業|lithium_ion_battery    |リチウムイオン電池||TODO|-||
+| 工業|lithium_ion_battery|リチウムイオン電池||TODO|-|TODO|
 | 工業|||||||
 | 工業|||||||
 | 工業|||||||
