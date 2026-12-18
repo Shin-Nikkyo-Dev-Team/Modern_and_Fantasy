@@ -5,4 +5,4 @@ import aaaminecraft.modern_fantasy.item.MFItems
 import net.minecraft.util.valueproviders.UniformInt
 
 class SulfurOreBlock(properties: Properties) :
-    AbstractOreBlock(properties, { MFItems.SULFUR.get() }, UniformInt.of(1, 4))
+    AbstractOreBlock(properties, { MFItems.SULFUR_CRYSTAL.get() }, UniformInt.of(1, 4))

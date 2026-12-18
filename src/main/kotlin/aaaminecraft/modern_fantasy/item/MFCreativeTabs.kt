@@ -39,7 +39,7 @@ object MFCreativeTabs {
                     output.accept(MFItems.BAUXITE.get())
                     output.accept(MFItems.HALITE.get())
                     output.accept(MFItems.NICKEL.get())
-                    output.accept(MFItems.SULFUR.get())
+                    output.accept(MFItems.SULFUR_CRYSTAL.get())
                     output.accept(MFItems.TUNGSTEN.get())
                     output.accept(MFItems.COBALT.get())
                     output.accept(MFItems.LITHIUM.get())

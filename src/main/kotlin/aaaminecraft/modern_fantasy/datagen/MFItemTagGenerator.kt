@@ -38,7 +38,7 @@ class MFItemTagGenerator(
             MFItems.NICKEL.get(),
             MFItems.SILVER.get(),
             MFItems.PHOSPHORUS.get(),
-            MFItems.SULFUR.get(),
+            MFItems.SULFUR_CRYSTAL.get(),
             MFItems.HALITE.get(),
             MFItems.MANGANESE.get(),
             MFItems.CHROMIUM.get(),

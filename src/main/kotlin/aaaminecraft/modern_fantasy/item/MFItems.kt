@@ -55,7 +55,7 @@ object MFItems {
     @JvmField
     val PHOSPHORUS = registerItem("phosphorus")
     @JvmField
-    val SULFUR = registerItem("sulfur")
+    val SULFUR_CRYSTAL = registerItem("sulfur_crystal")
     @JvmField
     val HALITE = registerItem("halite")
     @JvmField
