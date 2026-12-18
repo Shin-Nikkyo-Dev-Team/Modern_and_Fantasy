@@ -72,13 +72,16 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
             return false;
         }
         blockMember = MultiBlockMatcher.getBlocks(world, structure, startWorldPos, getDirection());
-        assembled = true;
-        validated = true;
         if (!MultiBlockHandler.registerMember(world, worldPosition, blockMember)){
             blockMember.clear();
+            assembled = false;
+            validated = false;
             setChanged();
             return false;
         }
+        
+        assembled = true;
+        validated = true;
         setChanged();
         return true;
 
