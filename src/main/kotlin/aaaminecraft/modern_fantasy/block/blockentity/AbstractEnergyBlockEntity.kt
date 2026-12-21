@@ -98,6 +98,7 @@ abstract class AbstractEnergyBlockEntity protected constructor(
     override fun saveAdditional(tag: CompoundTag) {
         super.saveAdditional(tag)
         tag.putDouble(TAG_ENERGY_AMOUNT, energyContainer.amount)
+        tag.putBoolean(TAG_MACHINE_ENABLED, isMachineActive)
     }
 
     /**
