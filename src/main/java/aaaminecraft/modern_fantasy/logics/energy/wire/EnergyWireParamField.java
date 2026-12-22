@@ -3,6 +3,8 @@ package aaaminecraft.modern_fantasy.logics.energy.wire;
 import aaaminecraft.modern_fantasy.MainEntrance;
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.Map;
+
 /**
  * @author Yuyuto - 22.12.2026
  * <br>
@@ -30,4 +32,15 @@ public final class EnergyWireParamField {
             new ResourceLocation(MainEntrance.MODID, "steel"),
             STEEL_MAX_LENGTH
     );
+
+    public static final Map<ResourceLocation, EnergyWireType> TYPES =
+            Map.of(
+                    COPPER.id(), COPPER,
+                    ELECTRUM.id(), ELECTRUM,
+                    STEEL.id(), STEEL
+            );
+
+    public static EnergyWireType getById(ResourceLocation id){
+        return TYPES.get(id);
+    }
 }

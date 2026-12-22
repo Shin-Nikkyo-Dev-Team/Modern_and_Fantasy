@@ -11,6 +11,6 @@ public record EnergyWireType(ResourceLocation id, int maxLength) {
 
     public EnergyWireType {
         if (id == null) throw new IllegalArgumentException("Wire type ID cannot be null.");
-        if (maxLength < 0) throw new IllegalArgumentException("Max length must be positive.");
+        if (maxLength <= 0) throw new IllegalArgumentException("Max length must be positive.");
     }
 }
