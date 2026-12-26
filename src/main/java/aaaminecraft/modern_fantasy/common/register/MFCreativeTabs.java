@@ -32,7 +32,6 @@ public final class MFCreativeTabs {
                                 output.accept(MFItems.NICKEL.get());
                                 output.accept(MFItems.SULFUR_CRYSTAL.get());
                                 output.accept(MFItems.URANIUM.get());
-
                                 output.accept(MFItems.ALUMINUM.get());
 
                                 output.accept(MFBlocks.BAUXITE_ORE.get());
@@ -40,6 +39,10 @@ public final class MFCreativeTabs {
                                 output.accept(MFBlocks.NICKEL_ORE.get());
                                 output.accept(MFBlocks.SULFUR_ORE.get());
                                 output.accept(MFBlocks.URANIUM_ORE.get());
+
+                                output.accept(MFBlocks.THERMAL_BOILER);
+                                output.accept(MFBlocks.THERMAL_BURNER);
+                                output.accept(MFBlocks.STEAM_TURBINE);
                             })
                             .build());
 

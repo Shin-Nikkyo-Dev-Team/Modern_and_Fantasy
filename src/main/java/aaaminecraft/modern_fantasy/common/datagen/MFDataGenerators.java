@@ -19,5 +19,7 @@ public final class MFDataGenerators {
 
         generator.addProvider(event.includeClient(), new MFBlockStateProvider(output, helper));
         generator.addProvider(event.includeClient(), new MFItemModelProvider(output, helper));
+        generator.addProvider(event.includeClient(), new MFLanguageProvider(output, "en_us"));
+        generator.addProvider(event.includeClient(), new MFLanguageProvider(output, "ja_jp"));
     }
 }

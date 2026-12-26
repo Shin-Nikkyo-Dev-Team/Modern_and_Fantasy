@@ -7,6 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -28,6 +29,7 @@ public class MultiBlockHandler {
          * マルチブロックのIDを取得する
          * @return マルチブロックのリソースID
          */
+        @Nullable
         ResourceLocation getMultiBlockId();
 
         /**

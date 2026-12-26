@@ -7,6 +7,7 @@ import aaaminecraft.modern_fantasy.common.logics.multiblock.MultiBlockResourceMa
 import aaaminecraft.modern_fantasy.common.logics.multiblock.MultiBlockStructure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +34,8 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
     private boolean validated = false;
     private final MultiBlockResourceManager manager;
     private List<BlockPos> blockMember = new ArrayList<>();
+    @Nullable
+    private ResourceLocation activeStructureID;
 
     public MFMasterMultiBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, MultiBlockResourceManager manager) {
         super(type, pos, state);
@@ -39,7 +43,10 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
     }
 
     @Override
-    public abstract ResourceLocation getMultiBlockId();
+    public @Nullable ResourceLocation getMultiBlockId() {
+        return activeStructureID;
+    }
+
     public abstract Direction getDirection();
 
     /**
@@ -52,34 +59,57 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
     public boolean assembleMultiBlock(ServerLevel world) {
         assembled = false;
         validated = false;
+        activeStructureID = null;
 
         MultiBlockHandler.unregisterMember(world, worldPosition, blockMember);
         blockMember.clear();
 
-        ResourceLocation structureID = getMultiBlockId();
-        MultiBlockStructure structure = manager.getStructureMap(structureID);
-        if (structure == null){
+        // 自分自身のBlockIDを取得
+        String masterBlockID = BuiltInRegistries.BLOCK
+                .getKey(getBlockState().getBlock())
+                .toString();
+
+        // このMasterBlockを使用する構造を全て取得
+        List<MultiBlockStructure> candidates = manager.getStructuresForMaster(masterBlockID);
+        MultiBlockStructure matchedStructure = null;
+        BlockPos matchedStartPos = null;
+
+        // 構造候補を順番に照合
+        for (MultiBlockStructure candidate : candidates){
+
+            BlockPos rotatedLocalPos = MultiBlockMatcher.rotateLocalPos(candidate.masterLocalPos(), getDirection());
+            BlockPos startWorldPos = worldPosition.subtract(rotatedLocalPos);
+
+            if (MultiBlockMatcher.checkStructure(world, candidate, startWorldPos, getDirection())) {
+                // 複数の構造が一致した場合は曖昧->失敗扱い
+                if (matchedStructure != null){
+                    setChanged();
+                    return false;
+                }
+
+                matchedStructure = candidate;
+                matchedStartPos = startWorldPos;
+            }
+        }
+
+        // 一致する構造がなかった
+        if (matchedStructure == null){
             setChanged();
             return false;
         }
 
-        BlockPos rotatedLocalPos = MultiBlockMatcher.rotateLocalPos(structure.masterLocalPos(), getDirection());
-        BlockPos startWorldPos = worldPosition.subtract(rotatedLocalPos);
-        boolean matched = MultiBlockMatcher.checkStructure(world, structure, startWorldPos, getDirection());
+        // 一致した構造を確定指せる
+        activeStructureID = matchedStructure.id();
+        blockMember = MultiBlockMatcher.getBlocks(world, matchedStructure, matchedStartPos, getDirection());
 
-        if (!matched) {
-            setChanged();
-            return false;
-        }
-        blockMember = MultiBlockMatcher.getBlocks(world, structure, startWorldPos, getDirection());
+        // 構造メンバー登録
         if (!MultiBlockHandler.registerMember(world, worldPosition, blockMember)){
             blockMember.clear();
-            assembled = false;
-            validated = false;
+            activeStructureID = null;
             setChanged();
             return false;
         }
-        
+
         assembled = true;
         validated = true;
         setChanged();
@@ -99,6 +129,7 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
         }
         assembled = false;
         validated = false;
+        activeStructureID = null;
         blockMember.clear();
         setChanged();
     }
@@ -120,23 +151,25 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
 
     public void reloadAsMultiBlocks(ServerLevel world){
         validated = false;
-        ResourceLocation structureID = getMultiBlockId();
-        MultiBlockStructure structure = manager.getStructureMap(structureID);
+        if (activeStructureID == null || blockMember.isEmpty()){
+            disassemble();
+            return;
+        }
+
+        MultiBlockStructure structure = manager.getStructureMap(activeStructureID);
         if (structure == null){
             disassemble();
             return;
         }
 
-        if (blockMember.isEmpty()) {
-            disassemble();
-            return;
-        }
-
-        for (BlockPos pos : blockMember){
+        for (BlockPos pos : blockMember) {
             if (!world.hasChunkAt(pos)) return;
         }
 
-        boolean match = MultiBlockMatcher.checkStructure(world, structure, worldPosition.subtract(MultiBlockMatcher.rotateLocalPos(structure.masterLocalPos(), getDirection())), getDirection());
+        BlockPos rotatedLocalPos = MultiBlockMatcher.rotateLocalPos(structure.masterLocalPos(), getDirection());
+        BlockPos startWorldPos = worldPosition.subtract(rotatedLocalPos);
+        boolean match = MultiBlockMatcher.checkStructure(world, structure, startWorldPos, getDirection());
+
         if (match) {
             validated = true;
             setChanged();
@@ -154,6 +187,7 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
             memberTag.add(posTag);
         }
         tag.putBoolean("assembled", assembled);
+        tag.putString("ActiveStructureID", activeStructureID == null ? "" : activeStructureID.toString());
         tag.put("members", memberTag);
     }
 
@@ -164,14 +198,29 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
         blockMember.clear();
 
         assembled = tag.getBoolean("assembled");
+
+        String structureID = tag.getString("ActiveStructureID");
+        if (structureID.isEmpty()) {
+            activeStructureID = null;
+        } else {
+            activeStructureID = ResourceLocation.tryParse(structureID);
+        }
         ListTag memberTag = tag.getList("members", Tag.TAG_COMPOUND);
 
         for (int i = 0; i < memberTag.size(); i++){
             blockMember.add(NbtUtils.readBlockPos(memberTag.getCompound(i)));
         }
+        if (activeStructureID == null){
+            assembled = false;
+            blockMember.clear();
+        }
     }
 
     public boolean canOperate() {
         return assembled && validated && !isRemoved();
+    }
+
+    public List<BlockPos> getBlockMembers() {
+        return List.copyOf(blockMember);
     }
 }

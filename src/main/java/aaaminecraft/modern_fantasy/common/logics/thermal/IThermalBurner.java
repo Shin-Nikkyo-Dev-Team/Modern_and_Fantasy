@@ -18,7 +18,7 @@ public interface IThermalBurner {
 
     /**
      * 指定量の熱を出力する。
-     * @param amount 取得したい熱量
+     * @param amount 受け取りを要求する熱量
      * @return 実際に取得した熱量
      */
     int extractHeat(int amount);

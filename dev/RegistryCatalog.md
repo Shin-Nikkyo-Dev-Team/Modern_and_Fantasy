@@ -122,8 +122,8 @@
 | precision_machine| 精密加工機| 金属や電子部品などを精密加工し、高度な機械部品を生産する工業機械。| TODO| TODO| -|
 | combusion_generator| 小型燃焼発電機| 序盤の簡易電力。また調理台にもなったり、寒い場所での暖を取ることもできる万能ブロック。| TODO| TODO| -|
 | thermal_burner | 火力燃焼器 | 燃料を燃焼させ、火力ボイラーへ熱エネルギーを供給する。 | COMPLETED | COMPLETED | IN_PROGRESS |
-| thermal_boiler | 火力ボイラー | 水を加熱して蒸気を生成・貯蔵し、蒸気タービンへ供給する。 | TODO | TODO | - |
-| steam_turbine | 蒸気タービン | 蒸気を消費して回転動力を生成し、電磁誘導発電機へ伝達する。 | TODO | TODO | - |
+| thermal_boiler | 火力ボイラー | 水を加熱して蒸気を生成・貯蔵し、蒸気タービンへ供給する。 | COMPLETED | COMPLETED | IN_PROGRESS |
+| steam_turbine | 蒸気タービン | 蒸気を消費して回転動力を生成し、電磁誘導発電機へ伝達する。 | COMPLETED | COMPLETED | - |
 | electric_generator | 電磁誘導発電機 | 回転動力を電磁誘導によって電力へ変換し、外部へFEを供給する。 | TODO | TODO | - |
 | industrial_battery| 工業用蓄電装置| 電力を蓄積し、必要に応じて電力を供給する装置。| TODO| TODO| -|
 | industrial_tank| 工業用タンク| 液体・化学物質などを保管する装置。| TODO| TODO| -|
@@ -154,5 +154,6 @@
 
 | ID | 日本語名 | 特殊な挙動 | Assets | 作業完了したか |
 |---|---|---|---|---|
+| steam| 蒸気 | 水を熱して気体に近い状態にした高エネルギー流体。| TODO| - |
 | liquid_magicanium | 液体マジカニウム | 魔力を含む液体。魔術反応炉などの素材として利用する。通常の液体として流動する。 | TODO | - |
 | alchemical_solution | 錬金溶液 | 錬金工程で使用する特殊溶液。錬金設備で素材と反応する。 | TODO | - |

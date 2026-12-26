@@ -118,4 +118,14 @@ public class MultiBlockResourceManager {
     public MultiBlockStructure getStructureMap(ResourceLocation id) {
         return structureMap.get(id);
     }
+
+    public List<MultiBlockStructure> getStructuresForMaster(String masterBlockId) {
+        List<MultiBlockStructure> structures = new ArrayList<>();
+
+        for (MultiBlockStructure structure : structureMap.values()) {
+            if (structure.masterBlockId().equals(masterBlockId)) structures.add(structure);
+        }
+
+        return structures;
+    }
 }

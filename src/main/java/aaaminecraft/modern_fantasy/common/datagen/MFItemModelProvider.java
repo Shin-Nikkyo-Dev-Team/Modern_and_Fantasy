@@ -14,5 +14,7 @@ public class MFItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         withExistingParent("thermal_burner", modLoc("block/thermal_burner"));
+        withExistingParent("thermal_boiler", modLoc("block/thermal_boiler"));
+        withExistingParent("steam_turbine", modLoc("block/steam_turbine"));
     }
 }

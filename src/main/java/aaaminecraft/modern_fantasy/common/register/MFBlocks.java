@@ -43,6 +43,9 @@ public final class MFBlocks {
 
     // 工業ブロック
     public static final MFBlockEntry<ThermalBurnerBlock> THERMAL_BURNER = registerBlock("thermal_burner", MFBlockProperties.METAL_MACHINE, ThermalBurnerBlock::new);
+    public static final MFBlockEntry<ThermalBoilerBlock> THERMAL_BOILER = registerBlock("thermal_boiler", MFBlockProperties.METAL_MACHINE, ThermalBoilerBlock::new);
+    public static final MFBlockEntry<SteamTurbineBlock> STEAM_TURBINE = registerBlock("steam_turbine", MFBlockProperties.METAL_MACHINE, SteamTurbineBlock::new);
+    public static final MFBlockEntry<ElectricGeneratorBlock> ELECTRIC_GENERATOR = registerBlock("electric_generator", MFBlockProperties.METAL_MACHINE, ElectricGeneratorBlock::new);
 
     public static final class MFBlockEntry<T extends Block> implements Supplier<T>, ItemLike {
 

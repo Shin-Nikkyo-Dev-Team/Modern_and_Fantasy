@@ -1,10 +1,8 @@
 package aaaminecraft.modern_fantasy;
 
+import aaaminecraft.modern_fantasy.common.blocks.multiblocks.powerplant.PowerPlantLogicRegistry;
 import aaaminecraft.modern_fantasy.common.datagen.MFDataGenerators;
-import aaaminecraft.modern_fantasy.common.register.MFBlockEntities;
-import aaaminecraft.modern_fantasy.common.register.MFBlocks;
-import aaaminecraft.modern_fantasy.common.register.MFCreativeTabs;
-import aaaminecraft.modern_fantasy.common.register.MFItems;
+import aaaminecraft.modern_fantasy.common.register.*;
 import aaaminecraft.modern_fantasy.common.entity.MFEntities;
 import aaaminecraft.modern_fantasy.common.event.AddReloadedResourceEvent;
 import aaaminecraft.modern_fantasy.common.logics.multiblock.MultiBlockResourceManager;
@@ -48,23 +46,40 @@ public class MainEntrance {
 
     public static final String MODID = "modern_fantasy";
     private static final Logger LOGGER = LogUtils.getLogger();
-    public final MultiBlockResourceManager multiBlockResourceManager = new MultiBlockResourceManager();
+    private static MainEntrance INSTANCE;
+
+    private final MultiBlockResourceManager multiBlockResourceManager = new MultiBlockResourceManager();
+    private final PowerPlantLogicRegistry powerPlantLogicRegistry = new PowerPlantLogicRegistry();
 
     /**
      * MODが読み込まれた時に実行されるメインインスタンス。
      */
     public MainEntrance() {
+
+        INSTANCE = this;
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         MFCreativeTabs.register(modEventBus);
         MFItems.register(modEventBus);
         MFBlocks.register(modEventBus);
         MFBlockEntities.register(modEventBus);
         MFEntities.register(modEventBus);
+        MFFluids.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(MFDataGenerators::gatherData);
         MinecraftForge.EVENT_BUS.register(this);
 
+    }
+
+    public static MainEntrance getInstance(){
+        return INSTANCE;
+    }
+
+    public MultiBlockResourceManager getMultiBlockResourceManager() {
+        return multiBlockResourceManager;
+    }
+    public PowerPlantLogicRegistry getPowerPlantLogicRegistry() {
+        return powerPlantLogicRegistry;
     }
 
     // サーバーとクライアント側の初期化処理。
