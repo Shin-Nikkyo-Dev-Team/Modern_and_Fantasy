@@ -63,13 +63,6 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies."${mod_id}"]]
-modId="kotlinforforge"
-mandatory=true
-versionRange="[4.10,)"
-ordering="NONE"
-side="BOTH"
-
-[[dependencies."${mod_id}"]]
 modId="geckolib"
 mandatory=true
 versionRange="[4.8.3,)"

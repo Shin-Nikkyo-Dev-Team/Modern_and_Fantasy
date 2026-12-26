@@ -1,25 +1,18 @@
 package aaaminecraft.modern_fantasy;
 
-import aaaminecraft.modern_fantasy.block.MFBlocks;
-import aaaminecraft.modern_fantasy.block.blockentity.MFBlockEntities;
-import aaaminecraft.modern_fantasy.datagen.MFBlockStateProvider;
-import aaaminecraft.modern_fantasy.datagen.MFBlockTagGenerator;
-import aaaminecraft.modern_fantasy.datagen.MFItemModelProvider;
-import aaaminecraft.modern_fantasy.datagen.MFItemTagGenerator;
-import aaaminecraft.modern_fantasy.datagen.MFRecipeProvider;
-import aaaminecraft.modern_fantasy.entity.MFEntities;
-import aaaminecraft.modern_fantasy.event.AddReloadedResourceEvent;
-import aaaminecraft.modern_fantasy.item.MFCreativeTabs;
-import aaaminecraft.modern_fantasy.item.MFItems;
-import aaaminecraft.modern_fantasy.logics.multiblock.MultiBlockResourceManager;
+import aaaminecraft.modern_fantasy.common.datagen.MFDataGenerators;
+import aaaminecraft.modern_fantasy.common.register.MFBlockEntities;
+import aaaminecraft.modern_fantasy.common.register.MFBlocks;
+import aaaminecraft.modern_fantasy.common.register.MFCreativeTabs;
+import aaaminecraft.modern_fantasy.common.register.MFItems;
+import aaaminecraft.modern_fantasy.common.entity.MFEntities;
+import aaaminecraft.modern_fantasy.common.event.AddReloadedResourceEvent;
+import aaaminecraft.modern_fantasy.common.logics.multiblock.MultiBlockResourceManager;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -48,7 +41,7 @@ import org.slf4j.Logger;
  * ・壮大な世界を舞台とした冒険仕掛け要素と探検をアシストするシステム
  * 次のMODはこのMODを中心とした多数のMODからなるRPGMOD "the Legend of Fusions"です。リリースに乞うご期待！
  * @author Yuyuto
- * @since 5.11.2026
+ * @date 5.11.2026
  */
 @Mod(MainEntrance.MODID)
 public class MainEntrance {
@@ -69,66 +62,13 @@ public class MainEntrance {
         MFEntities.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
-        modEventBus.addListener(this::gatherData);
+        modEventBus.addListener(MFDataGenerators::gatherData);
         MinecraftForge.EVENT_BUS.register(this);
-        modEventBus.addListener(this::addCreative);
 
     }
 
     // サーバーとクライアント側の初期化処理。
     private void commonSetup(final FMLCommonSetupEvent event) {
-    }
-
-    /**
-     * DataGenの実行条件に応じて、クライアント用・サーバー用Providerを登録する。
-     */
-    private void gatherData(final GatherDataEvent event) {
-        var generator = event.getGenerator();
-        var packOutput = generator.getPackOutput();
-        var lookupProvider = event.getLookupProvider();
-        var existingFileHelper = event.getExistingFileHelper();
-
-        generator.addProvider(event.includeClient(), new MFBlockStateProvider(packOutput, existingFileHelper));
-        generator.addProvider(event.includeClient(), new MFItemModelProvider(packOutput, existingFileHelper));
-        generator.addProvider(event.includeServer(), new MFRecipeProvider(packOutput));
-        var blockTags = new MFBlockTagGenerator(packOutput, lookupProvider, existingFileHelper);
-        generator.addProvider(
-                event.includeServer(),
-                blockTags
-        );
-        generator.addProvider(
-                event.includeServer(),
-                new MFItemTagGenerator(packOutput, lookupProvider, blockTags, existingFileHelper)
-        );
-    }
-
-    /**
-     * クリエイティブタブにアイテムを登録する
-     */
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS){
-            event.accept(MFItems.CARBON_FIBER_BUNDLES);
-            event.accept(MFItems.DRAGON_BLOOD_ORE);
-            event.accept(MFItems.ELECTRONIC_CONTROL_BOARD);
-            event.accept(MFItems.FAIRY_FEATHERS);
-            event.accept(MFItems.FORGED_ALLOY_PLATE);
-            event.accept(MFItems.GENERAL_PURPOSE_ELECTRIC_MOTORS);
-            event.accept(MFItems.HIGH_VOLTAGE_CAPACITOR);
-            event.accept(MFItems.INDUSTRIAL_SENSOR);
-            event.accept(MFItems.MAGIC_CORE);
-            event.accept(MFItems.MAGICANIUM);
-            event.accept(MFItems.MOONLIGHT_GRASS);
-            event.accept(MFItems.OBSIDIAN_MAGIC_STONE);
-            event.accept(MFItems.PHILOSOPHER_STONE_FRAGMENT);
-            event.accept(MFItems.PRECISION_MACHINED_PARTS);
-            event.accept(MFItems.QUANTUM_COMPUTATION_CORE);
-            event.accept(MFItems.REFINED_ALLOY_PLATE);
-            event.accept(MFItems.REINFORCED_POLYMER);
-            event.accept(MFItems.SMALL_POWER_CELL);
-            event.accept(MFItems.SPIRIT_STONE);
-            event.accept(MFItems.STAR_SILVER_ORE);
-            event.accept(MFItems.WORLD_TREE_SAP);
-        }
     }
 
     // リソースがリロードされた時に実行される
