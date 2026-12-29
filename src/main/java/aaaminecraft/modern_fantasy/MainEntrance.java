@@ -1,6 +1,7 @@
 package aaaminecraft.modern_fantasy;
 
 import aaaminecraft.modern_fantasy.client.gui.MFClientGuiRegistry;
+import aaaminecraft.modern_fantasy.client.gui.page.MFGuiPages;
 import aaaminecraft.modern_fantasy.common.blocks.multiblocks.powerplant.PowerPlantLogicRegistry;
 import aaaminecraft.modern_fantasy.common.datagen.MFDataGenerators;
 import aaaminecraft.modern_fantasy.common.logics.energy.powerplant.PowerPlantConfigs;
@@ -117,6 +118,7 @@ public class MainEntrance {
         public static void onClientSetup(FMLClientSetupEvent event) {
 
             event.enqueueWork(MFClientGuiRegistry::register);
+            event.enqueueWork(MFGuiPages::register);
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
         }

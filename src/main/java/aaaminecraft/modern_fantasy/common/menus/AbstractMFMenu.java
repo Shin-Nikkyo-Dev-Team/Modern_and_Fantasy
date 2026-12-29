@@ -2,7 +2,7 @@
  * Yuyuto
  * Copyright (c) 2026
  */
-package aaaminecraft.modern_fantasy.common.gui.menu;
+package aaaminecraft.modern_fantasy.common.menus;
 
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;

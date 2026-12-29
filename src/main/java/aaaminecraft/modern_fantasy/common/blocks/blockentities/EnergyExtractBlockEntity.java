@@ -1,5 +1,7 @@
 package aaaminecraft.modern_fantasy.common.blocks.blockentities;
 
+import aaaminecraft.modern_fantasy.common.menus.gui.data.energy.MFEnergyStorageGuiData;
+import aaaminecraft.modern_fantasy.common.menus.gui.data.IMFEnergyStorageGuiProvider;
 import aaaminecraft.modern_fantasy.common.logics.energy.storage.MFEnergyStorage;
 import aaaminecraft.modern_fantasy.common.logics.energy.storage.MFEnergyStorageConfig;
 import aaaminecraft.modern_fantasy.common.register.MFBlockEntities;
@@ -16,7 +18,7 @@ import net.minecraftforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class EnergyExtractBlockEntity extends BlockEntity {
+public class EnergyExtractBlockEntity extends BlockEntity implements IMFEnergyStorageGuiProvider {
 
     private static final String TAG_ENERGY = "Energy";
     private final MFEnergyStorage storage;
@@ -120,5 +122,25 @@ public class EnergyExtractBlockEntity extends BlockEntity {
         super.load(tag);
 
         if (tag.contains(TAG_ENERGY, CompoundTag.TAG_INT)) storage.setEnergyStored(tag.getInt(TAG_ENERGY));
+    }
+
+    /**
+     * Gets the current energy storage GUI data.
+     * <br>
+     * 現在のEnergyStorageのGUIDataを取得する。
+     *
+     * @return Energy storage GUI Data
+     * <br> EnergyStorageのGuiData
+     */
+    @Override
+    public MFEnergyStorageGuiData getEnergyStorageGuiData() {
+        return new MFEnergyStorageGuiData(
+                storage.getEnergyStored(),
+                storage.getMaxEnergyStored(),
+                storage.getMaxReceive(),
+                storage.getMaxExtract(),
+                storage.canReceive(),
+                storage.canExtract()
+        );
     }
 }

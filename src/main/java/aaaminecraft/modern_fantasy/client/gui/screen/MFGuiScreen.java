@@ -1,7 +1,9 @@
 package aaaminecraft.modern_fantasy.client.gui.screen;
 
-import aaaminecraft.modern_fantasy.common.gui.core.MFGuiTab;
-import aaaminecraft.modern_fantasy.common.gui.menu.MFMultiblockMenu;
+import aaaminecraft.modern_fantasy.client.gui.page.IMFGuiPageRenderer;
+import aaaminecraft.modern_fantasy.client.gui.page.MFGuiPages;
+import aaaminecraft.modern_fantasy.common.menus.gui.core.MFGuiTab;
+import aaaminecraft.modern_fantasy.common.menus.MFMultiblockMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -82,12 +84,32 @@ public class MFGuiScreen extends AbstractContainerScreen<MFMultiblockMenu> {
     protected void renderPage(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
         if (selectedTab == null) {
-            graphics.drawString(font, Component.translatable("gui.modern_fantasy.no_tabs"), leftPos + 52, topPos + 38, 0xFFAAAAAA);
+            graphics.drawString(font, Component.translatable("gui.modern_fantasy.no_tabs"), leftPos + 52, topPos + 38, 0xFFFFFFFF);
             return;
         }
 
-        graphics.drawString(font, title, leftPos + 52, topPos + 36, 0xFFFFFFFF);
-        graphics.drawString(font, selectedTab.descriptor().type().toString(), leftPos + 52, topPos + 52, 0xFFAAAAAA);
+        ResourceLocation pageType = selectedTab.descriptor().type();
+        IMFGuiPageRenderer renderer = MFGuiPages.REGISTER.get(pageType);
+
+        if (renderer == null) {
+
+            graphics.drawString(font, Component.translatable("gui.modern_fantasy.unknown_page"), leftPos + 52, topPos + 36, 0xFFFF5555);
+            graphics.drawString(font, pageType.toString(), leftPos + 52, topPos + 48, 0xFFAAAAAA);
+
+            return;
+        }
+
+        renderer.renderer(
+                graphics,
+                font,
+                menu,
+                selectedTab,
+                mouseX,
+                mouseY,
+                partialTick,
+                leftPos,
+                topPos
+        );
     }
 
     private void updateSelectedTab() {

@@ -3,7 +3,7 @@ package aaaminecraft.modern_fantasy.common.blocks;
 import aaaminecraft.modern_fantasy.common.blocks.blockentities.MonitoringSupplierBlockEntity;
 import aaaminecraft.modern_fantasy.common.blocks.parent.MFMasterMultiBlockEntity;
 import aaaminecraft.modern_fantasy.common.blocks.parent.MFMemberBaseEntityBlock;
-import aaaminecraft.modern_fantasy.common.gui.menu.MFMultiblockMenu;
+import aaaminecraft.modern_fantasy.common.menus.MFMultiblockMenu;
 import aaaminecraft.modern_fantasy.common.register.MFMenuTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

@@ -106,4 +106,18 @@ public class MFEnergyStorage implements IEnergyStorage {
     public void setEnergyStored(int energy) {
         this.energyStored = Math.max(0, Math.min(energy, config.maxEnergyStored()));
     }
+
+    /**
+     * Gets the maximum receiving energy per operation.
+     */
+    public int getMaxReceive() {
+        return config.maxReceive();
+    }
+
+    /**
+     * Gets the maximum extracting energy per operation.
+     */
+    public int getMaxExtract() {
+        return config.maxExtract();
+    }
 }

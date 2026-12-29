@@ -1,11 +1,16 @@
 package aaaminecraft.modern_fantasy.common.blocks.blockentities;
 
+import aaaminecraft.modern_fantasy.MainEntrance;
 import aaaminecraft.modern_fantasy.common.logics.thermal.IThermalBoiler;
+import aaaminecraft.modern_fantasy.common.menus.gui.data.IMFTankGuiProvider;
+import aaaminecraft.modern_fantasy.common.menus.gui.data.tank.MFTankGroupGuiData;
+import aaaminecraft.modern_fantasy.common.menus.gui.data.tank.MFTankGuiData;
 import aaaminecraft.modern_fantasy.common.register.MFBlockEntities;
 import aaaminecraft.modern_fantasy.common.register.MFFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -15,10 +20,14 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class ThermalBoilerBlockEntity extends BlockEntity implements IThermalBoiler {
+import java.util.List;
+import java.util.Objects;
+
+public class ThermalBoilerBlockEntity extends BlockEntity implements IThermalBoiler, IMFTankGuiProvider {
 
     // ============= static定数フィールド==============
     // チューニングはここの数字を弄ること。
@@ -74,7 +83,8 @@ public class ThermalBoilerBlockEntity extends BlockEntity implements IThermalBoi
         int waterOperations = waterTank.getFluidAmount() / WATER_PER_OPERATION;
         int heatOperations = storedHeat / HEAT_PER_OPERATION;
         int steamSpace = (MAX_STEAM - steamTank.getFluidAmount()) / STEAM_PER_OPERATION;
-        int operations = Math.min(waterOperations, Math.min(heatOperations, steamSpace));
+        int requestedOperations = requestedAmount / STEAM_PER_OPERATION;
+        int operations = Math.min(requestedOperations,Math.min(waterOperations ,Math.min(heatOperations, steamSpace)));
         if (operations <= 0) return 0;
 
         // 消費・生産量の計算
@@ -124,6 +134,31 @@ public class ThermalBoilerBlockEntity extends BlockEntity implements IThermalBoi
 
         waterTank.readFromNBT(tag.getCompound("WaterTank"));
         steamTank.readFromNBT(tag.getCompound("SteamTank"));
+    }
+
+    /**
+     * Gets all Tank information provided by this BlockEntity.
+     * <br> このBlockEntityが提供するすべてのタンク情報を取得する。
+     *
+     * @return Tank group GUI data
+     * <br> タンクのGUIデータ
+     */
+    @Override
+    public MFTankGroupGuiData getTankGuiData() {
+
+        ResourceLocation waterFluidId = Objects.requireNonNull(
+                ForgeRegistries.FLUIDS.getKey(Fluids.WATER),
+                "[MF-THERMALBOILER-GUI-001] Water fluid registry ID cannot be null. If this error occurs during gameplay, please contact the developers of \"Modern and Fantasy\" or the developer of this add-on."
+        );
+
+        ResourceLocation steamFluidId = Objects.requireNonNull(
+                ForgeRegistries.FLUIDS.getKey(MFFluids.STEAM.getStill()),
+                "[MF-THERMALBOILER-GUI-002] Steam fluid registry ID cannot be null. If this error occurs during gameplay, please contact the developers of \"Modern and Fantasy\" or the developer of this add-on."
+        );
+
+        MFTankGuiData waterData = new MFTankGuiData(new ResourceLocation(MainEntrance.MODID, "water"), waterFluidId, waterTank.getFluidAmount(), MAX_WATER, true, false);
+        MFTankGuiData steamData = new MFTankGuiData(new ResourceLocation(MainEntrance.MODID, "steam"), steamFluidId, steamTank.getFluidAmount(), MAX_STEAM, false, true);
+        return new MFTankGroupGuiData(List.of(waterData, steamData));
     }
 
     private class BoilerFluidHandler implements IFluidHandler {

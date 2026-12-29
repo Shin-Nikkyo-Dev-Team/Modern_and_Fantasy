@@ -49,6 +49,16 @@ public class MFLanguageProvider extends LanguageProvider {
             add("creativetab.modern_object_tab", "Modern Object");
             add("creativetab.fantasy_object_tab", "Fantasy Objects");
             add("gui.modern_fantasy.no_tabs", "No Such Tab.");
+            add("gui.modern_fantasy.energy_storage.title", "Electric Energy Storage");
+            add("gui.modern_fantasy.energy_storage.input", "Input: %s FE/t");
+            add("gui.modern_fantasy.energy_storage.output", "Output: %s FE/t");
+            add("gui.modern_fantasy.energy_storage.unavailable", "Electric Energy data unavailable");
+            add("gui.modern_fantasy.tank_storage.title", "Fluid storage");
+            add("gui.modern_fantasy.tank_storage.input", "Input available");
+            add("gui.modern_fantasy.tank_storage.output", "Output available");
+            add("gui.modern_fantasy.tank_storage.input_output", "Input and Output available");
+            add("gui.modern_fantasy.tank_storage.inactive", "Cannot be operated from the outside");
+            add("gui.modern_fantasy.tank_storage.unavailable", "Tank data unavailable");
         }
 
         if ("ja_jp".equals(locale)) {
@@ -79,11 +89,19 @@ public class MFLanguageProvider extends LanguageProvider {
             addBlock(MFBlocks.ENERGY_EXTRACT_BLOCK, "電力搬出装置");
             addBlock(MFBlocks.MONITORING_SUPPLIER, "モニタリング装置");
 
-
-
             add("creativetab.modern_object_tab", "現代オブジェクト");
             add("creativetab.fantasy_object_tab", "魔法のオブジェクト");
             add("gui.modern_fantasy.no_tabs", "Tabはありません。");
+            add("gui.modern_fantasy.energy_storage.title", "電力エネルギー貯蔵");
+            add("gui.modern_fantasy.energy_storage.input", "入力: %s FE/t");
+            add("gui.modern_fantasy.energy_storage.output", "出力: %s FE/t");
+            add("gui.modern_fantasy.energy_storage.unavailable", "電力エネルギーデータを取得できません。");
+            add("gui.modern_fantasy.tank_storage.title", "流体タンク");
+            add("gui.modern_fantasy.tank_storage.input", "搬入可能");
+            add("gui.modern_fantasy.tank_storage.output", "搬出可能");
+            add("gui.modern_fantasy.tank_storage.input_output", "搬入出可能");
+            add("gui.modern_fantasy.tank_storage.inactive", "外部操作不可");
+            add("gui.modern_fantasy.tank_storage.unavailable", "タンクデータを取得できません。");
         }
     }
 }

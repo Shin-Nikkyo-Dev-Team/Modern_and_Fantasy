@@ -5,6 +5,8 @@
 package aaaminecraft.modern_fantasy.common.network;
 
 import aaaminecraft.modern_fantasy.MainEntrance;
+import aaaminecraft.modern_fantasy.common.network.packet.MFEnergyStorageSyncPacket;
+import aaaminecraft.modern_fantasy.common.network.packet.MFTankSyncPacket;
 import aaaminecraft.modern_fantasy.common.network.packet.gui.MFGuiActionPacket;
 import aaaminecraft.modern_fantasy.common.network.packet.gui.MFGuiSyncPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -39,9 +41,29 @@ public class MFNetwork {
                 .decoder(MFGuiActionPacket::decode)
                 .consumerMainThread(MFGuiActionPacket::handle)
                 .add();
+
+        CHANNEL.messageBuilder(MFEnergyStorageSyncPacket.class, packetId++)
+                .encoder(MFEnergyStorageSyncPacket::encode)
+                .decoder(MFEnergyStorageSyncPacket::decode)
+                .consumerMainThread(MFEnergyStorageSyncPacket::handle)
+                .add();
+
+        CHANNEL.messageBuilder(MFTankSyncPacket.class, packetId++)
+                .encoder(MFTankSyncPacket::encode)
+                .decoder(MFTankSyncPacket::decode)
+                .consumerMainThread(MFTankSyncPacket::handle)
+                .add();
     }
 
     public static void sendGuiSync(ServerPlayer player, MFGuiSyncPacket packet){
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    }
+
+    public static void sendEnergyStorageSync(ServerPlayer player, MFEnergyStorageSyncPacket packet) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    }
+
+    public static void sendTankSync(ServerPlayer player, MFTankSyncPacket packet){
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
     }
 }

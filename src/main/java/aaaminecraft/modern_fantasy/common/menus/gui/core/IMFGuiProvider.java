@@ -2,7 +2,7 @@
  * Yuyuto
  * Copyright (c) 2026
  */
-package aaaminecraft.modern_fantasy.common.gui.core;
+package aaaminecraft.modern_fantasy.common.menus.gui.core;
 
 import java.util.List;
 

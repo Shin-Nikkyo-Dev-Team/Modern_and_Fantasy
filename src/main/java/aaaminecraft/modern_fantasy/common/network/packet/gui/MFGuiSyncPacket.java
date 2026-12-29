@@ -5,8 +5,8 @@
 package aaaminecraft.modern_fantasy.common.network.packet.gui;
 
 import aaaminecraft.modern_fantasy.client.network.MFGuiClientPackHandler;
-import aaaminecraft.modern_fantasy.common.gui.core.MFGuiDescriptor;
-import aaaminecraft.modern_fantasy.common.gui.core.MFGuiTab;
+import aaaminecraft.modern_fantasy.common.menus.gui.core.MFGuiDescriptor;
+import aaaminecraft.modern_fantasy.common.menus.gui.core.MFGuiTab;
 import io.netty.handler.codec.DecoderException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;

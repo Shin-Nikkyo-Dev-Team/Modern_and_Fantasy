@@ -1,7 +1,7 @@
 package aaaminecraft.modern_fantasy.common.register;
 
 import aaaminecraft.modern_fantasy.MainEntrance;
-import aaaminecraft.modern_fantasy.common.gui.menu.MFMultiblockMenu;
+import aaaminecraft.modern_fantasy.common.menus.MFMultiblockMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.registries.DeferredRegister;
