@@ -12,6 +12,9 @@ public class MFBlockModelProvider extends BlockModelProvider {
 
     @Override
     protected void registerModels() {
+        cubeAll("compacted_soil", modLoc("block/compacted_soil"));
         cubeAll("thermal_boiler", modLoc("block/thermal_boiler"));
+        cubeAll("energy_extract_block", modLoc("block/energy_extract_block"));
+        cubeAll("monitoring_supplier", modLoc("block/monitoring_supplier"));
     }
 }

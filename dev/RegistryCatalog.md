@@ -123,8 +123,10 @@
 | combusion_generator| 小型燃焼発電機| 序盤の簡易電力。また調理台にもなったり、寒い場所での暖を取ることもできる万能ブロック。| TODO| TODO| -|
 | thermal_burner | 火力燃焼器 | 燃料を燃焼させ、火力ボイラーへ熱エネルギーを供給する。 | COMPLETED | COMPLETED | IN_PROGRESS |
 | thermal_boiler | 火力ボイラー | 水を加熱して蒸気を生成・貯蔵し、蒸気タービンへ供給する。 | COMPLETED | COMPLETED | IN_PROGRESS |
-| steam_turbine | 蒸気タービン | 蒸気を消費して回転動力を生成し、電磁誘導発電機へ伝達する。 | COMPLETED | COMPLETED | - |
-| electric_generator | 電磁誘導発電機 | 回転動力を電磁誘導によって電力へ変換し、外部へFEを供給する。 | TODO | TODO | - |
+| steam_turbine | 蒸気タービン | 蒸気を消費して回転動力を生成し、電磁誘導発電機へ伝達する。 | COMPLETED | COMPLETED | IN_PROGRESS|
+| electric_generator | 電磁誘導発電機 | 回転動力を電磁誘導によって電力へ変換し、外部へFEを供給する。 | COMPLETED| COMPLETED| IN_PROGRESS|
+| energy_extract_block| エネルギー搬出装置| マルチブロック専用ブロック。エネルギーを決まった方向へ搬出する装置。<br/>主に発電機で使われる。| COMPLETED| COMPLETED | IN_PROGRESS |
+| monitoring_supplier| モニタリング供給装置| マルチブロック専用ブロック。内部の情報を全てここで管理する。| TODO| TODO| - |
 | industrial_battery| 工業用蓄電装置| 電力を蓄積し、必要に応じて電力を供給する装置。| TODO| TODO| -|
 | industrial_tank| 工業用タンク| 液体・化学物質などを保管する装置。| TODO| TODO| -|
 | industrial_control_panel| 工業用制御盤| 接続された工業設備の状態確認や制御を行う装置。| TODO| TODO| -|
@@ -142,7 +144,9 @@
 ## MultiBlock
 | 分野| ID | 日本語名 | 仕様 | 構造Json登録 | 実装 |
 |-----|---------------------|------------|--------------------------------------------------------------------------|--------------|------|
-| 工業| small_thermal_plant| 小型火力発電所 | ボイラーに可燃物を入れると水蒸気管が沸騰し、内部のタービンを回してその運動をFEに変換する | TODO| TODO|
+| 工業| thermal_plant| 火力発電所 | ボイラーに可燃物を入れると水蒸気管が沸騰し、内部のタービンを回してその運動をFEに変換する | TODO| IN_PROGRESS |
+| 工業| hydration_plant| 水力発電所| 水流を使って内部の水力タービンを回し、その回転運動をFEに変換する| TODO| TODO|
+| 工業| nuclear_plant| 原子力発電所| 核燃料棒を使って水を沸騰させ、その水蒸気で内部タービンを回し、その回転運動をFEに変換する| TODO| TODO|
 
 ## Entity
 

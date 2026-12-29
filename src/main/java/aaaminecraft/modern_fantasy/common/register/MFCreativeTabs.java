@@ -43,6 +43,9 @@ public final class MFCreativeTabs {
                                 output.accept(MFBlocks.THERMAL_BOILER);
                                 output.accept(MFBlocks.THERMAL_BURNER);
                                 output.accept(MFBlocks.STEAM_TURBINE);
+                                output.accept(MFBlocks.ELECTRIC_GENERATOR);
+                                output.accept(MFBlocks.ENERGY_EXTRACT_BLOCK);
+                                output.accept(MFBlocks.MONITORING_SUPPLIER);
                             })
                             .build());
 

@@ -25,6 +25,9 @@ public class MFBlockStateProvider extends BlockStateProvider {
         Block thermalBoiler = MFBlocks.THERMAL_BOILER.get();
         Block steamTurbine = MFBlocks.STEAM_TURBINE.get();
         Block electricGenerator = MFBlocks.ELECTRIC_GENERATOR.get();
+        Block energyOutput = MFBlocks.ENERGY_EXTRACT_BLOCK.get();
+        Block compactedSoil = MFBlocks.COMPACTED_SOIL.get();
+        Block monitoringSupplier = MFBlocks.MONITORING_SUPPLIER.get();
 
         ModelFile thermalBoilerModel = models()
                 .getBuilder("thermal_boiler")
@@ -36,20 +39,10 @@ public class MFBlockStateProvider extends BlockStateProvider {
                 .texture("west", modLoc(MACHINE_SIDE_1))
                 .texture("up", modLoc(MACHINE_TOP_1))
                 .texture("down", modLoc(MACHINE_SIDE_1));
-        ModelFile steamTurbineModel = models()
-                .getBuilder("steam_turbine")
-                .parent(new ModelFile.UncheckedModelFile(mcLoc("block/cube")))
-                .texture("particle", modLoc(MACHINE_SIDE_1))
-                .texture("north", modLoc("block/steam_turbine_front"))
-                .texture("south", modLoc(MACHINE_SIDE_1))
-                .texture("east", modLoc(MACHINE_SIDE_1))
-                .texture("west", modLoc(MACHINE_SIDE_1))
-                .texture("up", modLoc(MACHINE_TOP_1))
-                .texture("down", modLoc(MACHINE_SIDE_1));
 
         horizontalBlock(thermalBurner, models().getExistingFile(modLoc("block/thermal_burner")));
         horizontalBlock(thermalBoiler, thermalBoilerModel);
-        horizontalBlock(steamTurbine, steamTurbineModel);
+        horizontalBlock(steamTurbine, models().getExistingFile(modLoc("block/steam_turbine")));
         horizontalBlock(electricGenerator, models().getExistingFile(modLoc("block/electric_generator")));
     }
 

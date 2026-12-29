@@ -1,7 +1,10 @@
 package aaaminecraft.modern_fantasy;
 
+import aaaminecraft.modern_fantasy.client.gui.MFClientGuiRegistry;
 import aaaminecraft.modern_fantasy.common.blocks.multiblocks.powerplant.PowerPlantLogicRegistry;
 import aaaminecraft.modern_fantasy.common.datagen.MFDataGenerators;
+import aaaminecraft.modern_fantasy.common.logics.energy.powerplant.PowerPlantConfigs;
+import aaaminecraft.modern_fantasy.common.network.MFNetwork;
 import aaaminecraft.modern_fantasy.common.register.*;
 import aaaminecraft.modern_fantasy.common.entity.MFEntities;
 import aaaminecraft.modern_fantasy.common.event.AddReloadedResourceEvent;
@@ -50,6 +53,7 @@ public class MainEntrance {
 
     private final MultiBlockResourceManager multiBlockResourceManager = new MultiBlockResourceManager();
     private final PowerPlantLogicRegistry powerPlantLogicRegistry = new PowerPlantLogicRegistry();
+    private final PowerPlantConfigs powerPlantConfigs = new PowerPlantConfigs();
 
     /**
      * MODが読み込まれた時に実行されるメインインスタンス。
@@ -64,6 +68,10 @@ public class MainEntrance {
         MFBlockEntities.register(modEventBus);
         MFEntities.register(modEventBus);
         MFFluids.register(modEventBus);
+        MFMenuTypes.REGISTER.register(modEventBus);
+
+        PowerPlantMultiBlocks.register(this);
+        MFNetwork.register();
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(MFDataGenerators::gatherData);
@@ -80,6 +88,9 @@ public class MainEntrance {
     }
     public PowerPlantLogicRegistry getPowerPlantLogicRegistry() {
         return powerPlantLogicRegistry;
+    }
+    public PowerPlantConfigs getPowerPlantConfigs() {
+        return powerPlantConfigs;
     }
 
     // サーバーとクライアント側の初期化処理。
@@ -101,9 +112,11 @@ public class MainEntrance {
     @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents {
 
-        // クライアントがスタートしたときに使われる。デバッグ目的で使うのがよい。
+        // クライアントがスタートしたときに使われる。
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
+
+            event.enqueueWork(MFClientGuiRegistry::register);
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
         }

@@ -1,10 +1,7 @@
 package aaaminecraft.modern_fantasy.common.register;
 
 import aaaminecraft.modern_fantasy.MainEntrance;
-import aaaminecraft.modern_fantasy.common.blocks.blockentities.ElectricGeneratorBlockEntity;
-import aaaminecraft.modern_fantasy.common.blocks.blockentities.SteamTurbineBlockEntity;
-import aaaminecraft.modern_fantasy.common.blocks.blockentities.ThermalBoilerBlockEntity;
-import aaaminecraft.modern_fantasy.common.blocks.blockentities.ThermalBurnerBlockEntity;
+import aaaminecraft.modern_fantasy.common.blocks.blockentities.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -37,6 +34,14 @@ public class MFBlockEntities {
 
     public static final RegistryObject<BlockEntityType<ElectricGeneratorBlockEntity>> ELECTRIC_GENERATOR = registerBlockEntity(
             "electric_generator", ElectricGeneratorBlockEntity::new, MFBlocks.ELECTRIC_GENERATOR
+    );
+
+    public static final RegistryObject<BlockEntityType<EnergyExtractBlockEntity>> ENERGY_EXTRACT_BLOCK = registerBlockEntity(
+            "energy_output", EnergyExtractBlockEntity::new, MFBlocks.ENERGY_EXTRACT_BLOCK
+    );
+
+    public static final RegistryObject<BlockEntityType<MonitoringSupplierBlockEntity>> MONITORING_SUPPLIER = registerBlockEntity(
+            "monitoring_supplier", MonitoringSupplierBlockEntity::new, MFBlocks.MONITORING_SUPPLIER
     );
 
     private static <T extends BlockEntity> RegistryObject<BlockEntityType<T>> registerBlockEntity(

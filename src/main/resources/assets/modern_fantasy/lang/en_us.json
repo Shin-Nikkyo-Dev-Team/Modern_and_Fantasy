@@ -22,5 +22,6 @@
   "block.modern_fantasy.thermal_burner": "Thermal Burner",
 
   "creativetab.modern_object_tab": "Modern Science and Furniture",
-  "creativetab.fantasy_object_tab": "Fantasy Objects"
+  "creativetab.fantasy_object_tab": "Fantasy Objects",
+  "gui.modern_fantasy.no_tabs": "No Such Tabs"
 }

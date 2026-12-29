@@ -1,6 +1,6 @@
 package aaaminecraft.modern_fantasy.common.blocks.blockentities;
 
-import aaaminecraft.modern_fantasy.common.logics.rotation.IRotationSource;
+import aaaminecraft.modern_fantasy.common.logics.thermal.ISteamTurbine;
 import aaaminecraft.modern_fantasy.common.register.MFBlockEntities;
 import aaaminecraft.modern_fantasy.common.register.MFFluids;
 import net.minecraft.core.BlockPos;
@@ -17,7 +17,7 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class SteamTurbineBlockEntity extends BlockEntity implements IRotationSource {
+public class SteamTurbineBlockEntity extends BlockEntity implements ISteamTurbine {
 
     // =============== static定数フィールド======================
     // チューニングはここの数字を弄ること。
@@ -43,24 +43,21 @@ public class SteamTurbineBlockEntity extends BlockEntity implements IRotationSou
 
     /**
      * 蒸気を消費して回転動力を生成する。
-     *
-     * @return 実際に成功した回転動力量
      */
     @Override
-    public int generatorRotation() {
+    public void generateRotation() {
         // 蒸気が不足している場合は生成しない
-        if (steamTank.getFluidAmount() < STEAM_CONSUMPTION) return 0;
+        if (steamTank.getFluidAmount() < STEAM_CONSUMPTION) return;
         // 回転動力の空き容量が不足している場合は生成しない
-        if (MAX_ROTATION - storedRotation < ROTATION_PRODUCTION) return 0;
+        if (MAX_ROTATION - storedRotation < ROTATION_PRODUCTION) return;
 
         // 蒸気を消費
         FluidStack drained = steamTank.drain(STEAM_CONSUMPTION, IFluidHandler.FluidAction.EXECUTE);
-        if (drained.getAmount() != STEAM_CONSUMPTION) return 0;
+        if (drained.getAmount() != STEAM_CONSUMPTION) return;
 
         // 回転動力生成
         storedRotation += ROTATION_PRODUCTION;
         setChanged();
-        return ROTATION_PRODUCTION;
     }
 
     /**

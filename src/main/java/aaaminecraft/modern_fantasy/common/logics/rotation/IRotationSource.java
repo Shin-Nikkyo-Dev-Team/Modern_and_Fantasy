@@ -12,9 +12,8 @@ public interface IRotationSource {
 
     /**
      * 蒸気や水力などのエネルギーを消費して回転動力を生成する。
-     * @return 実際に成功した回転動力量
      */
-    int generatorRotation();
+    void generateRotation();
 
     /**
      * 現在貯蔵されている回転動力を取得する。

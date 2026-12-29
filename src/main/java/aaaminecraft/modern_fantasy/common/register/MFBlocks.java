@@ -34,8 +34,11 @@ public final class MFBlocks {
 
     private MFBlocks() {}
 
+    // 自然エレメント
+    public static final MFBlockEntry<CompactedSoilBlock> COMPACTED_SOIL = registerBlock("compacted_soil", MFBlockProperties.DIRT_ELEMENTS, CompactedSoilBlock::new);
+
     // 鉱石
-    public static final MFBlockEntry<BauxiteOreBlock> BAUXITE_ORE = registerBlock("bauxite_ore",MFBlockProperties.STONE_ORE, BauxiteOreBlock::new);
+    public static final MFBlockEntry<BauxiteOreBlock> BAUXITE_ORE = registerBlock("bauxite_ore", MFBlockProperties.STONE_ORE, BauxiteOreBlock::new);
     public static final MFBlockEntry<NickelOreBlock> NICKEL_ORE = registerBlock("nickel_ore", MFBlockProperties.STONE_ORE, NickelOreBlock::new);
     public static final MFBlockEntry<SulfurOreBlock> SULFUR_ORE = registerBlock("sulfur_ore", MFBlockProperties.STONE_ORE, SulfurOreBlock::new);
     public static final MFBlockEntry<HaliteOreBlock> HALITE_ORE = registerBlock("halite_ore", MFBlockProperties.STONE_ORE, HaliteOreBlock::new);
@@ -46,6 +49,8 @@ public final class MFBlocks {
     public static final MFBlockEntry<ThermalBoilerBlock> THERMAL_BOILER = registerBlock("thermal_boiler", MFBlockProperties.METAL_MACHINE, ThermalBoilerBlock::new);
     public static final MFBlockEntry<SteamTurbineBlock> STEAM_TURBINE = registerBlock("steam_turbine", MFBlockProperties.METAL_MACHINE, SteamTurbineBlock::new);
     public static final MFBlockEntry<ElectricGeneratorBlock> ELECTRIC_GENERATOR = registerBlock("electric_generator", MFBlockProperties.METAL_MACHINE, ElectricGeneratorBlock::new);
+    public static final MFBlockEntry<EnergyExtractBlock> ENERGY_EXTRACT_BLOCK = registerBlock("energy_output", MFBlockProperties.METAL_MACHINE, EnergyExtractBlock::new);
+    public static final MFBlockEntry<MonitoringSupplierBlock> MONITORING_SUPPLIER = registerBlock("monitoring_supplier", MFBlockProperties.METAL_MACHINE, MonitoringSupplierBlock::new);
 
     public static final class MFBlockEntry<T extends Block> implements Supplier<T>, ItemLike {
 
@@ -77,6 +82,9 @@ public final class MFBlocks {
     public static final class MFBlockProperties {
 
         private MFBlockProperties(){}
+
+        public static final Supplier<BlockBehaviour.Properties> DIRT_ELEMENTS =
+                () -> BlockBehaviour.Properties.copy(Blocks.DIRT).strength(2.0F);
 
         public static final Supplier<BlockBehaviour.Properties> STONE_ORE =
                 () -> BlockBehaviour.Properties.copy(Blocks.STONE)

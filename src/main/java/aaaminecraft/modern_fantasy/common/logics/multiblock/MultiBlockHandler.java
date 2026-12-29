@@ -1,3 +1,7 @@
+/**
+ * Yuyuto
+ * Copyright (c) 2026
+ */
 package aaaminecraft.modern_fantasy.common.logics.multiblock;
 
 import aaaminecraft.modern_fantasy.common.blocks.parent.MFMasterMultiBlockEntity;
@@ -12,10 +16,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 /**
- * @author Yuyuto - 10.12.2026
- * <br>
  * Modern and Fantasyの全マルチブロックの構築・解除を行うロジッククラス。
  * マルチブロックを登録する際にはクラスにこのインターフェースを実装しなくてはいけない。
+ * @author Yuyuto - 10.12.2026
  */
 public class MultiBlockHandler {
 
@@ -151,5 +154,23 @@ public class MultiBlockHandler {
 
             if (queue.isEmpty()) RELOAD_QUEUE.remove(world);
         }
+    }
+
+    @Nullable
+    public static MFMasterMultiBlockEntity getMaster(ServerLevel world, BlockPos memberPos){
+
+        Map<BlockPos, BlockPos> index = MEMBER_TO_MASTER.get(world);
+        if (index == null) return null;
+
+        BlockPos masterPos = index.get(memberPos);
+        if (masterPos == null) return null;
+        //noinspection deprecation
+        if (!world.hasChunkAt(masterPos)) return null;
+
+        BlockEntity be = world.getBlockEntity(masterPos);
+        if (!(be instanceof MFMasterMultiBlockEntity master)) return null;
+        if (!master.canOperate()) return null;
+
+        return master;
     }
 }

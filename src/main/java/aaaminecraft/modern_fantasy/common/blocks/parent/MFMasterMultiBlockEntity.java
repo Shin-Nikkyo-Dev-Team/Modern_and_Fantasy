@@ -1,3 +1,7 @@
+/**
+ * Yuyuto
+ * Copyright (c) 2026
+ */
 package aaaminecraft.modern_fantasy.common.blocks.parent;
 
 import aaaminecraft.modern_fantasy.common.logics.multiblock.MultiBlockHandler;
@@ -23,11 +27,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author Yuyuto - 10.12.2026
- * <br>
- * このクラスはマルチブロックが共通で持つ処理を抽象化したクラス。
- */
 public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IMFMultiBlock {
 
     private boolean assembled = false;
@@ -65,7 +64,7 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
         blockMember.clear();
 
         // 自分自身のBlockIDを取得
-        String masterBlockID = BuiltInRegistries.BLOCK
+        @SuppressWarnings("deprecation") String masterBlockID = BuiltInRegistries.BLOCK
                 .getKey(getBlockState().getBlock())
                 .toString();
 
@@ -163,6 +162,7 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
         }
 
         for (BlockPos pos : blockMember) {
+            //noinspection deprecation
             if (!world.hasChunkAt(pos)) return;
         }
 
@@ -216,6 +216,7 @@ public abstract class MFMasterMultiBlockEntity extends BlockEntity implements IM
         }
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public boolean canOperate() {
         return assembled && validated && !isRemoved();
     }

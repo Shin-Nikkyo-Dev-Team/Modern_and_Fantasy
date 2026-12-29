@@ -13,8 +13,13 @@ public class MFItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
+
+        withExistingParent("compacted_soil", modLoc("block/compacted_soil"));
         withExistingParent("thermal_burner", modLoc("block/thermal_burner"));
         withExistingParent("thermal_boiler", modLoc("block/thermal_boiler"));
         withExistingParent("steam_turbine", modLoc("block/steam_turbine"));
+        withExistingParent("electric_generator", modLoc("block/electric_generator"));
+        withExistingParent("energy_extract_block", modLoc("block/energy_extract_block"));
+        withExistingParent("monitoring_supplier", modLoc("block/monitoring_supplier"));
     }
 }

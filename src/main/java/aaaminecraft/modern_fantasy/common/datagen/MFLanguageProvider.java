@@ -33,6 +33,7 @@ public class MFLanguageProvider extends LanguageProvider {
             addItem(MFItems.URANIUM, "Uranium");
             addItem(MFItems.ZINC, "Zinc");
 
+            addBlock(MFBlocks.COMPACTED_SOIL, "Compacted Soil");
             addBlock(MFBlocks.BAUXITE_ORE, "Bauxite Ore");
             addBlock(MFBlocks.HALITE_ORE, "Halite Ore");
             addBlock(MFBlocks.NICKEL_ORE, "Nickel Ore");
@@ -41,9 +42,13 @@ public class MFLanguageProvider extends LanguageProvider {
             addBlock(MFBlocks.THERMAL_BOILER, "Thermal Boiler");
             addBlock(MFBlocks.THERMAL_BURNER, "Thermal Burner");
             addBlock(MFBlocks.STEAM_TURBINE, "Steam Turbine");
+            addBlock(MFBlocks.ELECTRIC_GENERATOR, "Electric Generator");
+            addBlock(MFBlocks.ENERGY_EXTRACT_BLOCK, "Energy extraction block");
+            addBlock(MFBlocks.MONITORING_SUPPLIER, "Monitoring Supplier");
 
             add("creativetab.modern_object_tab", "Modern Object");
             add("creativetab.fantasy_object_tab", "Fantasy Objects");
+            add("gui.modern_fantasy.no_tabs", "No Such Tab.");
         }
 
         if ("ja_jp".equals(locale)) {
@@ -61,6 +66,7 @@ public class MFLanguageProvider extends LanguageProvider {
             addItem(MFItems.URANIUM, "ウラン");
             addItem(MFItems.ZINC, "亜鉛");
 
+            addBlock(MFBlocks.COMPACTED_SOIL, "固めた土");
             addBlock(MFBlocks.BAUXITE_ORE, "ボーキサイト鉱石");
             addBlock(MFBlocks.HALITE_ORE, "岩塩鉱石");
             addBlock(MFBlocks.NICKEL_ORE, "ニッケル鉱石");
@@ -69,9 +75,15 @@ public class MFLanguageProvider extends LanguageProvider {
             addBlock(MFBlocks.THERMAL_BOILER, "火力燃焼器");
             addBlock(MFBlocks.THERMAL_BURNER, "火力蒸気ボイラー");
             addBlock(MFBlocks.STEAM_TURBINE, "蒸気タービン");
+            addBlock(MFBlocks.ELECTRIC_GENERATOR, "電磁誘導発電機");
+            addBlock(MFBlocks.ENERGY_EXTRACT_BLOCK, "電力搬出装置");
+            addBlock(MFBlocks.MONITORING_SUPPLIER, "モニタリング装置");
+
+
 
             add("creativetab.modern_object_tab", "現代オブジェクト");
             add("creativetab.fantasy_object_tab", "魔法のオブジェクト");
+            add("gui.modern_fantasy.no_tabs", "Tabはありません。");
         }
     }
 }

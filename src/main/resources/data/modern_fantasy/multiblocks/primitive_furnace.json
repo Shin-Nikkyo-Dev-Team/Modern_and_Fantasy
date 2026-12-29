@@ -1,7 +1,7 @@
 {
   "legend": {
-    "S": "minecraft:dirt",
-    "M": "modern_fantasy:primitive_furnace"
+    "S": "modern_fantasy:compacted_soil",
+    "M": "modern_fantasy:primitive_blast_furnace"
   },
   "layers": [
     {
