@@ -4,12 +4,10 @@
  */
 package aaaminecraft.modern_fantasy.common.menus;
 
+import aaaminecraft.modern_fantasy.common.menus.gui.core.*;
 import aaaminecraft.modern_fantasy.common.menus.gui.data.IMFTankGuiProvider;
 import aaaminecraft.modern_fantasy.common.menus.gui.data.energy.MFEnergyStorageGuiData;
 import aaaminecraft.modern_fantasy.common.blocks.parent.MFMasterMultiBlockEntity;
-import aaaminecraft.modern_fantasy.common.menus.gui.core.IMFGuiProvider;
-import aaaminecraft.modern_fantasy.common.menus.gui.core.MFGuiDescriptor;
-import aaaminecraft.modern_fantasy.common.menus.gui.core.MFGuiTab;
 import aaaminecraft.modern_fantasy.common.menus.gui.data.IMFEnergyStorageGuiProvider;
 import aaaminecraft.modern_fantasy.common.menus.gui.data.tank.MFTankGroupGuiData;
 import aaaminecraft.modern_fantasy.common.network.MFNetwork;
@@ -66,6 +64,7 @@ public class MFMultiblockMenu extends AbstractMFMenu{
     private final BlockPos masterPos;
 
     private List<MFGuiTab> tabs = new ArrayList<>();
+    private List<MFGuiMember> guiMembers = new ArrayList<>();
     private int refreshTimer = 0;
     private boolean initSyncPending = true;
     private final Map<BlockPos, MFEnergyStorageGuiData> energyStorageData = new HashMap<>();
@@ -143,6 +142,20 @@ public class MFMultiblockMenu extends AbstractMFMenu{
         onTabChanged(getTabs());
         return true;
 
+    }
+
+    /**
+     * サーバー側で収集したGUI Member一覧を更新する。
+     *
+     * @param world サーバーレベル
+     */
+    private void refreshGuiMembers(ServerLevel world) {
+
+        List<MFGuiMember> newMembers = collectGuiMembers(world);
+        if (guiMembers.equals(newMembers)) return;
+
+        guiMembers = newMembers;
+        if (player instanceof ServerPlayer player) MFNetwork.sendGuiSync(player, new MFGuiSyncPacket(containerId, tabs, guiMembers));
     }
 
     /**
@@ -231,7 +244,6 @@ public class MFMultiblockMenu extends AbstractMFMenu{
     private Map<BlockPos, MFTankGroupGuiData> collectTankData(ServerLevel world) {
 
         Map<BlockPos, MFTankGroupGuiData> result = new HashMap<>();
-
         BlockEntity masterEntity = getLoadedBlockEntity(world, masterPos);
         if (!(masterEntity instanceof MFMasterMultiBlockEntity master)) return result;
 
@@ -241,12 +253,39 @@ public class MFMultiblockMenu extends AbstractMFMenu{
             if (!(member instanceof IMFTankGuiProvider provider)) continue;
 
             MFTankGroupGuiData data = provider.getTankGuiData();
-            if (data != null) {
-                result.put(memberPos.immutable(), data);
-            }
+            if (data != null) result.put(memberPos.immutable(), data);
         }
 
         return result;
+    }
+
+    /**
+     * マルチブロックに所属するGUI Member情報を収集する。
+     *
+     * @param world 対象ワールド
+     * @return 収集したGUI Member一覧
+     */
+    private List<MFGuiMember> collectGuiMembers(ServerLevel world) {
+
+        List<MFGuiMember> members = new ArrayList<>();
+        BlockEntity masterEntity = world.getBlockEntity(masterPos);
+        if (!(masterEntity instanceof MFMasterMultiBlockEntity master)) return members;
+
+        for (BlockPos memberPos : master.getBlockMembers()) {
+
+            BlockEntity blockEntity = getLoadedBlockEntity(world, memberPos);
+            if (!(blockEntity instanceof IMFGuiMemberProvider provider)) continue;
+
+            MFGuiMember member = provider.getGuiMember();
+            if (member == null) continue;
+            if (!member.pos().equals(memberPos)) continue;
+
+            boolean duplicate = members.stream().anyMatch(existing -> existing.hasSameIdentity(member));
+            if (!duplicate) members.add(member);
+        }
+
+        members.sort(Comparator.comparingInt(MFGuiMember::order).thenComparing(MFGuiMember::pos));
+        return members;
     }
 
     /**
@@ -283,7 +322,7 @@ public class MFMultiblockMenu extends AbstractMFMenu{
     protected void onTabChanged(List<MFGuiTab> newTabs) {
 
         if (!(player instanceof ServerPlayer serverPlayer)) return;
-        MFNetwork.sendGuiSync(serverPlayer, new MFGuiSyncPacket(containerId, newTabs));
+        MFNetwork.sendGuiSync(serverPlayer, new MFGuiSyncPacket(containerId, newTabs, guiMembers));
     }
 
     /**
@@ -380,6 +419,15 @@ public class MFMultiblockMenu extends AbstractMFMenu{
     public MFTankGroupGuiData getTankData(MFGuiTab tab) {
         if (tab == null) return null;
         return tankData.get(tab.pos());
+    }
+
+    /**
+     * 現在同期されているGUI Member一覧を取得する。
+     *
+     * @return GUI Member一覧
+     */
+    public List<MFGuiMember> getGuiMembers() {
+        return guiMembers;
     }
 
     /**
