@@ -25,6 +25,7 @@ public class MFGuiClientPackHandler {
         if (menu.containerId != packet.containerId()) return;
 
         menu.setSyncedTabs(packet.tabs());
+        menu.setSyncedGuiMembers(packet.members());
     }
 
     public static void handleEnergySync(MFEnergyStorageSyncPacket packet){

@@ -10,7 +10,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 
 /**
- * GUIページの描画を担当するRendererの共通インターフェース。
+ * GUIページの描画を担当するRendererの共通インターフェース。<br>
+ * Interface for rendering GUI pages.
  */
 public interface IMFGuiPageRenderer {
 
@@ -24,8 +25,9 @@ public interface IMFGuiPageRenderer {
      * @param mouseX マウスのX座標
      * @param mouseY マウスのY座標
      * @param partialTick 描画補間値
-     * @param leftPos GUI左端の画面座標(GUIの画面X原点)
-     * @param topPos GUI上端の画面座標(GUIの画面Y原点)
+     * @param leftPos GUI左端の画面座標
+     * @param topPos GUI上端の画面座標
+     * @param scrollOffset 現在のスクロール位置
      */
     void renderer(
             GuiGraphics graphics,
@@ -36,6 +38,31 @@ public interface IMFGuiPageRenderer {
             int mouseY,
             float partialTick,
             int leftPos,
-            int topPos
+            int topPos,
+            int scrollOffset
     );
+
+    /**
+     * スクロール可能な領域上にマウスが存在するかを判定する。
+     *
+     * @param mouseX マウスのX座標
+     * @param mouseY マウスのY座標
+     * @param leftPos GUI左端の画面座標
+     * @param topPos GUI上端の画面座標
+     * @return スクロール領域内ならtrue
+     */
+    default boolean isMouseOverScrollableArea(int mouseX, int mouseY, int leftPos, int topPos) {
+        return false;
+    }
+
+    /**
+     * ページの最大スクロール量を取得する。
+     *
+     * @param menu GUIメニュー
+     * @param tab 対象のタブ
+     * @return 最大スクロール量。スクロール不要なら0
+     */
+    default int getMaxScrollOffset(MFMultiblockMenu menu, MFGuiTab tab) {
+        return 0;
+    }
 }

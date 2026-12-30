@@ -48,6 +48,10 @@ public class MFLanguageProvider extends LanguageProvider {
 
             add("creativetab.modern_object_tab", "Modern Object");
             add("creativetab.fantasy_object_tab", "Fantasy Objects");
+            add("gui.modern_fantasy.member.select", "Select Component");
+            add("gui.modern_fantasy.member.no_members", "No Components Available");
+            add("gui.modern_fantasy.page.select", "Select Page");
+            add("gui.modern_fantasy.page.no_pages", "No Pages Available");
             add("gui.modern_fantasy.no_tabs", "No Such Tab.");
             add("gui.modern_fantasy.energy_storage.title", "Electric Energy Storage");
             add("gui.modern_fantasy.energy_storage.input", "Input: %s FE/t");
@@ -59,6 +63,10 @@ public class MFLanguageProvider extends LanguageProvider {
             add("gui.modern_fantasy.tank_storage.input_output", "Input and Output available");
             add("gui.modern_fantasy.tank_storage.inactive", "Cannot be operated from the outside");
             add("gui.modern_fantasy.tank_storage.unavailable", "Tank data unavailable");
+            add("gui.modern_fantasy.io.disabled", "Disabled");
+            add("gui.modern_fantasy.io.input", "Input Available");
+            add("gui.modern_fantasy.io.output", "Output Available");
+            add("gui.modern_fantasy.io.input_output", "Input and Output Available");
         }
 
         if ("ja_jp".equals(locale)) {
@@ -91,6 +99,10 @@ public class MFLanguageProvider extends LanguageProvider {
 
             add("creativetab.modern_object_tab", "現代オブジェクト");
             add("creativetab.fantasy_object_tab", "魔法のオブジェクト");
+            add("gui.modern_fantasy.member.select", "構成ブロック選択");
+            add("gui.modern_fantasy.member.no_members", "構成ブロックがありません");
+            add("gui.modern_fantasy.page.select", "ページ選択");
+            add("gui.modern_fantasy.page.no_pages", "表示可能なページがありません");
             add("gui.modern_fantasy.no_tabs", "Tabはありません。");
             add("gui.modern_fantasy.energy_storage.title", "電力エネルギー貯蔵");
             add("gui.modern_fantasy.energy_storage.input", "入力: %s FE/t");
@@ -102,6 +114,10 @@ public class MFLanguageProvider extends LanguageProvider {
             add("gui.modern_fantasy.tank_storage.input_output", "搬入出可能");
             add("gui.modern_fantasy.tank_storage.inactive", "外部操作不可");
             add("gui.modern_fantasy.tank_storage.unavailable", "タンクデータを取得できません。");
+            add("gui.modern_fantasy.io.disabled", "入出力不可");
+            add("gui.modern_fantasy.io.input", "入力可能");
+            add("gui.modern_fantasy.io.output", "出力可能");
+            add("gui.modern_fantasy.io.input_output", "入出力可能");
         }
     }
 }

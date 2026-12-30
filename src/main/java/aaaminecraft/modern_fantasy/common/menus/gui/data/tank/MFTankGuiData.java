@@ -4,6 +4,7 @@
  */
 package aaaminecraft.modern_fantasy.common.menus.gui.data.tank;
 
+import aaaminecraft.modern_fantasy.common.menus.gui.data.MFGuiIOState;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Objects;
@@ -38,6 +39,10 @@ public record MFTankGuiData(
     public float getFillRatio() {
         if (capacity <= 0) return 0.0F;
         return (float) amount / capacity;
+    }
+
+    public MFGuiIOState getIOState() {
+        return MFGuiIOState.from(canFill, canDrain);
     }
 
     public boolean isEmpty() {

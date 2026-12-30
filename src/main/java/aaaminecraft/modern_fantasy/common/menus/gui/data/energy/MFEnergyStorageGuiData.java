@@ -4,6 +4,8 @@
  */
 package aaaminecraft.modern_fantasy.common.menus.gui.data.energy;
 
+import aaaminecraft.modern_fantasy.common.menus.gui.data.MFGuiIOState;
+
 /**
  * Energy Storage GUIに表示する情報。
  *
@@ -36,8 +38,11 @@ public record MFEnergyStorageGuiData(
     }
 
     public float getEnergyRatio() {
-
         if (capacity <= 0) return 0.0F;
         return (float) energyStored / (float) capacity;
+    }
+
+    public MFGuiIOState getIOState() {
+        return MFGuiIOState.from(canReceive, canExtract);
     }
 }

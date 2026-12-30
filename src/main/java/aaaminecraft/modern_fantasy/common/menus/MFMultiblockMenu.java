@@ -111,8 +111,7 @@ public class MFMultiblockMenu extends AbstractMFMenu{
      *
      * <p>
      *     This method is intended for client-side synchronization.
-     * </p>
-     * <p>
+     *     <br>
      *     このメソッドは、意図的にクライアントサイドと同期している。
      * </p>
      *
@@ -124,23 +123,64 @@ public class MFMultiblockMenu extends AbstractMFMenu{
     }
 
     /**
+     * Replaces the GUI Member list received from the server.
+     *<br>
+     * サーバーから受信したGUI Member一覧を置き換える。
+     *
+     * @param newMembers synchronized GUI Member list
+     *                   <br> 同期したいGUIメンバーリスト
+     */
+    public void setSyncedGuiMembers(List<MFGuiMember> newMembers) {
+        this.guiMembers = new ArrayList<>(newMembers);
+    }
+
+    /**
+     * Replace all synchronized EnergyStorage GUI data.
+     * <br>
+     * 同期されたすべてのEnergyStorage GUIデータを置き換える。
+     *
+     * @param entries synchronized EnergyStorage entries
+     *                <br> 同期されたEnergyStorageエントリー
+     */
+    public void setSyncedEnergyStorageData(List<MFEnergyStorageSyncPacket.EnergyEntry> entries) {
+
+        energyStorageData.clear();
+        for (MFEnergyStorageSyncPacket.EnergyEntry entry : entries) {
+            energyStorageData.put(entry.pos(), entry.data());
+        }
+    }
+
+    /**
+     * Replaces all synchronized Tank GUI data.
+     * <br>
+     * 同期されたすべてのTank GUIデータを置き換える。
+     *
+     * @param entries synchronized Tank entries
+     *                 <br> 同期されたTankエントリー
+     */
+    public void setSyncedTankData(List<MFTankSyncPacket.TankEntry> entries) {
+
+        tankData.clear();
+        for (MFTankSyncPacket.TankEntry entry : entries) {
+            tankData.put(entry.pos(), entry.data());
+        }
+    }
+
+    /**
      * Refreshes the GUI tab list from the multiblock members.
      * <br>
      * マルチブロックの構成要素から、GUIのタブリストを更新する。
      *
      * @param world server level
-     *             <br> サーバーレベル
-     * @return true if the tab list has changed
-     * <br> タブリストが変更された場合は true
+     *              <br> サーバーレベル
      */
-    public boolean refreshTabs(ServerLevel world){
+    public void refreshTabs(ServerLevel world){
 
         List<MFGuiTab> newTab = collectTabs(world);
-        if (tabs.equals(newTab)) return false;
+        if (tabs.equals(newTab)) return;
 
         tabs = newTab;
         onTabChanged(getTabs());
-        return true;
 
     }
 
@@ -290,6 +330,7 @@ public class MFMultiblockMenu extends AbstractMFMenu{
 
     /**
      * Gets a BlockEntity without loading an unloaded chunk.
+     * <br>
      * 現在読み込まれているチャンクのBlockPosであるならBlockEntityを取得する。
      *
      * @param world target world
@@ -308,15 +349,15 @@ public class MFMultiblockMenu extends AbstractMFMenu{
 
     /**
      * Called when the GUI tab list changes.
+     * <br>
      * GUIのタブリストが変更されたときに呼び出される。
      *
      * <p>
-     * Override this method to synchronize the update list
-     * with the client.
+     *    Override this method to synchronize the update list
+     *    with the client.
+     *    <br>
+     *    このメソッドをオーバーライドして、更新リストをクライアントと同期させる。
      * </p>
-     * 　<p>
-     * このメソッドをオーバーライドして、更新リストをクライアントと同期させる。
-     * 　</p>
      *
      */
     protected void onTabChanged(List<MFGuiTab> newTabs) {
@@ -375,6 +416,7 @@ public class MFMultiblockMenu extends AbstractMFMenu{
 
             initSyncPending = false;
             refreshTabs(serverPlayer.serverLevel());
+            refreshGuiMembers(serverPlayer.serverLevel());
             syncEnergyStorageData(serverPlayer);
             syncTankData(serverPlayer);
             return;
@@ -385,6 +427,7 @@ public class MFMultiblockMenu extends AbstractMFMenu{
 
             refreshTimer = 0;
             refreshTabs(serverPlayer.serverLevel());
+            refreshGuiMembers(serverPlayer.serverLevel());
             syncEnergyStorageData(serverPlayer);
             syncTankData(serverPlayer);
         }
@@ -408,7 +451,8 @@ public class MFMultiblockMenu extends AbstractMFMenu{
 
     /**
      * Gets synchronized Tank GUI data for a GUI tab.
-     * <br> GUIタブ向けに、同期されたTank GUIデータを取得する。
+     * <br>
+     * GUIタブ向けに、同期されたTank GUIデータを取得する。
      *
      * @param tab target GUI tab
      *            <br> 対象のGUIタブ
@@ -427,7 +471,7 @@ public class MFMultiblockMenu extends AbstractMFMenu{
      * @return GUI Member一覧
      */
     public List<MFGuiMember> getGuiMembers() {
-        return guiMembers;
+        return List.copyOf(guiMembers);
     }
 
     /**
@@ -451,7 +495,8 @@ public class MFMultiblockMenu extends AbstractMFMenu{
 
     /**
      * Replaces synchronized Tank GUI data.
-     * <br> 同期されたTank GUIデータを置き換える。
+     * <br>
+     * 同期されたTank GUIデータを置き換える。
      *
      * @param pos BlockEntity position
      *            <br> BlockEntityのPosition
@@ -467,21 +512,6 @@ public class MFMultiblockMenu extends AbstractMFMenu{
         tankData.put(pos.immutable(), data);
     }
 
-    /**
-     * Replaces all synchronized Tank GUI data.
-     * <br> 同期されたすべてのTank GUIデータを置き換える。
-     *
-     * @param entries synchronized Tank entries
-     *                 <br> 同期されたTankエントリー
-     */
-    public void setSyncedTankData(List<MFTankSyncPacket.TankEntry> entries) {
-
-        tankData.clear();
-        for (MFTankSyncPacket.TankEntry entry : entries) {
-            tankData.put(entry.pos(), entry.data());
-        }
-    }
-
     @Override
     public ItemStack quickMoveStack(Player player, int p_38942_) {
         return ItemStack.EMPTY;
@@ -491,6 +521,7 @@ public class MFMultiblockMenu extends AbstractMFMenu{
     public boolean stillValid(Player player) {
 
         Level world = player.level();
+        //noinspection deprecation
         if (!world.hasChunkAt(masterPos)) return false;
 
         BlockEntity master = world.getBlockEntity(masterPos);
@@ -502,14 +533,6 @@ public class MFMultiblockMenu extends AbstractMFMenu{
                 masterPos.getZ() + 0.5
         );
         return distance < 64.0D;
-    }
-
-    public void setSyncedEnergyStorageData(List<MFEnergyStorageSyncPacket.EnergyEntry> entries) {
-
-        energyStorageData.clear();
-        for (MFEnergyStorageSyncPacket.EnergyEntry entry : entries) {
-            energyStorageData.put(entry.pos(), entry.data());
-        }
     }
 
     private record GuiTabKey(
